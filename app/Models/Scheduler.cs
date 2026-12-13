@@ -63,6 +63,12 @@ public static class Scheduler
             resource.AssignedDays = 0;
             resource.LoadPercent = 0;
             resource.Cost = 0;
+            resource.LoadSeries = new();
+            resource.OverloadDays = 0;
+            resource.PeakLoad = 0;
+            resource.UtilizationPercent = 0;
+            resource.TotalCapacityHours = 0;
+            resource.TotalLoadHours = 0;
         }
 
         // Build the hierarchy.
@@ -269,10 +275,7 @@ public static class Scheduler
         if (roots.Count == 0) totalCost = leaves.Sum(t => t.Cost);
 
         var totalWorkingDays = Math.Max(1, WorkingDaysInclusive(allStart, allFinish));
-        foreach (var resource in project.Resources.Where(r => r.Kind == ResourceKind.Work))
-        {
-            resource.LoadPercent = Math.Min(160, resource.AssignedDays / (totalWorkingDays * Math.Max(0.1, resource.MaxUnits)) * 100);
-        }
+        ComputeDailyLoads(project, leaves, allStart, allFinish);
 
         project.Summary = new ScheduleSummary
         {
@@ -290,6 +293,41 @@ public static class Scheduler
             WorkingDays = totalWorkingDays,
             ResourceCount = project.Resources.Count(r => r.Kind == ResourceKind.Work)
         };
+    }
+
+    private static void ComputeDailyLoads(Project project, List<ProjectTask> leaves, DateTime start, DateTime finish)
+    {
+        var days = new List<DateTime>();
+        for (var d = start.Date; d <= finish.Date && days.Count < 400; d = d.AddDays(1))
+            if (IsWorkingDay(d)) days.Add(d);
+
+        foreach (var resource in project.Resources.Where(r => r.Kind == ResourceKind.Work))
+        {
+            var assigned = leaves.Where(t => t.ResourceIds.Contains(resource.Id)).ToList();
+            var series = new List<ResourceLoadDay>(days.Count);
+            foreach (var day in days)
+            {
+                var overlaps = resource.Unavailability
+                    .Where(u => u.StartDate.Date <= day && day <= u.EndDate.Date)
+                    .Select(u => Math.Max(0, u.Units))
+                    .ToList();
+                var units = overlaps.Count == 0 ? resource.MaxUnits : overlaps.Min();
+                var capacity = project.HoursPerDay * Math.Max(0, units);
+                var load = assigned.Where(t => t.Start.Date <= day && t.Finish.Date >= day)
+                                   .Sum(_ => project.HoursPerDay);
+                series.Add(new ResourceLoadDay { Date = day, Load = load, Capacity = capacity });
+            }
+
+            resource.LoadSeries = series;
+            resource.TotalCapacityHours = series.Sum(s => s.Capacity);
+            resource.TotalLoadHours = series.Sum(s => s.Load);
+            resource.UtilizationPercent = resource.TotalCapacityHours > 0
+                ? Math.Min(500, resource.TotalLoadHours / resource.TotalCapacityHours * 100)
+                : 0;
+            resource.LoadPercent = resource.UtilizationPercent;
+            resource.OverloadDays = series.Count(s => s.IsOverload);
+            resource.PeakLoad = series.Count == 0 ? 0 : series.Max(s => s.Ratio);
+        }
     }
 
     private static void AssignWbs(ProjectTask task, string wbs, int level, HashSet<int> seen)

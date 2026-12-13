@@ -2,7 +2,9 @@
 
 Versione personale di ProjectLibre riscritta in C# .NET 10 / WPF con interfaccia moderna.
 
-Include una sezione **Project Charter** con 11 capitoli (informazioni generali, business case, obiettivi, scope, deliverable, rischi, milestone, budget, stakeholder, autorità del PM, firme), anteprima dal vivo, stampa con `PrintDialog` ed esportazione PDF diretta senza dipendenze esterne. I dati del charter sono salvati insieme al progetto nel file `.aplan`.
+Include una sezione **Project Charter** con 11 capitoli (informazioni generali, business case, obiettivi, scope, deliverable, rischi, milestone, budget, stakeholder, autorità del PM, firme), anteprima dal vivo, stampa con `PrintDialog` ed esportazione PDF/DOCX dirette senza dipendenze esterne. I dati del charter sono salvati insieme al progetto nel file `.aplan`.
+
+La sezione **Carico risorse** calcola giorno per giorno le ore allocate e la capacità disponibile (ore/giorno × unità, con eventuali periodi part-time), evidenziando le sovrallocazioni con grafico e tabella degli eccessi.
 
 ## Compilazione
 

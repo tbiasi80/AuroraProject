@@ -50,6 +50,23 @@ public class ProjectTask
     [JsonIgnore] public bool HasBaseline => BaselineStart.HasValue && BaselineFinish.HasValue;
 }
 
+public class ResourceUnavailability
+{
+    public DateTime StartDate { get; set; } = DateTime.Today;
+    public DateTime EndDate { get; set; } = DateTime.Today;
+    public double Units { get; set; }   // 0 = assente, 0.5 = part-time
+}
+
+public class ResourceLoadDay
+{
+    public DateTime Date { get; set; }
+    public double Load { get; set; }      // ore allocate
+    public double Capacity { get; set; }  // ore disponibili
+
+    [JsonIgnore] public double Ratio => Capacity > 0 ? Load / Capacity : (Load > 0 ? 9 : 0);
+    [JsonIgnore] public bool IsOverload => Load > Capacity + 0.01;
+}
+
 public class ProjectResource
 {
     public int Id { get; set; }
@@ -59,6 +76,14 @@ public class ProjectResource
     public decimal Rate { get; set; }
     public double MaxUnits { get; set; } = 1;
     public int AccentIndex { get; set; }
+    public List<ResourceUnavailability> Unavailability { get; set; } = new();
+
+    [JsonIgnore] public List<ResourceLoadDay> LoadSeries { get; set; } = new();
+    [JsonIgnore] public int OverloadDays { get; set; }
+    [JsonIgnore] public double PeakLoad { get; set; }
+    [JsonIgnore] public double UtilizationPercent { get; set; }
+    [JsonIgnore] public double TotalCapacityHours { get; set; }
+    [JsonIgnore] public double TotalLoadHours { get; set; }
 
     [JsonIgnore] public int AssignedTaskCount { get; set; }
     [JsonIgnore] public double LoadPercent { get; set; }

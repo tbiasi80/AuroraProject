@@ -1,0 +1,119 @@
+<UserControl x:Class="AuroraPlan.Views.ResourceLoadView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AuroraPlan.Views"
+             Background="Transparent">
+
+    <Grid Margin="28,18,28,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="2,0,2,16">
+            <TextBlock Text="CAPACITÀ E CARICO" Style="{StaticResource EyebrowText}"/>
+            <TextBlock Text="Carico risorse" Style="{StaticResource H1Text}"/>
+            <TextBlock Text="Ore allocate rispetto alla capacità giornaliera (ore/giorno × unità disponibili). Le barre rosse indicano sovrallocazione."
+                       Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="RISORSE DI LAVORO" Style="{StaticResource EyebrowText}" Margin="6,0,0,8"/>
+                    <ListBox x:Name="ResourceList" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Margin" Value="0,0,0,6"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="10" Padding="10,8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Grid.Row="0" Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Grid.Row="1" Text="{Binding Role}" Style="{StaticResource MutedText}" FontSize="10"/>
+                                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
+                                            <TextBlock Text="{Binding UtilizationPercent, StringFormat={}{0:F0}%}"
+                                                       Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                            <TextBlock Text="  ·  " Style="{StaticResource MutedText}"/>
+                                            <TextBlock Text="{Binding OverloadDays, StringFormat={}{0} gg sovrallocati}"
+                                                       Style="{StaticResource MutedText}" FontSize="10"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="2,0,0,10">
+                    <Border Style="{StaticResource MiniCardBorder}" Padding="12,8" Margin="0,0,8,0" MinWidth="140">
+                        <StackPanel>
+                            <TextBlock Text="UTILIZZO MEDIO" Style="{StaticResource EyebrowText}"/>
+                            <TextBlock x:Name="UtilText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource MiniCardBorder}" Padding="12,8" Margin="0,0,8,0" MinWidth="140">
+                        <StackPanel>
+                            <TextBlock Text="PICCO GIORNALIERO" Style="{StaticResource EyebrowText}"/>
+                            <TextBlock x:Name="PeakText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource MiniCardBorder}" Padding="12,8" MinWidth="140">
+                        <StackPanel>
+                            <TextBlock Text="GIORNI IN ECCESSO" Style="{StaticResource EyebrowText}"/>
+                            <TextBlock x:Name="OverText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource WarnBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="12">
+                    <local:ResourceLoadChart x:Name="Chart"/>
+                </Border>
+
+                <StackPanel Grid.Row="2" Margin="2,10,0,0">
+                    <TextBlock Text="SOVRALLOCAZIONI" Style="{StaticResource EyebrowText}" Margin="0,0,0,6"/>
+                    <ItemsControl x:Name="OverloadList" MaxHeight="140">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1E141C" BorderBrush="#5A3040" BorderThickness="1" CornerRadius="8" Padding="9,6" Margin="0,0,0,5">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding DateText}" Width="90" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="{Binding DetailText}" Foreground="{StaticResource SecondaryBrush}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

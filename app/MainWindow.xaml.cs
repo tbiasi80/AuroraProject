@@ -41,6 +41,7 @@ public partial class MainWindow : Window
         _pages["gantt"] = new GanttPage();
         _pages["network"] = new NetworkView();
         _pages["resources"] = new ResourcesView();
+        _pages["load"] = new ResourceLoadView();
         _pages["calendar"] = new CalendarPage();
         _pages["report"] = new ReportView();
         _pages["charter"] = new CharterView();
@@ -92,6 +93,7 @@ public partial class MainWindow : Window
             "tasks" => NavTasks,
             "network" => NavNetwork,
             "resources" => NavResources,
+            "load" => NavLoad,
             "calendar" => NavCalendar,
             "report" => NavReport,
             "charter" => NavCharter,
@@ -289,6 +291,7 @@ public partial class MainWindow : Window
             "gantt" => NavGantt,
             "network" => NavNetwork,
             "resources" => NavResources,
+            "load" => NavLoad,
             "calendar" => NavCalendar,
             "report" => NavReport,
             "charter" => NavCharter,
