@@ -1,0 +1,131 @@
+﻿using System.Windows;
+using System.Windows.Media;
+using AuroraPlan.Models;
+
+namespace AuroraPlan.ViewModels;
+
+public sealed class MilestoneItem
+{
+    public string Name { get; init; } = "";
+    public string DayText { get; init; } = "";
+    public string MonthText { get; init; } = "";
+    public string RelativeText { get; init; } = "";
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+}
+
+public sealed class PhaseItem
+{
+    public string Name { get; init; } = "";
+    public string DatesText { get; init; } = "";
+    public string ProgressText { get; init; } = "";
+    public string TaskCountText { get; init; } = "";
+    public double Progress { get; init; }
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+}
+
+public sealed class UpcomingItem
+{
+    public string Name { get; init; } = "";
+    public string DateText { get; init; } = "";
+    public string RelativeText { get; init; } = "";
+    public string PhaseText { get; init; } = "";
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+    public Brush StatusBrush { get; init; } = Brushes.Cyan;
+}
+
+public sealed class TaskRowItem
+{
+    public int Id { get; init; }
+    public string Wbs { get; init; } = "";
+    public string Name { get; init; } = "";
+    public string KindGlyph { get; init; } = "â€¢";
+    public string DurationText { get; init; } = "";
+    public string StartText { get; init; } = "";
+    public string FinishText { get; init; } = "";
+    public string PredecessorText { get; init; } = "â€”";
+    public string ResourceText { get; init; } = "â€”";
+    public string ProgressText { get; init; } = "0%";
+    public string CostText { get; init; } = "â‚¬ 0";
+    public string SlackText { get; init; } = "";
+    public double Progress { get; init; }
+    public Thickness Indent { get; init; }
+    public Brush NameBrush { get; init; } = Brushes.White;
+    public Brush GlyphBrush { get; init; } = Brushes.Cyan;
+    public Brush StatusBrush { get; init; } = Brushes.Cyan;
+    public bool IsSummary { get; init; }
+    public bool HasBaseline { get; init; }
+}
+
+public sealed class ResourceLoadItem
+{    public int Id { get; init; }
+    public string Name { get; init; } = "";
+    public string Role { get; init; } = "";
+    public string Initials { get; init; } = "";
+    public string KindLabel { get; init; } = "";
+    public string RateText { get; init; } = "";
+    public string LoadText { get; init; } = "";
+    public string TasksText { get; init; } = "";
+    public string CostText { get; init; } = "";
+    public double LoadPercent { get; init; }
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+    public Brush AvatarBrush { get; init; } = Brushes.Cyan;
+}
+
+public sealed class ReportPhaseItem
+{
+    public string Name { get; init; } = "";
+    public string CostText { get; init; } = "";
+    public string PercentText { get; init; } = "";
+    public double Percent { get; init; }
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+}
+
+public sealed class ReportResourceItem
+{
+    public string Name { get; init; } = "";
+    public string Role { get; init; } = "";
+    public string CostText { get; init; } = "";
+    public string HoursText { get; init; } = "";
+    public double LoadPercent { get; init; }
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+}
+
+public static class DisplayFactory
+{
+    public static Brush Brush(string hex)
+    {
+        var color = (Color)ColorConverter.ConvertFromString(hex);
+        var brush = new SolidColorBrush(color);
+        brush.Freeze();
+        return brush;
+    }
+
+    public static Brush Gradient(string hexA, string hexB)
+    {
+        var brush = new LinearGradientBrush(
+            (Color)ColorConverter.ConvertFromString(hexA),
+            (Color)ColorConverter.ConvertFromString(hexB),
+            new System.Windows.Point(0, 0),
+            new System.Windows.Point(1, 1));
+        brush.Freeze();
+        return brush;
+    }
+
+    public static Brush ResourceBrush(ProjectResource resource) => Brush(Theme.ForIndex(resource.AccentIndex));
+
+    public static Brush ResourceGradient(ProjectResource resource)
+    {
+        var start = Theme.ForIndex(resource.AccentIndex);
+        var end = Theme.ForIndex(resource.AccentIndex + 3);
+        return Gradient(start + "DD", end + "AA");
+    }
+
+    public static Brush TaskBrush(ProjectTask task)
+    {
+        if (task.IsCritical && !task.IsDone) return Brush("#FB7185");
+        if (task.Progress >= 99.9) return Brush("#34D399");
+        if (task.Progress > 0) return Brush("#22D3EE");
+        return Brush("#869AB4");
+    }
+}
+

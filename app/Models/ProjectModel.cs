@@ -1,0 +1,136 @@
+using System.Text.Json.Serialization;
+
+namespace AuroraPlan.Models;
+
+public enum TaskKind
+{
+    Task,
+    Summary,
+    Milestone
+}
+
+public enum ResourceKind
+{
+    Work,
+    Material
+}
+
+public class ProjectTask
+{
+    public int Id { get; set; }
+    public int ParentId { get; set; }
+    public string Name { get; set; } = "";
+    public TaskKind Kind { get; set; } = TaskKind.Task;
+    public int DurationDays { get; set; } = 2;
+    public double Progress { get; set; }
+    public DateTime? StartNoEarlierThan { get; set; }
+    public DateTime? BaselineStart { get; set; }
+    public DateTime? BaselineFinish { get; set; }
+    public decimal FixedCost { get; set; }
+    public string Notes { get; set; } = "";
+    public List<int> PredecessorIds { get; set; } = new();
+    public List<int> ResourceIds { get; set; } = new();
+
+    [JsonIgnore] public string Wbs { get; set; } = "";
+    [JsonIgnore] public int Level { get; set; }
+    [JsonIgnore] public DateTime Start { get; set; }
+    [JsonIgnore] public DateTime Finish { get; set; }
+    [JsonIgnore] public DateTime LateStart { get; set; }
+    [JsonIgnore] public DateTime LateFinish { get; set; }
+    [JsonIgnore] public bool IsCritical { get; set; }
+    [JsonIgnore] public int SlackDays { get; set; }
+    [JsonIgnore] public decimal Cost { get; set; }
+    [JsonIgnore] public decimal EffortHours { get; set; }
+    [JsonIgnore] public List<ProjectTask> Children { get; } = new();
+
+    [JsonIgnore] public bool IsLeaf => Kind != TaskKind.Summary;
+    [JsonIgnore] public bool IsDone => Progress >= 99.9;
+    [JsonIgnore] public bool IsLate => IsLeaf && !IsDone && Finish.Date < DateTime.Today;
+    [JsonIgnore] public int DisplayDuration => Kind == TaskKind.Milestone ? 0 : DurationDays;
+    [JsonIgnore] public bool HasBaseline => BaselineStart.HasValue && BaselineFinish.HasValue;
+}
+
+public class ProjectResource
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Role { get; set; } = "";
+    public ResourceKind Kind { get; set; } = ResourceKind.Work;
+    public decimal Rate { get; set; }
+    public double MaxUnits { get; set; } = 1;
+    public int AccentIndex { get; set; }
+
+    [JsonIgnore] public int AssignedTaskCount { get; set; }
+    [JsonIgnore] public double LoadPercent { get; set; }
+    [JsonIgnore] public decimal Cost { get; set; }
+    [JsonIgnore] public double AssignedDays { get; set; }
+
+    [JsonIgnore]
+    public string Initials
+    {
+        get
+        {
+            var parts = Name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0) return "?";
+            if (parts.Length == 1) return parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant();
+            return (parts[0][0].ToString() + parts[^1][0]).ToUpperInvariant();
+        }
+    }
+
+    [JsonIgnore] public string KindLabel => Kind == ResourceKind.Work ? "Persona" : "Materiale";
+    [JsonIgnore] public string RateLabel => Kind == ResourceKind.Work ? "€/ora" : "€/unità";
+}
+
+public class ScheduleSummary
+{
+    public DateTime Start { get; set; } = DateTime.Today;
+    public DateTime Finish { get; set; } = DateTime.Today;
+    public double Progress { get; set; }
+    public decimal TotalCost { get; set; }
+    public decimal ResourceCost { get; set; }
+    public decimal FixedCost { get; set; }
+    public decimal EffortHours { get; set; }
+    public int TaskCount { get; set; }
+    public int DoneCount { get; set; }
+    public int LateCount { get; set; }
+    public int CriticalCount { get; set; }
+    public int WorkingDays { get; set; }
+    public int ResourceCount { get; set; }
+}
+
+public class Project
+{
+    public string Name { get; set; } = "Nuovo progetto";
+    public string Description { get; set; } = "";
+    public DateTime StartDate { get; set; } = DateTime.Today;
+    public double HoursPerDay { get; set; } = 8;
+    public DateTime? BaselineSavedAt { get; set; }
+    public List<ProjectTask> Tasks { get; set; } = new();
+    public List<ProjectResource> Resources { get; set; } = new();
+    public int NextTaskId { get; set; } = 1;
+    public int NextResourceId { get; set; } = 1;
+
+    [JsonIgnore] public ScheduleSummary Summary { get; set; } = new();
+    public event Action? Changed;
+
+    public void Recalculate()
+    {
+        Scheduler.Compute(this);
+        Changed?.Invoke();
+    }
+
+    public ProjectTask? FindTask(int id) => Tasks.FirstOrDefault(t => t.Id == id);
+    public ProjectResource? FindResource(int id) => Resources.FirstOrDefault(r => r.Id == id);
+
+    public void RaiseChanged() => Changed?.Invoke();
+}
+
+public static class Theme
+{
+    public static readonly string[] AccentHex =
+    {
+        "#22D3EE", "#A78BFA", "#34D399", "#FBBF24", "#FB7185", "#60A5FA", "#F472B6", "#2DD4BF"
+    };
+
+    public static string ForIndex(int index) => AccentHex[Math.Abs(index) % AccentHex.Length];
+}
