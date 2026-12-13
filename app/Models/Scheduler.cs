@@ -4,7 +4,16 @@ namespace AuroraPlan.Models;
 
 public static class Scheduler
 {
+    public const int WorkStartHour = 8;
+    public const int WorkEndHour = 18;
+    public const int LunchStartHour = 13;
+    public const int LunchEndHour = 14;
+    public const double CapacityFactor = 0.70;
+
     public static bool IsWorkingDay(DateTime d) => d.DayOfWeek is not DayOfWeek.Saturday and not DayOfWeek.Sunday;
+
+    public static readonly int[] HourSlots = Enumerable.Range(WorkStartHour, WorkEndHour - WorkStartHour)
+        .Where(h => h < LunchStartHour || h >= LunchEndHour).ToArray();
 
     public static DateTime NextWorkingDay(DateTime d)
     {
@@ -312,10 +321,19 @@ public static class Scheduler
                     .Select(u => Math.Max(0, u.Units))
                     .ToList();
                 var units = overlaps.Count == 0 ? resource.MaxUnits : overlaps.Min();
-                var capacity = project.HoursPerDay * Math.Max(0, units);
-                var load = assigned.Where(t => t.Start.Date <= day && t.Finish.Date >= day)
-                                   .Sum(_ => project.HoursPerDay);
-                series.Add(new ResourceLoadDay { Date = day, Load = load, Capacity = capacity });
+                var capacity = project.HoursPerDay * CapacityFactor * Math.Max(0, units);
+                var active = assigned.Where(t => t.Start.Date <= day && t.Finish.Date >= day).ToList();
+                var hours = new double[HourSlots.Length];
+                var perSlot = active.Count == 0 ? 0 : project.HoursPerDay / HourSlots.Length;
+                foreach (var _ in active)
+                    for (var s = 0; s < hours.Length; s++) hours[s] += perSlot;
+                series.Add(new ResourceLoadDay
+                {
+                    Date = day,
+                    Load = hours.Sum(),
+                    Capacity = capacity,
+                    Hours = hours
+                });
             }
 
             resource.LoadSeries = series;

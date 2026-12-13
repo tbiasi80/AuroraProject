@@ -6,26 +6,16 @@ using AuroraPlan.Models;
 
 namespace AuroraPlan.Views;
 
-/// <summary>Grafico senza dipendenze: barre carico/giorno con linea di capacità.</summary>
+/// <summary>Mappa giorno/ora: colonne = giorni, righe = fasce orarie, intensità = carico.</summary>
 public class ResourceLoadChart : Control
 {
     public static readonly DependencyProperty SeriesProperty = DependencyProperty.Register(
         nameof(Series), typeof(IReadOnlyList<ResourceLoadDay>), typeof(ResourceLoadChart),
         new PropertyMetadata(null, OnSeriesChanged));
 
-    private static readonly Brush BarBrush = new SolidColorBrush(Color.FromRgb(34, 211, 238));
-    private static readonly Brush OverBrush = new SolidColorBrush(Color.FromRgb(251, 113, 133));
-    private static readonly Brush CapacityBrush = new SolidColorBrush(Color.FromRgb(251, 191, 36));
-    private static readonly Brush GridBrush = new SolidColorBrush(Color.FromRgb(48, 72, 88));
     private static readonly Brush LabelBrush = new SolidColorBrush(Color.FromRgb(150, 169, 192));
-    private static readonly Pen GridPen = new Pen(GridBrush, 1);
-    private static readonly Pen CapacityPen;
-
-    static ResourceLoadChart()
-    {
-        CapacityPen = new Pen(CapacityBrush, 1.5);
-        CapacityPen.DashStyle = new DashStyle(new[] { 5.0, 4.0 }, 0);
-    }
+    private static readonly Brush LunchBrush = new SolidColorBrush(Color.FromRgb(58, 48, 38));
+    private static readonly Dictionary<int, Brush> BrushCache = new();
 
     public IReadOnlyList<ResourceLoadDay>? Series
     {
@@ -36,48 +26,91 @@ public class ResourceLoadChart : Control
     private static void OnSeriesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         => ((ResourceLoadChart)d).InvalidateVisual();
 
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        var count = Series?.Count ?? 0;
+        var naturalWidth = 48 + count * 24 + 16;
+        var width = double.IsInfinity(availableSize.Width)
+            ? naturalWidth
+            : Math.Max(availableSize.Width, naturalWidth);
+        var height = double.IsInfinity(availableSize.Height)
+            ? 330
+            : Math.Max(availableSize.Height, 330);
+        return new Size(width, height);
+    }
+
     protected override void OnRender(DrawingContext dc)
     {
         dc.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, ActualWidth, ActualHeight));
         var series = Series;
         if (series == null || series.Count == 0)
         {
-            DrawText(dc, "Nessun dato di carico per questa risorsa", 12, ActualWidth / 2 - 110, ActualHeight / 2, LabelBrush);
+            DrawText(dc, "Nessun dato di carico per questa risorsa", 12, 20, ActualHeight / 2, LabelBrush);
             return;
         }
 
-        const double pad = 18;
-        var plotW = Math.Max(1, ActualWidth - pad * 2 - 26);
-        var plotH = Math.Max(1, ActualHeight - pad * 2 - 18);
-        var maxRatio = Math.Min(3.0, Math.Max(1.25, series.Max(s => s.Ratio)));
+        const double labelW = 44, pad = 10, labelH = 52;
+        var plotW = Math.Max(1, ActualWidth - labelW - 16);
+        var plotH = Math.Max(1, ActualHeight - labelH - pad * 2);
+        var slots = Scheduler.HourSlots;
+        var rowH = plotH / slots.Length;
+        var colW = plotW / series.Count;
 
-        foreach (var ratio in new[] { 0.0, 0.5, 1.0, 1.5, 2.0 })
-        {
-            if (ratio > maxRatio) continue;
-            var y = pad + plotH - ratio / maxRatio * plotH;
-            dc.DrawLine(GridPen, new Point(pad, y), new Point(pad + plotW, y));
-            DrawText(dc, ratio.ToString("0.0", CultureInfo.InvariantCulture), 8, pad - 24, y - 6, LabelBrush);
-        }
-
-        var capY = pad + plotH - 1.0 / maxRatio * plotH;
-        dc.DrawLine(CapacityPen, new Point(pad, capY), new Point(pad + plotW, capY));
-        DrawText(dc, "capacità", 8, pad + plotW - 42, capY - 12, CapacityBrush);
-
-        var step = plotW / series.Count;
-        var barW = Math.Max(1, step - 1.5);
-        var labelEvery = Math.Max(1, series.Count / 8);
         for (var i = 0; i < series.Count; i++)
         {
-            var point = series[i];
-            var ratio = Math.Min(point.Ratio, maxRatio);
-            var h = ratio / maxRatio * plotH;
-            var x = pad + i * step + (step - barW) / 2;
-            var y = pad + plotH - h;
-            dc.DrawRectangle(point.IsOverload ? OverBrush : BarBrush, null, new Rect(x, y, barW, h));
-            if (i % labelEvery == 0)
-                DrawText(dc, point.Date.ToString("dd/MM", CultureInfo.GetCultureInfo("it-IT")),
-                    8, x - 4, pad + plotH + 4, LabelBrush);
+            var x = labelW + i * colW;
+            var day = series[i];
+            var hours = day.Hours.Length == slots.Length ? day.Hours : new double[slots.Length];
+            for (var s = 0; s < slots.Length; s++)
+            {
+                var y = pad + s * rowH;
+                dc.DrawRectangle(BrushFor(hours[s]), null, new Rect(x, y, Math.Max(1, colW - 1), rowH - 1));
+            }
+            if (day.IsOverload)
+                dc.DrawRectangle(Brushes.OrangeRed, null, new Rect(x, pad - 5, Math.Max(1, colW - 1), 3));
+
+            var label = day.Date.ToString("dd/MM", CultureInfo.GetCultureInfo("it-IT"));
+            var formatted = new FormattedText(label, CultureInfo.GetCultureInfo("it-IT"), FlowDirection.LeftToRight,
+                new Typeface("Segoe UI"), 8, LabelBrush, 1.0);
+            dc.PushTransform(new RotateTransform(-90, x + colW / 2, pad + plotH + 4));
+            dc.DrawText(formatted, new Point(-formatted.Width / 2, 0));
+            dc.Pop();
         }
+
+        for (var s = 0; s < slots.Length; s++)
+            DrawText(dc, $"{slots[s]:00}:00", 9, 4, pad + s * rowH + rowH / 2 - 6, LabelBrush);
+
+        var lunchIndex = Array.IndexOf(slots, Scheduler.LunchStartHour);
+        if (lunchIndex < 0) lunchIndex = Array.FindIndex(slots, h => h >= Scheduler.LunchStartHour);
+        if (lunchIndex >= 0)
+        {
+            var y = pad + lunchIndex * rowH;
+            dc.DrawRectangle(LunchBrush, null, new Rect(labelW, y, plotW, rowH));
+            DrawText(dc, "pausa pranzo 13:00–14:00", 8, labelW + 6, y + 2, LabelBrush);
+        }
+    }
+
+    private static Brush BrushFor(double value)
+    {
+        var key = (int)Math.Round(Math.Min(4, Math.Max(0, value)) * 10);
+        if (BrushCache.TryGetValue(key, out var cached)) return cached;
+
+        Color color;
+        if (value <= 0.01) color = Color.FromRgb(19, 32, 43);
+        else if (value <= 1.0)
+        {
+            var t = value;
+            color = Color.FromRgb((byte)(24 + 10 * t), (byte)(60 + 151 * t), (byte)(78 + 160 * t));
+        }
+        else
+        {
+            var u = Math.Min(1, (value - 1) / 2);
+            color = Color.FromRgb(251, (byte)(150 - 90 * u), (byte)(160 - 100 * u));
+        }
+        var brush = new SolidColorBrush(color);
+        brush.Freeze();
+        BrushCache[key] = brush;
+        return brush;
     }
 
     private static void DrawText(DrawingContext dc, string text, double size, double x, double y, Brush brush)

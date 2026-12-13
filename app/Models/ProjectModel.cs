@@ -60,8 +60,9 @@ public class ResourceUnavailability
 public class ResourceLoadDay
 {
     public DateTime Date { get; set; }
-    public double Load { get; set; }      // ore allocate
-    public double Capacity { get; set; }  // ore disponibili
+    public double Load { get; set; }      // ore allocate nella giornata
+    public double Capacity { get; set; }  // ore disponibili (già al 70%)
+    public double[] Hours { get; set; } = Array.Empty<double>(); // occupazione per fascia oraria
 
     [JsonIgnore] public double Ratio => Capacity > 0 ? Load / Capacity : (Load > 0 ? 9 : 0);
     [JsonIgnore] public bool IsOverload => Load > Capacity + 0.01;

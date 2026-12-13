@@ -506,3 +506,6 @@ $RECYCLE.BIN/
 
 # Output di publish successivi
 /publish-v4/
+
+# Output di publish successivi
+/publish-v5/
