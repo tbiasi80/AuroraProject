@@ -19,6 +19,7 @@
                 <Button Content="Compila da progetto" Style="{StaticResource GhostButton}" Click="Fill_Click" Margin="0,0,8,0"/>
                 <Button Content="Aggiorna anteprima" Style="{StaticResource GhostButton}" Click="Refresh_Click" Margin="0,0,8,0"/>
                 <Button Content="Stampa" Style="{StaticResource GhostButton}" Click="Print_Click" Margin="0,0,8,0"/>
+                <Button Content="Esporta Word" Style="{StaticResource GhostButton}" Click="ExportWord_Click" Margin="0,0,8,0"/>
                 <Button Content="Esporta PDF" Style="{StaticResource AccentButton}" Click="ExportPdf_Click"/>
             </StackPanel>
         </Grid>

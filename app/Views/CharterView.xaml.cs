@@ -107,7 +107,7 @@ public partial class CharterView : UserControl, IProjectPage
         {
             CellSpacing = 0,
             BorderBrush = Grid,
-            BorderThickness = new Thickness(0, 0, 0, 1),
+            BorderThickness = new Thickness(1),
             Margin = new Thickness(0, 0, 0, 8)
         };
 
@@ -125,7 +125,7 @@ public partial class CharterView : UserControl, IProjectPage
                 var cell = new TableCell
                 {
                     BorderBrush = Grid,
-                    BorderThickness = new Thickness(0, 0, 1, 0),
+                    BorderThickness = new Thickness(0, 1, 1, 1),
                     Padding = new Thickness(5, 3, 5, 3)
                 };
                 cell.Blocks.Add(new Paragraph(new Run(value))
@@ -174,6 +174,29 @@ public partial class CharterView : UserControl, IProjectPage
         if (dialog.ShowDialog() != true) return;
         var paginator = ((IDocumentPaginatorSource)Preview.Document).DocumentPaginator;
         dialog.PrintDocument(paginator, "Project Charter");
+    }
+
+    private void ExportWord_Click(object sender, RoutedEventArgs e)
+    {
+        var charter = Charter;
+        if (charter == null) return;
+        var safeName = string.Concat(charter.DisplayName
+            .Select(ch => System.IO.Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch));
+        var dialog = new SaveFileDialog
+        {
+            Filter = "Documento Word (*.docx)|*.docx",
+            FileName = $"Project Charter - {safeName}.docx"
+        };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            CharterDocxExporter.Export(charter, dialog.FileName);
+            Host?.ShowToast("Documento Word esportato");
+        }
+        catch (Exception ex)
+        {
+            Host?.ShowToast("Errore durante l'esportazione Word: " + ex.Message);
+        }
     }
 
     private void ExportPdf_Click(object sender, RoutedEventArgs e)
