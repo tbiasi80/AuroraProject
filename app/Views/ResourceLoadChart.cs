@@ -6,7 +6,10 @@ using AuroraPlan.Models;
 
 namespace AuroraPlan.Views;
 
-/// <summary>Mappa giorno/ora: colonne = giorni, righe = fasce orarie, intensità = carico.</summary>
+/// <summary>
+/// Istogramma giornaliero: barra grigia = capacità disponibile (70%),
+/// azzurro = ore allocate, rosso = eccesso. Asse X = giorni, asse Y = ore.
+/// </summary>
 public class ResourceLoadChart : Control
 {
     public static readonly DependencyProperty SeriesProperty = DependencyProperty.Register(
@@ -14,9 +17,11 @@ public class ResourceLoadChart : Control
         new PropertyMetadata(null, OnSeriesChanged));
 
     private static readonly Brush LabelBrush = new SolidColorBrush(Color.FromRgb(182, 199, 210));
-    private static readonly Brush LunchBrush = new SolidColorBrush(Color.FromRgb(58, 48, 38));
-    private static readonly Brush CapacityBrush = new SolidColorBrush(Color.FromRgb(44, 75, 86));
-    private static readonly Dictionary<int, Brush> BrushCache = new();
+    private static readonly Brush GridBrush = new SolidColorBrush(Color.FromRgb(48, 72, 88));
+    private static readonly Brush CapacityBrush = new SolidColorBrush(Color.FromRgb(84, 97, 107));
+    private static readonly Brush LoadBrush = new SolidColorBrush(Color.FromRgb(34, 211, 238));
+    private static readonly Brush OverBrush = new SolidColorBrush(Color.FromRgb(251, 90, 105));
+    private static readonly Pen GridPen = new Pen(GridBrush, 1);
 
     public IReadOnlyList<ResourceLoadDay>? Series
     {
@@ -30,13 +35,9 @@ public class ResourceLoadChart : Control
     protected override Size MeasureOverride(Size availableSize)
     {
         var count = Series?.Count ?? 0;
-        var naturalWidth = 48 + count * 24 + 16;
-        var width = double.IsInfinity(availableSize.Width)
-            ? naturalWidth
-            : Math.Max(availableSize.Width, naturalWidth);
-        var height = double.IsInfinity(availableSize.Height)
-            ? 330
-            : Math.Max(availableSize.Height, 330);
+        var naturalWidth = 50 + count * 26 + 16;
+        var width = double.IsInfinity(availableSize.Width) ? naturalWidth : Math.Max(availableSize.Width, naturalWidth);
+        var height = double.IsInfinity(availableSize.Height) ? 300 : Math.Max(availableSize.Height, 300);
         return new Size(width, height);
     }
 
@@ -50,78 +51,46 @@ public class ResourceLoadChart : Control
             return;
         }
 
-        const double labelW = 44, pad = 10, labelH = 52;
+        const double labelW = 42, pad = 10, labelH = 34;
         var plotW = Math.Max(1, ActualWidth - labelW - 16);
         var plotH = Math.Max(1, ActualHeight - labelH - pad * 2);
-        var slots = Scheduler.HourSlots;
-        var rowH = plotH / slots.Length;
+        var bottom = pad + plotH;
+
+        var maxHours = series.Max(d => Math.Max(d.Capacity, d.Load));
+        var step = maxHours <= 8 ? 2 : maxHours <= 16 ? 4 : maxHours <= 32 ? 8 : 16;
+        var scaleMax = Math.Max(step, Math.Ceiling(maxHours / step) * step);
+
+        for (var v = 0; v <= scaleMax; v += step)
+        {
+            var y = bottom - v / scaleMax * plotH;
+            dc.DrawLine(GridPen, new Point(labelW, y), new Point(labelW + plotW, y));
+            DrawText(dc, $"{v:0} h", 9, 4, y - 7, LabelBrush);
+        }
+
         var colW = plotW / series.Count;
-        var maxAlloc = series.Max(d => d.Hours.Length == slots.Length ? d.Hours.Max() : 0);
-        var maxCap = series.Max(d => d.Capacity / slots.Length);
-        var scale = Math.Max(1.0, Math.Max(maxAlloc, maxCap));
+        var barW = Math.Max(2, Math.Min(colW - 4, 34));
+        var it = CultureInfo.GetCultureInfo("it-IT");
 
         for (var i = 0; i < series.Count; i++)
         {
-            var x = labelW + i * colW;
             var day = series[i];
-            var hours = day.Hours.Length == slots.Length ? day.Hours : new double[slots.Length];
-            var capacityPerSlot = day.Capacity / slots.Length;
-            for (var s = 0; s < slots.Length; s++)
+            var x = labelW + i * colW + (colW - barW) / 2;
+            var capH = Math.Min(plotH, day.Capacity / scaleMax * plotH);
+            var loadH = Math.Min(plotH * 1.4, day.Load / scaleMax * plotH);
+
+            dc.DrawRectangle(CapacityBrush, null, new Rect(x, bottom - capH, barW, capH));
+            if (day.Load > 0)
             {
-                var bottom = pad + (s + 1) * rowH;
-                var mutedH = Math.Min(rowH, capacityPerSlot / scale * rowH);
-                dc.DrawRectangle(CapacityBrush, null,
-                    new Rect(x, bottom - mutedH, Math.Max(1, colW - 1), mutedH));
-
-                var allocated = hours[s];
-                if (allocated > 0.01)
-                {
-                    var vividH = Math.Min(rowH, allocated / scale * rowH);
-                    dc.DrawRectangle(BrushFor(allocated, day.IsOverload), null,
-                        new Rect(x, bottom - vividH, Math.Max(1, colW - 1), vividH));
-                }
+                var blueH = Math.Min(loadH, capH);
+                if (blueH > 0) dc.DrawRectangle(LoadBrush, null, new Rect(x, bottom - blueH, barW, blueH));
+                if (loadH > capH)
+                    dc.DrawRectangle(OverBrush, null, new Rect(x, bottom - loadH, barW, loadH - capH));
             }
-            if (day.IsOverload)
-                dc.DrawRectangle(Brushes.OrangeRed, null, new Rect(x, pad - 6, Math.Max(1, colW - 1), 4));
 
-            var label = day.Date.ToString("dd/MM", CultureInfo.GetCultureInfo("it-IT"));
-            var formatted = new FormattedText(label, CultureInfo.GetCultureInfo("it-IT"), FlowDirection.LeftToRight,
-                new Typeface("Segoe UI"), 9, day.IsOverload ? Brushes.OrangeRed : LabelBrush, 1.0);
-            dc.PushTransform(new RotateTransform(-90, x + colW / 2, ActualHeight - 6));
-            dc.DrawText(formatted, new Point(0, 0));
-            dc.Pop();
+            var label = day.Date.Day == 1 ? day.Date.ToString("dd/MM", it) : day.Date.Day.ToString(it);
+            var brush = day.IsOverload ? OverBrush : LabelBrush;
+            DrawText(dc, label, 9, x + (barW - 14) / 2, bottom + 6, brush);
         }
-
-        for (var s = 0; s < slots.Length; s++)
-            DrawText(dc, $"{slots[s]:00}:00", 9, 4, pad + s * rowH + rowH / 2 - 6, LabelBrush);
-
-        var lunchIndex = Array.IndexOf(slots, Scheduler.LunchStartHour);
-        if (lunchIndex < 0) lunchIndex = Array.FindIndex(slots, h => h >= Scheduler.LunchStartHour);
-        if (lunchIndex >= 0)
-        {
-            var y = pad + lunchIndex * rowH;
-            dc.DrawRectangle(LunchBrush, null, new Rect(labelW, y, plotW, rowH));
-            DrawText(dc, "pausa pranzo 13:00–14:00", 8, labelW + 6, y + 2, LabelBrush);
-        }
-    }
-
-    private static Brush BrushFor(double value, bool hot)
-    {
-        var key = (hot ? 1000 : 0) + (int)Math.Round(Math.Min(4, Math.Max(0, value)) * 10);
-        if (BrushCache.TryGetValue(key, out var cached)) return cached;
-
-        Color color;
-        if (hot) color = Color.FromRgb(251, 90, 105);
-        else if (value <= 1.0)
-        {
-            var t = value;
-            color = Color.FromRgb((byte)(34 + 12 * t), (byte)(180 + 31 * t), (byte)(205 + 33 * t));
-        }
-        else color = Color.FromRgb(251, 150, 160);
-        var brush = new SolidColorBrush(color);
-        brush.Freeze();
-        BrushCache[key] = brush;
-        return brush;
     }
 
     private static void DrawText(DrawingContext dc, string text, double size, double x, double y, Brush brush)
