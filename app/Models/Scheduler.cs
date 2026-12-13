@@ -91,6 +91,8 @@ public static class Scheduler
             task.SlackDays = 0;
             task.Cost = 0;
             task.EffortHours = 0;
+            task.HasResourceOverload = false;
+            task.OverloadInfo = "";
         }
 
         foreach (var task in project.Tasks)
@@ -310,6 +312,7 @@ public static class Scheduler
         for (var d = start.Date; d <= finish.Date && days.Count < 400; d = d.AddDays(1))
             if (IsWorkingDay(d)) days.Add(d);
 
+        var notes = new Dictionary<int, List<string>>();
         foreach (var resource in project.Resources.Where(r => r.Kind == ResourceKind.Work))
         {
             var assigned = leaves.Where(t => t.ResourceIds.Contains(resource.Id)).ToList();
@@ -327,13 +330,25 @@ public static class Scheduler
                 var perSlot = active.Count == 0 ? 0 : project.HoursPerDay / HourSlots.Length;
                 foreach (var _ in active)
                     for (var s = 0; s < hours.Length; s++) hours[s] += perSlot;
-                series.Add(new ResourceLoadDay
+                var point = new ResourceLoadDay
                 {
                     Date = day,
                     Load = hours.Sum(),
                     Capacity = capacity,
-                    Hours = hours
-                });
+                    Hours = hours,
+                    CausedBy = string.Join(", ", active.Select(t => t.Name))
+                };
+                if (point.IsOverload)
+                {
+                    var note = $"{resource.Initials} {day:dd/MM}";
+                    foreach (var task in active)
+                    {
+                        if (!notes.TryGetValue(task.Id, out var list))
+                            notes[task.Id] = list = new List<string>();
+                        if (!list.Contains(note)) list.Add(note);
+                    }
+                }
+                series.Add(point);
             }
 
             resource.LoadSeries = series;
@@ -345,6 +360,14 @@ public static class Scheduler
             resource.LoadPercent = resource.UtilizationPercent;
             resource.OverloadDays = series.Count(s => s.IsOverload);
             resource.PeakLoad = series.Count == 0 ? 0 : series.Max(s => s.Ratio);
+        }
+
+        foreach (var (taskId, list) in notes)
+        {
+            var task = project.FindTask(taskId);
+            if (task == null) continue;
+            task.HasResourceOverload = true;
+            task.OverloadInfo = string.Join(" · ", list);
         }
     }
 

@@ -47,6 +47,8 @@ public class ProjectTask
     [JsonIgnore] public bool IsDone => Progress >= 99.9;
     [JsonIgnore] public bool IsLate => IsLeaf && !IsDone && Finish.Date < DateTime.Today;
     [JsonIgnore] public int DisplayDuration => Kind == TaskKind.Milestone ? 0 : DurationDays;
+    [JsonIgnore] public bool HasResourceOverload { get; set; }
+    [JsonIgnore] public string OverloadInfo { get; set; } = "";
     [JsonIgnore] public bool HasBaseline => BaselineStart.HasValue && BaselineFinish.HasValue;
 }
 
@@ -66,6 +68,7 @@ public class ResourceLoadDay
 
     [JsonIgnore] public double Ratio => Capacity > 0 ? Load / Capacity : (Load > 0 ? 9 : 0);
     [JsonIgnore] public bool IsOverload => Load > Capacity + 0.01;
+    [JsonIgnore] public string CausedBy { get; set; } = "";
 }
 
 public class ProjectResource

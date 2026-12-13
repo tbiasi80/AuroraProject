@@ -12,7 +12,7 @@ public partial class GanttPage : UserControl, IProjectPage
     public GanttPage()
     {
         InitializeComponent();
-        Gantt.SelectionChanged += (_, _) => { };
+        Gantt.SelectionChanged += (_, _) => UpdateOverloadHint();
         Gantt.TaskActivated += (_, _) => EditSelected();
     }
 
@@ -30,6 +30,22 @@ public partial class GanttPage : UserControl, IProjectPage
                 .OrderBy(t => t.Start)
                 .FirstOrDefault() ?? project.Tasks.FirstOrDefault();
             if (preferred != null) Gantt.SelectTask(preferred.Id);
+        }
+        UpdateOverloadHint();
+    }
+
+    private void UpdateOverloadHint()
+    {
+        var task = Selected;
+        if (task != null && task.HasResourceOverload)
+        {
+            OverloadHint.Text = $"⚠ {task.Name}: risorse in eccesso — {task.OverloadInfo}";
+            OverloadHint.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            OverloadHint.Text = "";
+            OverloadHint.Visibility = Visibility.Collapsed;
         }
     }
 

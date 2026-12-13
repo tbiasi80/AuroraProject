@@ -109,6 +109,7 @@
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding DateText}" Width="90" Foreground="{StaticResource TextBrush}"/>
                                         <TextBlock Text="{Binding DetailText}" Foreground="{StaticResource SecondaryBrush}"/>
+                                        <TextBlock Text="{Binding TaskText}" Foreground="{StaticResource AccentBrush}" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>

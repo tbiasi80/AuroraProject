@@ -167,6 +167,7 @@ public sealed class GanttControl : FrameworkElement
         var labelBrush = Brush("#AABDD2");
         DrawHeaderLabel(dc, "WBS", 16, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabel(dc, "ATTIVITÃ€", 66, 19, pixelsPerDip, labelBrush);
+        DrawHeaderLabel(dc, "RISORSE", tableW - 196, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabelRight(dc, "DURATA", tableW - 114, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabelRight(dc, "INIZIO", tableW - 62, 19, pixelsPerDip, labelBrush);
 
@@ -297,9 +298,33 @@ public sealed class GanttControl : FrameworkElement
             indent += 13;
         }
 
+        var resourceText = string.Join(", ", task.ResourceIds
+            .Select(id => _project?.FindResource(id))
+            .Where(r => r != null)
+            .Select(r => r!.Initials));
+        if (!string.IsNullOrWhiteSpace(resourceText))
+        {
+            var rft = Text(resourceText, 9.5, Brush("#9FB3C8"), Body, pixelsPerDip, 62);
+            dc.DrawText(rft, new Point(tableW - 196, centerY - rft.Height / 2));
+        }
+
+        if (task.HasResourceOverload)
+        {
+            var alert = new StreamGeometry();
+            using (var ctx = alert.Open())
+            {
+                ctx.BeginFigure(new Point(indent - 10, centerY - 6), true, true);
+                ctx.LineTo(new Point(indent - 19, centerY + 6), true, false);
+                ctx.LineTo(new Point(indent - 1, centerY + 6), true, false);
+            }
+            alert.Freeze();
+            dc.DrawGeometry(Brush("#FB7185"), null, alert);
+            indent += 14;
+        }
+
         var nameBrush = isSummary ? Brush("#EAF2FF") : task.IsDone ? Brush("#C9D6EA") : Brush("#DCE7F7");
         var name = task.Name;
-        var nameMax = tableW - indent - 128;
+        var nameMax = tableW - indent - 215;
         var ft = Text(name, isSummary ? 12.0 : 11.6, nameBrush, isSummary ? BodyBold : Body, pixelsPerDip, nameMax);
         dc.DrawText(ft, new Point(indent, centerY - ft.Height / 2));
 

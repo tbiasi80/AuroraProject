@@ -4,7 +4,7 @@ Versione personale di ProjectLibre riscritta in C# .NET 10 / WPF con interfaccia
 
 Include una sezione **Project Charter** con 11 capitoli (informazioni generali, business case, obiettivi, scope, deliverable, rischi, milestone, budget, stakeholder, autorità del PM, firme), anteprima dal vivo, stampa con `PrintDialog` ed esportazione PDF/DOCX dirette senza dipendenze esterne. I dati del charter sono salvati insieme al progetto nel file `.aplan`.
 
-Il grafico a barre mostra un rettangolo per giorno (asse X), con l'asse Y in ore: la barra grigia è la capacità disponibile (70% delle ore/giorno × unità, con eventuali periodi part-time), la parte azzurra il carico effettivo e la parte rossa l'eventuale eccesso.
+Il grafico a barre mostra un rettangolo per giorno (asse X), con l'asse Y in ore: la barra grigia è la capacità disponibile (70% delle ore/giorno × unità, con eventuali periodi part-time), la parte azzurra il carico effettivo e la parte rossa l'eventuale eccesso. Ogni giornata in eccesso riporta le attività che l'hanno generata; le stesse attività hanno un triangolo di allerta nel Gantt, una colonna con le risorse assegnate e, se selezionate, il dettaglio dei giorni/risorse in eccesso.
 
 ## Compilazione
 

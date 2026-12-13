@@ -63,7 +63,8 @@ public partial class ResourceLoadView : UserControl, IProjectPage
                 {
                     DateText = day.Date.ToString("dd/MM/yyyy", It),
                     DetailText = $"{day.Load:0.0} h allocate / {day.Capacity:0.0} h disponibili " +
-                                 $"(+{day.Load - day.Capacity:0.0} h)"
+                                 $"(+{day.Load - day.Capacity:0.0} h)",
+                    TaskText = day.CausedBy
                 });
             }
         }
