@@ -13,8 +13,9 @@ public class ResourceLoadChart : Control
         nameof(Series), typeof(IReadOnlyList<ResourceLoadDay>), typeof(ResourceLoadChart),
         new PropertyMetadata(null, OnSeriesChanged));
 
-    private static readonly Brush LabelBrush = new SolidColorBrush(Color.FromRgb(150, 169, 192));
+    private static readonly Brush LabelBrush = new SolidColorBrush(Color.FromRgb(182, 199, 210));
     private static readonly Brush LunchBrush = new SolidColorBrush(Color.FromRgb(58, 48, 38));
+    private static readonly Brush CapacityBrush = new SolidColorBrush(Color.FromRgb(44, 75, 86));
     private static readonly Dictionary<int, Brush> BrushCache = new();
 
     public IReadOnlyList<ResourceLoadDay>? Series
@@ -55,25 +56,39 @@ public class ResourceLoadChart : Control
         var slots = Scheduler.HourSlots;
         var rowH = plotH / slots.Length;
         var colW = plotW / series.Count;
+        var maxAlloc = series.Max(d => d.Hours.Length == slots.Length ? d.Hours.Max() : 0);
+        var maxCap = series.Max(d => d.Capacity / slots.Length);
+        var scale = Math.Max(1.0, Math.Max(maxAlloc, maxCap));
 
         for (var i = 0; i < series.Count; i++)
         {
             var x = labelW + i * colW;
             var day = series[i];
             var hours = day.Hours.Length == slots.Length ? day.Hours : new double[slots.Length];
+            var capacityPerSlot = day.Capacity / slots.Length;
             for (var s = 0; s < slots.Length; s++)
             {
-                var y = pad + s * rowH;
-                dc.DrawRectangle(BrushFor(hours[s]), null, new Rect(x, y, Math.Max(1, colW - 1), rowH - 1));
+                var bottom = pad + (s + 1) * rowH;
+                var mutedH = Math.Min(rowH, capacityPerSlot / scale * rowH);
+                dc.DrawRectangle(CapacityBrush, null,
+                    new Rect(x, bottom - mutedH, Math.Max(1, colW - 1), mutedH));
+
+                var allocated = hours[s];
+                if (allocated > 0.01)
+                {
+                    var vividH = Math.Min(rowH, allocated / scale * rowH);
+                    dc.DrawRectangle(BrushFor(allocated, day.IsOverload), null,
+                        new Rect(x, bottom - vividH, Math.Max(1, colW - 1), vividH));
+                }
             }
             if (day.IsOverload)
-                dc.DrawRectangle(Brushes.OrangeRed, null, new Rect(x, pad - 5, Math.Max(1, colW - 1), 3));
+                dc.DrawRectangle(Brushes.OrangeRed, null, new Rect(x, pad - 6, Math.Max(1, colW - 1), 4));
 
             var label = day.Date.ToString("dd/MM", CultureInfo.GetCultureInfo("it-IT"));
             var formatted = new FormattedText(label, CultureInfo.GetCultureInfo("it-IT"), FlowDirection.LeftToRight,
-                new Typeface("Segoe UI"), 8, LabelBrush, 1.0);
-            dc.PushTransform(new RotateTransform(-90, x + colW / 2, pad + plotH + 4));
-            dc.DrawText(formatted, new Point(-formatted.Width / 2, 0));
+                new Typeface("Segoe UI"), 9, day.IsOverload ? Brushes.OrangeRed : LabelBrush, 1.0);
+            dc.PushTransform(new RotateTransform(-90, x + colW / 2, ActualHeight - 6));
+            dc.DrawText(formatted, new Point(0, 0));
             dc.Pop();
         }
 
@@ -90,23 +105,19 @@ public class ResourceLoadChart : Control
         }
     }
 
-    private static Brush BrushFor(double value)
+    private static Brush BrushFor(double value, bool hot)
     {
-        var key = (int)Math.Round(Math.Min(4, Math.Max(0, value)) * 10);
+        var key = (hot ? 1000 : 0) + (int)Math.Round(Math.Min(4, Math.Max(0, value)) * 10);
         if (BrushCache.TryGetValue(key, out var cached)) return cached;
 
         Color color;
-        if (value <= 0.01) color = Color.FromRgb(19, 32, 43);
+        if (hot) color = Color.FromRgb(251, 90, 105);
         else if (value <= 1.0)
         {
             var t = value;
-            color = Color.FromRgb((byte)(24 + 10 * t), (byte)(60 + 151 * t), (byte)(78 + 160 * t));
+            color = Color.FromRgb((byte)(34 + 12 * t), (byte)(180 + 31 * t), (byte)(205 + 33 * t));
         }
-        else
-        {
-            var u = Math.Min(1, (value - 1) / 2);
-            color = Color.FromRgb(251, (byte)(150 - 90 * u), (byte)(160 - 100 * u));
-        }
+        else color = Color.FromRgb(251, 150, 160);
         var brush = new SolidColorBrush(color);
         brush.Freeze();
         BrushCache[key] = brush;
