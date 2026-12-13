@@ -494,3 +494,6 @@ $RECYCLE.BIN/
 /usage.json
 /build-activity.log
 /app/shots/
+
+# Output di publish locale
+/publish/
