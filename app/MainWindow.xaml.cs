@@ -43,6 +43,7 @@ public partial class MainWindow : Window
         _pages["resources"] = new ResourcesView();
         _pages["calendar"] = new CalendarPage();
         _pages["report"] = new ReportView();
+        _pages["charter"] = new CharterView();
 
         foreach (var page in _pages.Values.Distinct())
         {
@@ -93,6 +94,7 @@ public partial class MainWindow : Window
             "resources" => NavResources,
             "calendar" => NavCalendar,
             "report" => NavReport,
+            "charter" => NavCharter,
             _ => NavGantt
         };
         startRadio.IsChecked = true;
@@ -289,6 +291,7 @@ public partial class MainWindow : Window
             "resources" => NavResources,
             "calendar" => NavCalendar,
             "report" => NavReport,
+            "charter" => NavCharter,
             _ => null
         };
 

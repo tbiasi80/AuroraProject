@@ -84,6 +84,13 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public void RefreshAll() => _project.Recalculate();
 
+    /// <summary>Segnala modifiche ai campi del charter (non gestite dai comandi del progetto).</summary>
+    public void MarkDirty()
+    {
+        IsDirty = true;
+        OnPropertyChanged(nameof(IsDirty));
+    }
+
     private void HookProject()
     {
         _project.Changed += OnProjectChanged;

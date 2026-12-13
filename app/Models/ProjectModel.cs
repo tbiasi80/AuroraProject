@@ -100,6 +100,27 @@ public class ScheduleSummary
 
 public class Project
 {
+    private ProjectCharter _charter = new();
+
+    public Project()
+    {
+        _charter.Changed += OnCharterChanged;
+    }
+
+    private void OnCharterChanged() => Changed?.Invoke();
+
+    public ProjectCharter Charter
+    {
+        get => _charter;
+        set
+        {
+            if (ReferenceEquals(_charter, value)) return;
+            _charter.Changed -= OnCharterChanged;
+            _charter = value ?? new ProjectCharter();
+            _charter.Changed += OnCharterChanged;
+        }
+    }
+
     public string Name { get; set; } = "Nuovo progetto";
     public string Description { get; set; } = "";
     public DateTime StartDate { get; set; } = DateTime.Today;
