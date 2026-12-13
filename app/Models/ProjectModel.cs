@@ -22,6 +22,7 @@ public class ProjectTask
     public string Name { get; set; } = "";
     public TaskKind Kind { get; set; } = TaskKind.Task;
     public int DurationDays { get; set; } = 2;
+    public double PlannedEffortDays { get; set; } = 0; // 0 = uguale a DurationDays
     public double Progress { get; set; }
     public DateTime? StartNoEarlierThan { get; set; }
     public DateTime? BaselineStart { get; set; }
@@ -48,6 +49,7 @@ public class ProjectTask
     [JsonIgnore] public bool IsLate => IsLeaf && !IsDone && Finish.Date < DateTime.Today;
     [JsonIgnore] public int DisplayDuration => Kind == TaskKind.Milestone ? 0 : DurationDays;
     [JsonIgnore] public bool HasResourceOverload { get; set; }
+    [JsonIgnore] public double OverloadRatio { get; set; }
     [JsonIgnore] public string OverloadInfo { get; set; } = "";
     [JsonIgnore] public bool HasBaseline => BaselineStart.HasValue && BaselineFinish.HasValue;
 }

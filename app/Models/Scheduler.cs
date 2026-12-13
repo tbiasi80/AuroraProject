@@ -92,6 +92,7 @@ public static class Scheduler
             task.Cost = 0;
             task.EffortHours = 0;
             task.HasResourceOverload = false;
+            task.OverloadRatio = 0;
             task.OverloadInfo = "";
         }
 
@@ -199,6 +200,7 @@ public static class Scheduler
             var si = startIndex.TryGetValue(task.Id, out var s) ? s : 0;
             var fi = finishIndex.TryGetValue(task.Id, out var f) ? f : si;
             var duration = task.Kind == TaskKind.Milestone ? 0 : Math.Max(1, task.DurationDays);
+            var effortDays = task.PlannedEffortDays > 0 ? task.PlannedEffortDays : duration;
             task.Start = AddWorkingDays(start, si);
             task.Finish = AddWorkingDays(start, fi);
             task.SlackDays = lateFinish.TryGetValue(task.Id, out var lf) ? lf - Math.Max(0, duration - 1) - si : 0;
@@ -218,12 +220,12 @@ public static class Scheduler
                 if (resource == null) continue;
                 if (resource.Kind == ResourceKind.Work)
                 {
-                    var resourceCost = duration * (decimal)project.HoursPerDay * resource.Rate;
+                    var resourceCost = (decimal)effortDays * (decimal)project.HoursPerDay * resource.Rate;
                     cost += resourceCost;
                     totalResourceCost += resourceCost;
-                    task.EffortHours += duration * (decimal)project.HoursPerDay;
-                    totalEffort += duration * (decimal)project.HoursPerDay;
-                    resource.AssignedDays += duration;
+                    task.EffortHours += (decimal)effortDays * (decimal)project.HoursPerDay;
+                    totalEffort += (decimal)effortDays * (decimal)project.HoursPerDay;
+                    resource.AssignedDays += effortDays;
                 }
                 else
                 {
@@ -233,7 +235,7 @@ public static class Scheduler
                 }
 
                 resource.Cost += resource.Kind == ResourceKind.Work
-                    ? duration * (decimal)project.HoursPerDay * resource.Rate
+                    ? (decimal)effortDays * (decimal)project.HoursPerDay * resource.Rate
                     : resource.Rate * (decimal)Math.Max(1, resource.MaxUnits);
                 resource.AssignedTaskCount++;
             }
@@ -327,9 +329,13 @@ public static class Scheduler
                 var capacity = project.HoursPerDay * CapacityFactor * Math.Max(0, units);
                 var active = assigned.Where(t => t.Start.Date <= day && t.Finish.Date >= day).ToList();
                 var hours = new double[HourSlots.Length];
-                var perSlot = active.Count == 0 ? 0 : project.HoursPerDay / HourSlots.Length;
-                foreach (var _ in active)
+                foreach (var task in active)
+                {
+                    var effort = task.PlannedEffortDays > 0 ? task.PlannedEffortDays : task.DurationDays;
+                    var daily = project.HoursPerDay * effort / Math.Max(1, task.DurationDays);
+                    var perSlot = daily / HourSlots.Length;
                     for (var s = 0; s < hours.Length; s++) hours[s] += perSlot;
+                }
                 var point = new ResourceLoadDay
                 {
                     Date = day,
@@ -338,15 +344,14 @@ public static class Scheduler
                     Hours = hours,
                     CausedBy = string.Join(", ", active.Select(t => t.Name))
                 };
-                if (point.IsOverload)
+                foreach (var task in active)
                 {
+                    task.OverloadRatio = Math.Max(task.OverloadRatio, point.Ratio);
+                    if (!point.IsOverload) continue;
                     var note = $"{resource.Initials} {day:dd/MM}";
-                    foreach (var task in active)
-                    {
-                        if (!notes.TryGetValue(task.Id, out var list))
-                            notes[task.Id] = list = new List<string>();
-                        if (!list.Contains(note)) list.Add(note);
-                    }
+                    if (!notes.TryGetValue(task.Id, out var list))
+                        notes[task.Id] = list = new List<string>();
+                    if (!list.Contains(note)) list.Add(note);
                 }
                 series.Add(point);
             }

@@ -91,6 +91,44 @@ public sealed class MainViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(IsDirty));
     }
 
+    /// <summary>Quante attività andrebbero allungate per eliminare i picchi di carico.</summary>
+    public int CountTasksToRebalance()
+    {
+        _project.Recalculate();
+        return _project.Tasks.Count(t => t.HasResourceOverload && t.Kind != TaskKind.Milestone && t.DurationDays > 0);
+    }
+
+    /// <summary>
+    /// Allunga le attività sovraccariche in base al rapporto carico/capacità,
+    /// mantenendo invariato lo sforzo totale e lasciando che lo Scheduler rispetti le dipendenze.
+    /// </summary>
+    public int RedistributeLoad()
+    {
+        var changed = 0;
+        for (var pass = 0; pass < 4; pass++)
+        {
+            _project.Recalculate();
+            var tasks = _project.Tasks
+                .Where(t => t.HasResourceOverload && t.Kind != TaskKind.Milestone && t.DurationDays > 0)
+                .ToList();
+            if (tasks.Count == 0) break;
+
+            foreach (var task in tasks)
+            {
+                var effort = task.PlannedEffortDays > 0 ? task.PlannedEffortDays : task.DurationDays;
+                task.PlannedEffortDays = effort;
+                var target = (int)Math.Ceiling(effort * Math.Max(1.01, task.OverloadRatio));
+                target = Math.Min(120, Math.Max(task.DurationDays + 1, target));
+                if (target == task.DurationDays) continue;
+                task.DurationDays = target;
+                changed++;
+            }
+        }
+        _project.Recalculate();
+        if (changed > 0) MarkDirty();
+        return changed;
+    }
+
     private void HookProject()
     {
         _project.Changed += OnProjectChanged;
@@ -360,7 +398,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     private ResourceLoadItem ToLoadItem(ProjectResource r)
     {
-        var load = Math.Clamp(r.LoadPercent, 0, 100);
+        var peak = r.PeakLoad * 100;
+        var load = Math.Clamp(peak, 0, 100);
         return new ResourceLoadItem
         {
             Id = r.Id,
@@ -371,7 +410,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             RateText = r.Kind == ResourceKind.Work
                 ? $"{FormatMoney(r.Rate)}/h"
                 : $"{FormatMoney(r.Rate)}/unitÃ ",
-            LoadText = $"{r.LoadPercent:0}%",
+            LoadText = $"{peak:0}%",
             TasksText = $"{r.AssignedTaskCount} {(r.AssignedTaskCount == 1 ? "attivitÃ " : "attivitÃ ")}",
             CostText = FormatMoney(r.Cost),
             LoadPercent = load,
@@ -472,6 +511,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ProjectTask AddTask(ProjectTask draft, ProjectTask? after)
     {
         draft.Id = _project.NextTaskId++;
+        draft.PlannedEffortDays = draft.Kind == TaskKind.Milestone ? 0 : draft.DurationDays;
         draft.ParentId = after == null
             ? 0
             : after.Kind == TaskKind.Summary || after.Children.Count > 0
@@ -495,6 +535,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         existing.Name = draft.Name;
         existing.Kind = draft.Kind;
         existing.DurationDays = draft.Kind == TaskKind.Milestone ? 0 : Math.Max(1, draft.DurationDays);
+        existing.PlannedEffortDays = existing.Kind == TaskKind.Milestone ? 0 : existing.DurationDays;
         existing.Progress = draft.Progress;
         existing.StartNoEarlierThan = draft.StartNoEarlierThan;
         existing.FixedCost = draft.FixedCost;

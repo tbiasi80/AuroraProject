@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using AuroraPlan.Models;
+using AuroraPlan.ViewModels;
 
 namespace AuroraPlan.Views;
 
@@ -11,6 +12,8 @@ public partial class ResourceLoadView : UserControl, IProjectPage
     private readonly ObservableCollection<ProjectResource> _resources = new();
     private Project? _project;
     private static readonly CultureInfo It = CultureInfo.GetCultureInfo("it-IT");
+    private MainViewModel? Vm => DataContext as MainViewModel;
+    private MainWindow? Host => Window.GetWindow(this) as MainWindow;
 
     public ResourceLoadView()
     {
@@ -28,6 +31,27 @@ public partial class ResourceLoadView : UserControl, IProjectPage
     }
 
     private void OnProjectChanged() => Reload();
+
+    private void Redistribute_Click(object sender, RoutedEventArgs e)
+    {
+        var vm = Vm;
+        if (vm == null) return;
+        var count = vm.CountTasksToRebalance();
+        if (count == 0)
+        {
+            Host?.ShowToast("Nessuna sovrallocazione da correggere");
+            return;
+        }
+        var answer = MessageBox.Show(Window.GetWindow(this),
+            $"{count} attività superano la capacità giornaliera. Allungarne la durata per distribuire il carico " +
+            "mantenendo lo sforzo totale? Le dipendenze verranno ricalcolate.",
+            "Ribilanciamento del carico", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (answer != MessageBoxResult.Yes) return;
+
+        var changed = vm.RedistributeLoad();
+        Reload();
+        Host?.ShowToast($"Carico ribilanciato: {changed} attività aggiornate");
+    }
 
     private void Reload()
     {
