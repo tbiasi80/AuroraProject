@@ -527,3 +527,6 @@ $RECYCLE.BIN/
 
 # Output di publish successivi
 /publish-v11/
+
+# Output di publish successivi
+/publish-v12/

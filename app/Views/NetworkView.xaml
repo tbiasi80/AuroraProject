@@ -30,7 +30,7 @@
                     </Border>
                 </StackPanel>
                 <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#B5C7DA">
-                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  Â·  " Foreground="#3F5471"/><Run Text="{Binding DependencyCountText, Mode=OneWay}"/><Run Text="  Â·  " Foreground="#3F5471"/><Run Text="{Binding TaskCountText, Mode=OneWay}"/>
+                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="{Binding DependencyCountText, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="{Binding TaskCountText, Mode=OneWay}"/>
                 </TextBlock>
             </StackPanel>
 
@@ -44,7 +44,7 @@
                 <Button Style="{StaticResource AccentButton}" Click="OpenTasks_Click">
                     <StackPanel Orientation="Horizontal">
                         <Path Data="M4,5.5 H20 M4,12 H20 M4,18.5 H20" Stroke="#041018" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="13" Height="13" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                        <TextBlock Text="Foglio attivitÃ " Foreground="#041018" FontWeight="Bold"/>
+                        <TextBlock Text="Foglio attività" Foreground="#041018" FontWeight="Bold"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -60,7 +60,7 @@
 
             <Border Grid.Column="0" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <StackPanel>
-                    <TextBlock Text="ATTIVITÃ€ NEL RETICOLO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
+                    <TextBlock Text="ATTIVITÀ NEL RETICOLO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                     <TextBlock Text="{Binding TaskCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2"/>
                     <TextBlock Text="{Binding DoneSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
@@ -70,7 +70,7 @@
                 <StackPanel>
                     <TextBlock Text="COLLEGAMENTI" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                     <TextBlock Text="{Binding DependencyCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource AccentBrush}"/>
-                    <TextBlock Text="precedenze tra attivitÃ " FontSize="10" Foreground="#AEC0D4"/>
+                    <TextBlock Text="precedenze tra attività" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
             </Border>
 
@@ -109,17 +109,17 @@
 
                 <StackPanel Grid.Column="1" Margin="13,0,18,0" VerticalAlignment="Center">
                     <TextBlock FontSize="12.5" FontWeight="SemiBold" Foreground="#EAF2FF">
-                        <Run Text="Che cos'Ã¨: la rete logica, cioÃ¨ il diagramma PERT/CPM del piano"/>
+                        <Run Text="Che cos'è: la rete logica, cioè il diagramma PERT/CPM del piano"/>
                     </TextBlock>
                     <TextBlock Margin="0,3,0,0" FontSize="10.6" Foreground="#B5C7DA" TextWrapping="Wrap">
-                        <Run Text="Ãˆ la versione moderna del PERT (attivitÃ  sui nodi): ogni nodo mostra inizio e fine precoci (IP/FP) e tardivi (IT/FT), mentre M Ã¨ il margine. Le frecce sono le precedenze; il percorso rosso a margine zero Ã¨ quello critico e decide la durata del progetto."/>
+                        <Run Text="È la versione moderna del PERT (attività sui nodi): ogni nodo mostra inizio e fine precoci (IP/FP) e tardivi (IT/FT), mentre M è il margine. Le frecce sono le precedenze; il percorso rosso a margine zero è quello critico e decide la durata del progetto."/>
                     </TextBlock>
                 </StackPanel>
 
                 <Border Grid.Column="2" Style="{StaticResource PillBorder}" Padding="11,6" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="6" Height="6" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                        <TextBlock Text="AttivitÃ  sui nodi" FontSize="9.5" FontWeight="SemiBold" Foreground="#9FB2CC"/>
+                        <TextBlock Text="Attività sui nodi" FontSize="9.5" FontWeight="SemiBold" Foreground="#9FB2CC"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -141,7 +141,7 @@
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="Analisi PERT delle precedenze" Style="{StaticResource CardTitleText}"/>
                         <Border Style="{StaticResource PillBorder}" Margin="12,0,0,0" Padding="8,3" Background="#101D2F" BorderBrush="#20324C">
-                            <TextBlock Text="PERT Â· CPM" FontSize="9" Foreground="#22D3EE" FontWeight="SemiBold"/>
+                            <TextBlock Text="PERT · CPM" FontSize="9" Foreground="#22D3EE" FontWeight="SemiBold"/>
                         </Border>
                     </StackPanel>
 
@@ -177,7 +177,7 @@
                             <Ellipse Width="6" Height="6" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="Critica" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,0,0"/>
                         </StackPanel>
-                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="IP/FP = precoci Â· IT/FT = tardivi Â· M = margine Â· doppio clic per modificare" FontSize="9.5" Foreground="#8A9FB8"/>
+                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="IP/FP = precoci · IT/FT = tardivi · M = margine · doppio clic per modificare" FontSize="9.5" Foreground="#8A9FB8"/>
                     </Grid>
                 </Border>
             </Grid>

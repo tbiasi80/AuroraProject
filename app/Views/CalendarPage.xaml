@@ -24,7 +24,7 @@
                     </Border>
                 </StackPanel>
                 <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#B5C7DA">
-                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  Â·  " Foreground="#3F5471"/><Run Text="AttivitÃ , scadenze e carico distribuiti nel mese"/>
+                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="Attività, scadenze e carico distribuiti nel mese"/>
                 </TextBlock>
             </StackPanel>
 

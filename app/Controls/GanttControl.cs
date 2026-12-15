@@ -166,7 +166,7 @@ public sealed class GanttControl : FrameworkElement
         // Table header
         var labelBrush = Brush("#AABDD2");
         DrawHeaderLabel(dc, "WBS", 16, 19, pixelsPerDip, labelBrush);
-        DrawHeaderLabel(dc, "ATTIVITÃ€", 66, 19, pixelsPerDip, labelBrush);
+        DrawHeaderLabel(dc, "ATTIVITÀ", 66, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabel(dc, "RISORSE", tableW - 196, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabelRight(dc, "DURATA", tableW - 114, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabelRight(dc, "INIZIO", tableW - 62, 19, pixelsPerDip, labelBrush);
@@ -341,7 +341,7 @@ public sealed class GanttControl : FrameworkElement
         var ft = Text(name, isSummary ? 12.0 : 11.6, nameBrush, isSummary ? BodyBold : Body, pixelsPerDip, nameMax);
         dc.DrawText(ft, new Point(indent, centerY - ft.Height / 2));
 
-        var durationText = isMilestone ? "â—†" : task.DisplayDuration + " gg";
+        var durationText = isMilestone ? "◆" : task.DisplayDuration + " gg";
         var durFt = Text(durationText, 10, Brush("#7F95B3"), Body, pixelsPerDip);
         dc.DrawText(durFt, new Point(tableW - 114 - durFt.Width, centerY - durFt.Height / 2));
 
@@ -514,8 +514,8 @@ public sealed class GanttControl : FrameworkElement
     private void DrawEmpty(DrawingContext dc)
     {
         var pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var ft = Text("Nessuna attivitÃ  nel piano", 16, Brush("#C2D5E8"), Display, pixelsPerDip);
-        var sub = Text("Aggiungi la prima attivitÃ  per vedere il diagramma di Gantt.", 12, Brush("#8A9FB8"), Body, pixelsPerDip);
+        var ft = Text("Nessuna attività nel piano", 16, Brush("#C2D5E8"), Display, pixelsPerDip);
+        var sub = Text("Aggiungi la prima attività per vedere il diagramma di Gantt.", 12, Brush("#8A9FB8"), Body, pixelsPerDip);
         dc.DrawText(ft, new Point(ActualWidth / 2 - ft.Width / 2, ActualHeight / 2 - 20));
         dc.DrawText(sub, new Point(ActualWidth / 2 - sub.Width / 2, ActualHeight / 2 + 8));
     }

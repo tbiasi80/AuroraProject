@@ -40,7 +40,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public string ProjectName => _project.Name;
     public string ProjectDescription => string.IsNullOrWhiteSpace(_project.Description)
-        ? "Pianifica attivitÃ , risorse e budget in un unico spazio di lavoro."
+        ? "Pianifica attività, risorse e budget in un unico spazio di lavoro."
         : _project.Description;
 
     public double Progress => Math.Round(_project.Summary.Progress, 0);
@@ -48,15 +48,15 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string StartText => _project.Summary.Start.ToString("dd MMM", It);
     public string FinishText => _project.Summary.Finish.ToString("dd MMM yyyy", It);
     public string FullFinishText => _project.Summary.Finish.ToString("dddd d MMMM yyyy", It);
-    public string DateRangeText => $"{StartText} â†’ {FinishText}";
-    public string TodayText => $"OGGI Â· {DateTime.Today.ToString("dd MMM yyyy", It).ToUpperInvariant()}";
+    public string DateRangeText => $"{StartText} → {FinishText}";
+    public string TodayText => $"OGGI · {DateTime.Today.ToString("dd MMM yyyy", It).ToUpperInvariant()}";
 
     public string StatusText { get; private set; } = "In corso";
     public Brush StatusBrush { get; private set; } = DisplayFactory.Brush("#22D3EE");
-    public string BudgetText { get; private set; } = "â‚¬ 0";
+    public string BudgetText { get; private set; } = "€ 0";
     public string CostDetailText { get; private set; } = "";
     public string EffortText { get; private set; } = "0 h";
-    public string TaskCountText { get; private set; } = "0 attivitÃ ";
+    public string TaskCountText { get; private set; } = "0 attività";
     public string DoneCountText { get; private set; } = "0 completate";
     public string DoneRatioText { get; private set; } = "0 / 0";
     public string LateCountText { get; private set; } = "0";
@@ -67,14 +67,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string HeaderMetaText { get; private set; } = "";
     public string MilestoneCountText { get; private set; } = "0";
     public string NextDeadlineName { get; private set; } = "Nessuna scadenza";
-    public string NextDeadlineText { get; private set; } = "â€”";
+    public string NextDeadlineText { get; private set; } = "—";
     public string CriticalShareText { get; private set; } = "0%";
     public string LateShareText { get; private set; } = "0%";
-    public string AvgRateText { get; private set; } = "â‚¬ 0/h";
-    public string DoneSummaryText { get; private set; } = "0 attivitÃ  completate";
-    public string CriticalSummaryText { get; private set; } = "0 attivitÃ  a margine zero";
+    public string AvgRateText { get; private set; } = "€ 0/h";
+    public string DoneSummaryText { get; private set; } = "0 attività completate";
+    public string CriticalSummaryText { get; private set; } = "0 attività a margine zero";
     public string AverageSlackText { get; private set; } = "0 gg";
-    public string ResourceCostText { get; private set; } = "â‚¬ 0";
+    public string ResourceCostText { get; private set; } = "€ 0";
     public string ReportNarrative { get; private set; } = "";
     public string BaselineText { get; private set; } = "Nessuna baseline";
     public string BaselineDeltaText { get; private set; } = "Salva una baseline per confrontare le date";
@@ -169,9 +169,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         }
 
         BudgetText = FormatMoney(summary.TotalCost);
-        CostDetailText = $"{FormatMoney(summary.ResourceCost)} risorse Â· {FormatMoney(summary.FixedCost)} fissi";
+        CostDetailText = $"{FormatMoney(summary.ResourceCost)} risorse · {FormatMoney(summary.FixedCost)} fissi";
         EffortText = $"{summary.EffortHours.ToString("N0", It)} h";
-        TaskCountText = $"{summary.TaskCount} attivitÃ ";
+        TaskCountText = $"{summary.TaskCount} attività";
         DoneCountText = $"{summary.DoneCount} completate";
         DoneRatioText = $"{summary.DoneCount} / {summary.TaskCount}";
         LateCountText = summary.LateCount.ToString(It);
@@ -180,19 +180,19 @@ public sealed class MainViewModel : INotifyPropertyChanged
         RemainingDaysText = $"{daysLeft} gg";
         ResourceCountText = $"{summary.ResourceCount} persone";
         WeeksText = $"{Math.Max(1, Math.Ceiling(summary.WorkingDays / 5.0)):0} settimane";
-        HeaderMetaText = $"{summary.TaskCount} attivitÃ  Â· {phases.Count} fasi Â· {WeeksText}";
+        HeaderMetaText = $"{summary.TaskCount} attività · {phases.Count} fasi · {WeeksText}";
         MilestoneCountText = leaves.Count(t => t.Kind == TaskKind.Milestone).ToString(It);
         CriticalShareText = summary.TaskCount == 0 ? "0%" : $"{summary.CriticalCount * 100 / summary.TaskCount}%";
         LateShareText = summary.TaskCount == 0 ? "0%" : $"{summary.LateCount * 100 / summary.TaskCount}%";
         DoneSummaryText = $"{summary.DoneCount} completate";
-        CriticalSummaryText = $"{summary.CriticalCount} attivitÃ  a margine zero";
+        CriticalSummaryText = $"{summary.CriticalCount} attività a margine zero";
         var averageSlack = leaves.Count == 0 ? 0 : leaves.Average(t => Math.Max(0, t.SlackDays));
         AverageSlackText = $"{averageSlack:0.#} gg";
         ResourceCostText = FormatMoney(summary.ResourceCost);
 
         var workResources = _project.Resources.Where(r => r.Kind == ResourceKind.Work && r.Rate > 0).ToList();
         AvgRateText = workResources.Count == 0
-            ? "â‚¬ 0/h"
+            ? "€ 0/h"
             : FormatMoney(workResources.Average(r => r.Rate)) + "/h";
 
         Milestones = new ObservableCollection<MilestoneItem>(leaves
@@ -239,9 +239,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
         PhaseItems = new ObservableCollection<PhaseItem>(phases.Select((p, i) => new PhaseItem
         {
             Name = p.Name,
-            DatesText = $"{p.Start.ToString("dd MMM", It)} â†’ {p.Finish.ToString("dd MMM", It)}",
+            DatesText = $"{p.Start.ToString("dd MMM", It)} → {p.Finish.ToString("dd MMM", It)}",
             ProgressText = $"{p.Progress:0}%",
-            TaskCountText = $"{CountLeaves(p)} attivitÃ ",
+            TaskCountText = $"{CountLeaves(p)} attività",
             Progress = Math.Clamp(p.Progress, 0, 100),
             AccentBrush = DisplayFactory.Brush(Theme.ForIndex(i))
         }));
@@ -279,7 +279,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 CostText = FormatMoney(r.Cost),
                 HoursText = r.Kind == ResourceKind.Work
                     ? $"{(r.AssignedDays * _project.HoursPerDay).ToString("N0", It)} h"
-                    : $"{r.MaxUnits:0} unitÃ ",
+                    : $"{r.MaxUnits:0} unità",
                 LoadPercent = Math.Clamp(r.LoadPercent, 0, 100),
                 AccentBrush = DisplayFactory.Brush(Theme.ForIndex(r.AccentIndex))
             }));
@@ -320,12 +320,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 Id = t.Id,
                 Wbs = t.Wbs,
                 Name = t.Name,
-                KindGlyph = milestone ? "â—†" : summary ? "â–¾" : "â€¢",
+                KindGlyph = milestone ? "◆" : summary ? "▾" : "•",
                 DurationText = milestone ? "Milestone" : $"{t.DisplayDuration} gg",
                 StartText = t.Start.ToString("dd MMM", It),
                 FinishText = t.Finish.ToString("dd MMM yy", It),
-                PredecessorText = predecessorNames.Any() ? string.Join(", ", predecessorNames) : "â€”",
-                ResourceText = resourceNames.Any() ? string.Join(", ", resourceNames) : "â€”",
+                PredecessorText = predecessorNames.Any() ? string.Join(", ", predecessorNames) : "—",
+                ResourceText = resourceNames.Any() ? string.Join(", ", resourceNames) : "—",
                 ProgressText = $"{t.Progress:0}%",
                 CostText = FormatMoney(t.Cost),
                 SlackText = summary ? "" : $"{Math.Max(0, t.SlackDays)} gg margine",
@@ -350,7 +350,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         if (_project.BaselineSavedAt.HasValue)
         {
-            BaselineText = "Baseline Â· " + _project.BaselineSavedAt.Value.ToString("dd MMM yyyy", It);
+            BaselineText = "Baseline · " + _project.BaselineSavedAt.Value.ToString("dd MMM yyyy", It);
             var baselineFinish = _project.Tasks
                 .Where(t => t.BaselineFinish.HasValue)
                 .Select(t => t.BaselineFinish!.Value)
@@ -373,22 +373,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (next != null)
         {
             NextDeadlineName = next.Name;
-            NextDeadlineText = $"{next.Finish.ToString("dd MMM", It)} Â· {Relative(next.Finish)}";
+            NextDeadlineText = $"{next.Finish.ToString("dd MMM", It)} · {Relative(next.Finish)}";
         }
         else
         {
             NextDeadlineName = "Nessuna scadenza aperta";
-            NextDeadlineText = "Tutte le attivitÃ  sono completate";
+            NextDeadlineText = "Tutte le attività sono completate";
         }
 
         ReportNarrative =
-            $"{_project.Name} Ã¨ al {ProgressText} del percorso, con {summary.DoneCount} attivitÃ  su {summary.TaskCount} completate. " +
+            $"{_project.Name} è al {ProgressText} del percorso, con {summary.DoneCount} attività su {summary.TaskCount} completate. " +
             $"Il piano copre {WeeksText} e si chiude il {FullFinishText}. " +
-            $"Il budget stimato Ã¨ di {BudgetText}, di cui {FormatMoney(summary.ResourceCost)} per il lavoro del team e {FormatMoney(summary.FixedCost)} di costi fissi. " +
+            $"Il budget stimato è di {BudgetText}, di cui {FormatMoney(summary.ResourceCost)} per il lavoro del team e {FormatMoney(summary.FixedCost)} di costi fissi. " +
             (summary.LateCount > 0
-                ? $"{summary.LateCount} attivitÃ  risultano oltre la data prevista e richiedono attenzione."
-                : "Nessuna attivitÃ  Ã¨ attualmente in ritardo.") +
-            $" {summary.CriticalCount} attivitÃ  si trovano sul percorso critico e determinano la data di rilascio." +
+                ? $"{summary.LateCount} attività risultano oltre la data prevista e richiedono attenzione."
+                : "Nessuna attività è attualmente in ritardo.") +
+            $" {summary.CriticalCount} attività si trovano sul percorso critico e determinano la data di rilascio." +
             (_project.BaselineSavedAt.HasValue
                 ? $" {BaselineDeltaText} (baseline del {_project.BaselineSavedAt.Value.ToString("dd MMMM yyyy", It)})."
                 : "");
@@ -404,14 +404,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
         {
             Id = r.Id,
             Name = r.Name,
-            Role = string.IsNullOrWhiteSpace(r.Role) ? "â€”" : r.Role,
+            Role = string.IsNullOrWhiteSpace(r.Role) ? "—" : r.Role,
             Initials = r.Initials,
             KindLabel = r.KindLabel,
             RateText = r.Kind == ResourceKind.Work
                 ? $"{FormatMoney(r.Rate)}/h"
-                : $"{FormatMoney(r.Rate)}/unitÃ ",
+                : $"{FormatMoney(r.Rate)}/unità",
             LoadText = $"{peak:0}%",
-            TasksText = $"{r.AssignedTaskCount} {(r.AssignedTaskCount == 1 ? "attivitÃ " : "attivitÃ ")}",
+            TasksText = $"{r.AssignedTaskCount} {(r.AssignedTaskCount == 1 ? "attività" : "attività")}",
             CostText = FormatMoney(r.Cost),
             LoadPercent = load,
             AccentBrush = DisplayFactory.ResourceBrush(r),
@@ -435,7 +435,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         return $"{-days} gg fa";
     }
 
-    public static string FormatMoney(decimal value) => "â‚¬ " + value.ToString("N0", It);
+    public static string FormatMoney(decimal value) => "€ " + value.ToString("N0", It);
 
     // ---------------- Project commands ----------------
 

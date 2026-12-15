@@ -38,12 +38,12 @@
 
                 <TextBlock Text="DATA DI INIZIO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,18,0,6"/>
                 <TextBox x:Name="DateBox" Style="{StaticResource FieldBox}" Width="190" HorizontalAlignment="Left"/>
-                <TextBlock Text="Formato gg/mm/aaaa Â· se cade nel weekend viene spostata al lunedÃ¬" FontSize="9.5" Foreground="#7A8FA8" Margin="1,7,0,0"/>
+                <TextBlock Text="Formato gg/mm/aaaa · se cade nel weekend viene spostata al lunedì" FontSize="9.5" Foreground="#7A8FA8" Margin="1,7,0,0"/>
 
                 <Border Background="#66101C2D" CornerRadius="11" Padding="13,11" Margin="0,20,0,0">
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
-                        <TextBlock Text="Potrai aggiungere attivitÃ , fasi e risorse subito dopo." FontSize="10.5" Foreground="#C2D5E8" TextWrapping="Wrap"/>
+                        <TextBlock Text="Potrai aggiungere attività, fasi e risorse subito dopo." FontSize="10.5" Foreground="#C2D5E8" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
 

@@ -338,7 +338,7 @@ public sealed class NetworkControl : FrameworkElement
     {
         var pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         var title = Text("Nessun collegamento da disegnare", 16, Brush("#C2D5E8"), Display, pixelsPerDip);
-        var sub = Text("Aggiungi attivitÃ  e predecessori per vedere il reticolo logico.", 12, Brush("#8A9FB8"), Body, pixelsPerDip);
+        var sub = Text("Aggiungi attività e predecessori per vedere il reticolo logico.", 12, Brush("#8A9FB8"), Body, pixelsPerDip);
         var cx = Math.Max(260, ActualWidth / 2);
         var cy = Math.Max(160, ActualHeight / 2);
         dc.DrawText(title, new Point(cx - title.Width / 2, cy - 20));

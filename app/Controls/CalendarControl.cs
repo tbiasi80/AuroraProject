@@ -119,7 +119,7 @@ public sealed class CalendarControl : FrameworkElement
                     var fill = new SolidColorBrush(Color.FromArgb(38, color.R, color.G, color.B));
                     dc.DrawRoundedRectangle(fill, null, chipRect, 4, 4);
                     dc.DrawRoundedRectangle(new SolidColorBrush(color), null, new Rect(x + 5, chipY + 2, 2.5, 10), 1.2, 1.2);
-                    var label = task.Kind == TaskKind.Milestone ? "â—† " + task.Name : task.Name;
+                    var label = task.Kind == TaskKind.Milestone ? "◆ " + task.Name : task.Name;
                     var ft = Text(label, 8.4, new SolidColorBrush(Color.FromArgb(225, 215, 230, 248)), Body, pixelsPerDip, cellW - 20);
                     dc.DrawText(ft, new Point(x + 11, chipY + 1));
                     chipY += 17;

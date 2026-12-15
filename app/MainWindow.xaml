@@ -109,7 +109,7 @@
                                     <TextBox x:Name="SearchBox" Style="{StaticResource FieldBox}" Background="Transparent" BorderThickness="0"
                                              Padding="0" FontSize="12" Foreground="#CFDDF0" VerticalContentAlignment="Center"
                                              TextChanged="SearchBox_TextChanged" KeyDown="SearchBox_KeyDown"/>
-                                    <TextBlock x:Name="SearchHint" Text="Cerca attivitÃ  o risorseâ€¦" FontSize="11.5" Foreground="#9AADC4"
+                                    <TextBlock x:Name="SearchHint" Text="Cerca attività o risorse…" FontSize="11.5" Foreground="#9AADC4"
                                                VerticalAlignment="Center" IsHitTestVisible="False"/>
                                 </Grid>
                             </Grid>
@@ -132,7 +132,7 @@
 
                         <Border Width="1" Height="24" Background="#18263C" Margin="0,0,12,0"/>
 
-                        <Border Width="32" Height="32" CornerRadius="16" Background="{StaticResource VioletGradient}" Margin="0,0,14,0" ToolTip="Elena Conti Â· Project Manager">
+                        <Border Width="32" Height="32" CornerRadius="16" Background="{StaticResource VioletGradient}" Margin="0,0,14,0" ToolTip="Elena Conti · Project Manager">
                             <Grid>
                                 <TextBlock Text="EC" FontFamily="{StaticResource DisplayFont}" FontSize="10.5" FontWeight="Bold" Foreground="#0A0718"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -187,7 +187,7 @@
                                         <Path Data="M4,5.5 H20 M4,12 H20 M4,18.5 H20 M1.8,5.5 H2 M1.8,12 H2 M1.8,18.5 H2"
                                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                               Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
-                                        <TextBlock Text="AttivitÃ " Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Attività" Margin="12,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
 

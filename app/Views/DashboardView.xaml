@@ -29,7 +29,7 @@
                     </Border>
                 </StackPanel>
                 <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#B5C7DA">
-                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  Â·  " Foreground="#3F5471"/><Run Text="{Binding DateRangeText, Mode=OneWay}"/><Run Text="  Â·  "/><Run Text="{Binding StatusText, Mode=OneWay}"/>
+                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="{Binding DateRangeText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding StatusText, Mode=OneWay}"/>
                 </TextBlock>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,10,0,0">
@@ -60,7 +60,7 @@
             <Border Grid.Column="0" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <Grid>
                     <StackPanel>
-                        <TextBlock Text="ATTIVITÃ€ TOTALI" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
+                        <TextBlock Text="ATTIVITÀ TOTALI" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                         <TextBlock Text="{Binding TaskCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2"/>
                         <TextBlock Text="{Binding DoneSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
                     </StackPanel>
@@ -103,7 +103,7 @@
                     <StackPanel>
                         <TextBlock Text="TEAM E RISORSE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                         <TextBlock Text="{Binding ResourceCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2"/>
-                        <TextBlock FontSize="10" Foreground="#AEC0D4"><Run Text="pianificate Â· "/><Run Text="{Binding EffortText, Mode=OneWay}"/></TextBlock>
+                        <TextBlock FontSize="10" Foreground="#AEC0D4"><Run Text="pianificate · "/><Run Text="{Binding EffortText, Mode=OneWay}"/></TextBlock>
                     </StackPanel>
                     <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="28" Height="28" CornerRadius="9" Background="#1A1630">
                         <Path Data="M9,4 A4,4 0 1 1 8.9,4 Z M2,20 C2,15 5,13 9,13 C13,13 16,15 16,20 M17.5,5 A2.8,2.8 0 1 1 17.4,5 Z M17,13 C20,13 22,15 22,20"
@@ -211,7 +211,7 @@
                                             <TextBlock Text="{Binding Name}" FontSize="11.8" Foreground="#D7E3F4" TextTrimming="CharacterEllipsis"/>
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="{Binding PhaseText}" FontSize="9" Foreground="#9AAEC6"/>
-                                                <TextBlock Text=" Â· " FontSize="9" Foreground="#3F5471"/>
+                                                <TextBlock Text=" · " FontSize="9" Foreground="#3F5471"/>
                                                 <TextBlock Text="{Binding DateText}" FontSize="9" Foreground="#9AAEC6"/>
                                             </StackPanel>
                                         </StackPanel>
@@ -271,14 +271,14 @@
                         <Grid Margin="0,0,0,7">
                             <StackPanel Orientation="Horizontal">
                                 <Ellipse Width="7" Height="7" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center"/>
-                                <TextBlock Text="AttivitÃ  critiche" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
+                                <TextBlock Text="Attività critiche" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding CriticalCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#EAF2FF" HorizontalAlignment="Right"/>
                         </Grid>
                         <Grid Margin="0,0,0,7">
                             <StackPanel Orientation="Horizontal">
                                 <Ellipse Width="7" Height="7" Fill="{StaticResource WarnBrush}" VerticalAlignment="Center"/>
-                                <TextBlock Text="AttivitÃ  in ritardo" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
+                                <TextBlock Text="Attività in ritardo" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding LateCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#EAF2FF" HorizontalAlignment="Right"/>
                         </Grid>

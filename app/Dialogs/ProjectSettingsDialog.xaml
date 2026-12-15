@@ -53,12 +53,12 @@
                             <TextBox x:Name="HoursBox" Style="{StaticResource FieldBox}"/>
                         </StackPanel>
                     </Grid>
-                    <TextBlock Text="Formato gg/mm/aaaa Â· le ore giornaliere moltiplicano durate e costi del team." FontSize="9.5" Foreground="#7A8FA8" Margin="1,7,0,0"/>
+                    <TextBlock Text="Formato gg/mm/aaaa · le ore giornaliere moltiplicano durate e costi del team." FontSize="9.5" Foreground="#7A8FA8" Margin="1,7,0,0"/>
 
                     <Border Background="#66101C2D" CornerRadius="11" Padding="13,11" Margin="0,20,0,0">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="7" Height="7" Fill="{StaticResource VioletBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
-                            <TextBlock Text="La data di avvio riallinea tutte le attivitÃ ; la baseline salvata resta come riferimento." FontSize="10.5" Foreground="#C2D5E8" TextWrapping="Wrap"/>
+                            <TextBlock Text="La data di avvio riallinea tutte le attività; la baseline salvata resta come riferimento." FontSize="10.5" Foreground="#C2D5E8" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 

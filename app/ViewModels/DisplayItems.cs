@@ -38,14 +38,14 @@ public sealed class TaskRowItem
     public int Id { get; init; }
     public string Wbs { get; init; } = "";
     public string Name { get; init; } = "";
-    public string KindGlyph { get; init; } = "â€¢";
+    public string KindGlyph { get; init; } = "•";
     public string DurationText { get; init; } = "";
     public string StartText { get; init; } = "";
     public string FinishText { get; init; } = "";
-    public string PredecessorText { get; init; } = "â€”";
-    public string ResourceText { get; init; } = "â€”";
+    public string PredecessorText { get; init; } = "—";
+    public string ResourceText { get; init; } = "—";
     public string ProgressText { get; init; } = "0%";
-    public string CostText { get; init; } = "â‚¬ 0";
+    public string CostText { get; init; } = "€ 0";
     public string SlackText { get; init; } = "";
     public double Progress { get; init; }
     public Thickness Indent { get; init; }

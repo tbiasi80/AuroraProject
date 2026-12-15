@@ -30,7 +30,7 @@
                     </Border>
                 </StackPanel>
                 <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#B5C7DA">
-                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  Â·  " Foreground="#3F5471"/><Run Text="{Binding HeaderMetaText, Mode=OneWay}"/>
+                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="{Binding HeaderMetaText, Mode=OneWay}"/>
                 </TextBlock>
                 <TextBlock x:Name="OverloadHint" Margin="0,5,0,0" FontSize="10"
                            Foreground="{StaticResource WarnBrush}" Visibility="Collapsed" TextWrapping="Wrap"/>
@@ -58,7 +58,7 @@
                 <Button Style="{StaticResource AccentButton}" Click="AddTask_Click">
                     <StackPanel Orientation="Horizontal">
                         <Path Data="M12,5 V19 M5,12 H19" Stroke="#041018" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                        <TextBlock Text="Nuova attivitÃ " Foreground="#041018" FontWeight="Bold"/>
+                        <TextBlock Text="Nuova attività" Foreground="#041018" FontWeight="Bold"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -124,7 +124,7 @@
                     <TextBlock Text="PERCORSO CRITICO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5,0,4">
                         <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="21" Foreground="{StaticResource DangerBrush}"/>
-                        <TextBlock Text="attivitÃ " FontSize="10.5" Foreground="#C2D5E8" VerticalAlignment="Bottom" Margin="7,0,0,4"/>
+                        <TextBlock Text="attività" FontSize="10.5" Foreground="#C2D5E8" VerticalAlignment="Bottom" Margin="7,0,0,4"/>
                     </StackPanel>
                     <StackPanel Grid.Row="2" Orientation="Horizontal">
                         <Border Width="46" Height="4" CornerRadius="2" Background="#FB7185" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -185,7 +185,7 @@
                             <Path Data="M7,1 L13,12 L1,12 Z" Fill="#FB7185" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/><TextBlock Text="Risorse in eccesso" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
                             <Path Data="M7,1 L13,12 L1,12 Z" Fill="#FBBF24" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/><TextBlock Text="In scadenza" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,0,0"/>
                         </StackPanel>
-                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="Doppio clic su un'attivitÃ  per modificarla" FontSize="9.5" Foreground="#7A8FA8"/>
+                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="Doppio clic su un'attività per modificarla" FontSize="9.5" Foreground="#7A8FA8"/>
                     </Grid>
                 </Border>
             </Grid>
