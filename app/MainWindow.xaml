@@ -227,6 +227,15 @@
                                     </StackPanel>
                                 </RadioButton>
 
+                                <RadioButton x:Name="NavKanban" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="kanban">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M3,4 H8 V20 H3 Z M10,4 H15 V13 H10 Z M17,4 H22 V17 H17 Z"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Kanban risorse" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </RadioButton>
+
                                 <RadioButton x:Name="NavCalendar" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="calendar">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Data="M3.5,5.5 H20.5 V20.5 H3.5 Z M3.5,9.5 H20.5 M7.5,3 V7 M16.5,3 V7"

@@ -42,6 +42,7 @@ public partial class MainWindow : Window
         _pages["network"] = new NetworkView();
         _pages["resources"] = new ResourcesView();
         _pages["load"] = new ResourceLoadView();
+        _pages["kanban"] = new ResourceKanbanView();
         _pages["calendar"] = new CalendarPage();
         _pages["report"] = new ReportView();
         _pages["charter"] = new CharterView();
@@ -94,6 +95,7 @@ public partial class MainWindow : Window
             "network" => NavNetwork,
             "resources" => NavResources,
             "load" => NavLoad,
+            "kanban" => NavKanban,
             "calendar" => NavCalendar,
             "report" => NavReport,
             "charter" => NavCharter,
@@ -292,6 +294,7 @@ public partial class MainWindow : Window
             "network" => NavNetwork,
             "resources" => NavResources,
             "load" => NavLoad,
+            "kanban" => NavKanban,
             "calendar" => NavCalendar,
             "report" => NavReport,
             "charter" => NavCharter,

@@ -1,0 +1,142 @@
+<UserControl x:Class="AuroraPlan.Views.ResourceKanbanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="KanbanCardTemplate">
+            <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="10"
+                    Padding="10,8" Margin="0,0,0,8" Cursor="Hand" MouseLeftButtonDown="Card_Click">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="{Binding Wbs}" FontSize="9" Foreground="#8FA4BC"/>
+                        <TextBlock Text="{Binding KindLabel}" FontSize="9" Foreground="{StaticResource AccentBrush}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                               TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding DateText}" Style="{StaticResource MutedText}" FontSize="10" Margin="0,3,0,0"/>
+                    <TextBlock Text="{Binding ProgressText}" FontSize="9" Foreground="{StaticResource SecondaryBrush}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Margin="28,18,28,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="2,0,2,16">
+            <TextBlock Text="TEAM E ATTIVITÀ" Style="{StaticResource EyebrowText}"/>
+            <TextBlock Text="Kanban per risorsa" Style="{StaticResource H1Text}"/>
+            <TextBlock Text="Seleziona una persona: le sue attività sono divise in Da fare, In corso e Fatte. Doppio clic su una carta per aprirla nel Gantt."
+                       Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="280"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,12,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="RISORSE DI LAVORO" Style="{StaticResource EyebrowText}" Margin="6,0,0,8"/>
+                    <ListBox x:Name="ResourceList" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Margin" Value="0,0,0,6"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="10" Padding="10,8">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="30" Height="30" CornerRadius="15" Background="#24455A"
+                                                VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Initials}" HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource AccentBrush}"/>
+                                        </Border>
+                                        <StackPanel Margin="10,0,0,0">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                            <TextBlock Text="{Binding Role}" Style="{StaticResource MutedText}" FontSize="10"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10" Margin="0,0,6,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,8">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="DA FARE" Style="{StaticResource EyebrowText}" Margin="8,0,0,0"/>
+                            <TextBlock x:Name="TodoCount" Text="0" Style="{StaticResource MutedText}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="TodoList" ItemTemplate="{StaticResource KanbanCardTemplate}"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="10" Margin="6,0,6,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,8">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="IN CORSO" Style="{StaticResource EyebrowText}" Margin="8,0,0,0"/>
+                            <TextBlock x:Name="DoingCount" Text="0" Style="{StaticResource MutedText}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="DoingList" ItemTemplate="{StaticResource KanbanCardTemplate}"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="10" Margin="6,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,8">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="FATTE" Style="{StaticResource EyebrowText}" Margin="8,0,0,0"/>
+                            <TextBlock x:Name="DoneCount" Text="0" Style="{StaticResource MutedText}" Margin="6,0,0,0"/>
+                        </StackPanel>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl x:Name="DoneList" ItemTemplate="{StaticResource KanbanCardTemplate}"/>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
