@@ -50,6 +50,9 @@ public class ProjectTask
     [JsonIgnore] public int DisplayDuration => Kind == TaskKind.Milestone ? 0 : DurationDays;
     [JsonIgnore] public bool HasResourceOverload { get; set; }
     [JsonIgnore] public double OverloadRatio { get; set; }
+    [JsonIgnore] public bool IsDueSoon { get; set; }
+    [JsonIgnore] public bool IsOverdue { get; set; }
+    [JsonIgnore] public int DaysToDue { get; set; }
     [JsonIgnore] public string OverloadInfo { get; set; } = "";
     [JsonIgnore] public bool HasBaseline => BaselineStart.HasValue && BaselineFinish.HasValue;
 }

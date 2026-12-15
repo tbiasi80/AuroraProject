@@ -42,6 +42,16 @@ public partial class GanttPage : UserControl, IProjectPage
             OverloadHint.Text = $"⚠ {task.Name}: risorse in eccesso — {task.OverloadInfo}";
             OverloadHint.Visibility = Visibility.Visible;
         }
+        else if (task != null && task.IsOverdue)
+        {
+            OverloadHint.Text = $"⚠ {task.Name}: scaduta da {-task.DaysToDue} giorni";
+            OverloadHint.Visibility = Visibility.Visible;
+        }
+        else if (task != null && task.IsDueSoon)
+        {
+            OverloadHint.Text = $"⏱ {task.Name}: scadenza tra {task.DaysToDue} giorni";
+            OverloadHint.Visibility = Visibility.Visible;
+        }
         else
         {
             OverloadHint.Text = "";

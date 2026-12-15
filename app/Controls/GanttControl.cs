@@ -321,6 +321,19 @@ public sealed class GanttControl : FrameworkElement
             dc.DrawGeometry(Brush("#FB7185"), null, alert);
             indent += 14;
         }
+        else if (task.IsOverdue || task.IsDueSoon)
+        {
+            var due = new StreamGeometry();
+            using (var ctx = due.Open())
+            {
+                ctx.BeginFigure(new Point(indent - 10, centerY - 6), true, true);
+                ctx.LineTo(new Point(indent - 19, centerY + 6), true, false);
+                ctx.LineTo(new Point(indent - 1, centerY + 6), true, false);
+            }
+            due.Freeze();
+            dc.DrawGeometry(Brush("#FBBF24"), null, due);
+            indent += 14;
+        }
 
         var nameBrush = isSummary ? Brush("#EAF2FF") : task.IsDone ? Brush("#C9D6EA") : Brush("#DCE7F7");
         var name = task.Name;

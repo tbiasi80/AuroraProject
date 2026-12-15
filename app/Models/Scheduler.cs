@@ -9,6 +9,7 @@ public static class Scheduler
     public const int LunchStartHour = 13;
     public const int LunchEndHour = 14;
     public const double CapacityFactor = 0.70;
+    public const int DueSoonDays = 7;
 
     public static bool IsWorkingDay(DateTime d) => d.DayOfWeek is not DayOfWeek.Saturday and not DayOfWeek.Sunday;
 
@@ -93,6 +94,9 @@ public static class Scheduler
             task.EffortHours = 0;
             task.HasResourceOverload = false;
             task.OverloadRatio = 0;
+            task.IsDueSoon = false;
+            task.IsOverdue = false;
+            task.DaysToDue = 9999;
             task.OverloadInfo = "";
         }
 
@@ -212,6 +216,9 @@ public static class Scheduler
             if (task.IsCritical) critical++;
 
             task.Progress = Math.Clamp(task.Progress, 0, 100);
+            task.DaysToDue = (task.Finish.Date - DateTime.Today).Days;
+            task.IsOverdue = !task.IsDone && task.DaysToDue < 0;
+            task.IsDueSoon = !task.IsDone && task.DaysToDue >= 0 && task.DaysToDue <= DueSoonDays;
             var cost = task.FixedCost;
             totalFixedCost += task.FixedCost;
             foreach (var resourceId in task.ResourceIds.Distinct())

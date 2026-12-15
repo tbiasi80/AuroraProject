@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using AuroraPlan.Models;
 
 namespace AuroraPlan.Views;
@@ -15,6 +16,8 @@ public sealed class KanbanCard
     public string KindLabel { get; init; } = "";
     public string DateText { get; init; } = "";
     public string ProgressText { get; init; } = "";
+    public string DueText { get; init; } = "";
+    public Brush DueBrush { get; init; } = Brushes.Transparent;
 }
 
 public partial class ResourceKanbanView : UserControl, IProjectPage
@@ -25,6 +28,8 @@ public partial class ResourceKanbanView : UserControl, IProjectPage
     private readonly ObservableCollection<KanbanCard> _done = new();
     private Project? _project;
     private static readonly CultureInfo It = CultureInfo.GetCultureInfo("it-IT");
+    private static readonly Brush OverdueBrush = new SolidColorBrush(Color.FromRgb(251, 113, 133));
+    private static readonly Brush DueSoonBrush = new SolidColorBrush(Color.FromRgb(251, 191, 36));
 
     public ResourceKanbanView()
     {
@@ -82,6 +87,11 @@ public partial class ResourceKanbanView : UserControl, IProjectPage
 
         foreach (var task in tasks)
         {
+            var activeNow = task.Start.Date <= DateTime.Today && task.Finish.Date >= DateTime.Today;
+            var dueText = task.IsOverdue
+                ? $"Scaduta da {-task.DaysToDue} gg"
+                : task.IsDueSoon ? $"In scadenza tra {task.DaysToDue} gg" : "";
+
             var card = new KanbanCard
             {
                 Task = task,
@@ -89,13 +99,13 @@ public partial class ResourceKanbanView : UserControl, IProjectPage
                 Name = task.Name,
                 KindLabel = task.Kind == TaskKind.Milestone ? "Milestone" : "Attività",
                 DateText = $"{task.Start:dd MMM} → {task.Finish:dd MMM}",
-                ProgressText = task.IsLate
-                    ? $"{task.Progress:0}% · in ritardo"
-                    : $"{task.Progress:0}% · {task.DisplayDuration} gg"
+                ProgressText = task.IsLate ? $"{task.Progress:0}% · in ritardo" : $"{task.Progress:0}% · {task.DisplayDuration} gg",
+                DueText = dueText,
+                DueBrush = task.IsOverdue ? OverdueBrush : task.IsDueSoon ? DueSoonBrush : Brushes.Transparent
             };
 
             if (task.IsDone) _done.Add(card);
-            else if (task.Progress > 0) _doing.Add(card);
+            else if (task.Progress > 0 || activeNow) _doing.Add(card);
             else _todo.Add(card);
         }
 
