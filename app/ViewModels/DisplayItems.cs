@@ -65,6 +65,8 @@ public sealed class ResourceBudgetItem
     public string TotalText { get; init; } = "";
     public string PercentText { get; init; } = "";
     public double Percent { get; init; }
+    public double CommittedPercent { get; init; }
+    public string CommittedText { get; init; } = "";
     public Brush BarBrush { get; init; } = Brushes.Cyan;
 }
 

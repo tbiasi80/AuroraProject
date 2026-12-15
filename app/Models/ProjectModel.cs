@@ -94,6 +94,7 @@ public class ProjectResource
     [JsonIgnore] public double TotalCapacityHours { get; set; }
     [JsonIgnore] public double TotalLoadHours { get; set; }
     [JsonIgnore] public decimal SpentCost { get; set; }
+    [JsonIgnore] public decimal CommittedCost { get; set; }
 
     [JsonIgnore] public int AssignedTaskCount { get; set; }
     [JsonIgnore] public double LoadPercent { get; set; }

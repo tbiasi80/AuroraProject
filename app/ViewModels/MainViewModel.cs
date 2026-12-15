@@ -397,6 +397,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         ResourceBudgets = new ObservableCollection<ResourceBudgetItem>(_project.Resources.Select(r =>
         {
             var percent = r.Cost > 0 ? (double)(r.SpentCost / r.Cost * 100) : 0;
+            var committed = r.Cost > 0 ? (double)(r.CommittedCost / r.Cost * 100) : 0;
             return new ResourceBudgetItem
             {
                 Name = r.Name,
@@ -405,7 +406,9 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 SpentText = FormatMoney(r.SpentCost),
                 TotalText = FormatMoney(r.Cost),
                 PercentText = $"{percent:0}%",
-                Percent = Math.Clamp(percent, 0, 100),
+                Percent = percent,
+                CommittedPercent = committed,
+                CommittedText = FormatMoney(r.CommittedCost),
                 BarBrush = DisplayFactory.Brush(percent > 100 ? "#FB7185" : percent > 80 ? "#FBBF24" : "#22D3EE")
             };
         }));

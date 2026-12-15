@@ -74,6 +74,7 @@ public static class Scheduler
             resource.LoadPercent = 0;
             resource.Cost = 0;
             resource.SpentCost = 0;
+            resource.CommittedCost = 0;
             resource.LoadSeries = new();
             resource.OverloadDays = 0;
             resource.PeakLoad = 0;
@@ -247,6 +248,8 @@ public static class Scheduler
                     : resource.Rate * (decimal)Math.Max(1, resource.MaxUnits);
                 resource.Cost += shareCost;
                 resource.SpentCost += shareCost * (decimal)(task.Progress / 100.0);
+                if (task.Progress > 0 || task.Start.Date <= DateTime.Today)
+                    resource.CommittedCost += shareCost;
                 resource.AssignedTaskCount++;
             }
 

@@ -322,34 +322,23 @@
                             <ItemsControl ItemsSource="{Binding ResourceBudgets}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="9" Padding="9,7" Margin="0,0,0,6">
+                                        <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="9" Padding="8,6" Margin="0,0,0,6">
                                             <Grid>
-                                                <Grid.RowDefinitions>
-                                                    <RowDefinition Height="Auto"/>
-                                                    <RowDefinition Height="Auto"/>
-                                                </Grid.RowDefinitions>
-                                                <Grid>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <Border Width="22" Height="22" CornerRadius="11" Background="#24455A">
-                                                            <TextBlock Text="{Binding Initials}" FontSize="9" Foreground="{StaticResource AccentBrush}"
-                                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        </Border>
-                                                        <StackPanel Margin="8,0,0,0">
-                                                            <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{StaticResource TextBrush}"/>
-                                                            <TextBlock Text="{Binding Role}" FontSize="9" Foreground="#8FA2BA"/>
-                                                        </StackPanel>
-                                                    </StackPanel>
-                                                    <StackPanel HorizontalAlignment="Right">
-                                                        <TextBlock Text="{Binding SpentText}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
-                                                        <TextBlock Text="{Binding TotalText, StringFormat={}su {0}}" FontSize="9" Foreground="#8FA2BA"/>
-                                                    </StackPanel>
-                                                </Grid>
-                                                <Grid Grid.Row="1" Margin="0,6,0,0">
-                                                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent}" Height="5"
-                                                                 Foreground="{Binding BarBrush}" Background="#22364A" BorderThickness="0"/>
-                                                    <TextBlock Text="{Binding PercentText}" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                                               FontSize="9" Foreground="#8FA2BA" Margin="0,-13,0,0"/>
-                                                </Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="78"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <controls:BudgetGauge Width="76" Height="76" HorizontalAlignment="Left"
+                                                                      SpentPercent="{Binding Percent}"
+                                                                      CommittedPercent="{Binding CommittedPercent}"
+                                                                      PercentText="{Binding PercentText}"/>
+                                                <StackPanel Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{StaticResource TextBrush}"/>
+                                                    <TextBlock Text="{Binding Role}" FontSize="9" Foreground="#8FA2BA"/>
+                                                    <TextBlock Text="{Binding SpentText, StringFormat={}Speso {0}}" FontSize="10" Foreground="#DCE7F7" Margin="0,5,0,0"/>
+                                                    <TextBlock Text="{Binding TotalText, StringFormat={}Totale {0}}" FontSize="9" Foreground="#8FA2BA"/>
+                                                    <TextBlock Text="{Binding CommittedText, StringFormat={}Impegnato {0}}" FontSize="9" Foreground="{StaticResource WarnBrush}"/>
+                                                </StackPanel>
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
