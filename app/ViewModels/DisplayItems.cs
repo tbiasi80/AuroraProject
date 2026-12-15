@@ -56,6 +56,18 @@ public sealed class TaskRowItem
     public bool HasBaseline { get; init; }
 }
 
+public sealed class ResourceBudgetItem
+{
+    public string Name { get; init; } = "";
+    public string Role { get; init; } = "";
+    public string Initials { get; init; } = "";
+    public string SpentText { get; init; } = "";
+    public string TotalText { get; init; } = "";
+    public string PercentText { get; init; } = "";
+    public double Percent { get; init; }
+    public Brush BarBrush { get; init; } = Brushes.Cyan;
+}
+
 public sealed class ResourceLoadItem
 {    public int Id { get; init; }
     public string Name { get; init; } = "";

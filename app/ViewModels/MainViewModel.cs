@@ -34,6 +34,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<PhaseItem> PhaseItems { get; private set; } = new();
     public ObservableCollection<ResourceLoadItem> ResourceLoads { get; private set; } = new();
     public ObservableCollection<ResourceLoadItem> ResourceRows { get; private set; } = new();
+    public ObservableCollection<ResourceBudgetItem> ResourceBudgets { get; private set; } = new();
     public ObservableCollection<ReportPhaseItem> ReportPhases { get; private set; } = new();
     public ObservableCollection<ReportResourceItem> ReportResources { get; private set; } = new();
     public ObservableCollection<TaskRowItem> TaskRows { get; private set; } = new();
@@ -392,6 +393,22 @@ public sealed class MainViewModel : INotifyPropertyChanged
             (_project.BaselineSavedAt.HasValue
                 ? $" {BaselineDeltaText} (baseline del {_project.BaselineSavedAt.Value.ToString("dd MMMM yyyy", It)})."
                 : "");
+
+        ResourceBudgets = new ObservableCollection<ResourceBudgetItem>(_project.Resources.Select(r =>
+        {
+            var percent = r.Cost > 0 ? (double)(r.SpentCost / r.Cost * 100) : 0;
+            return new ResourceBudgetItem
+            {
+                Name = r.Name,
+                Role = r.Role,
+                Initials = r.Initials,
+                SpentText = FormatMoney(r.SpentCost),
+                TotalText = FormatMoney(r.Cost),
+                PercentText = $"{percent:0}%",
+                Percent = Math.Clamp(percent, 0, 100),
+                BarBrush = DisplayFactory.Brush(percent > 100 ? "#FB7185" : percent > 80 ? "#FBBF24" : "#22D3EE")
+            };
+        }));
 
         OnPropertyChanged(string.Empty);
     }

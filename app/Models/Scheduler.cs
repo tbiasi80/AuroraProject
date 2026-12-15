@@ -73,6 +73,7 @@ public static class Scheduler
             resource.AssignedDays = 0;
             resource.LoadPercent = 0;
             resource.Cost = 0;
+            resource.SpentCost = 0;
             resource.LoadSeries = new();
             resource.OverloadDays = 0;
             resource.PeakLoad = 0;
@@ -241,9 +242,11 @@ public static class Scheduler
                     totalResourceCost += materialCost;
                 }
 
-                resource.Cost += resource.Kind == ResourceKind.Work
+                var shareCost = resource.Kind == ResourceKind.Work
                     ? (decimal)effortDays * (decimal)project.HoursPerDay * resource.Rate
                     : resource.Rate * (decimal)Math.Max(1, resource.MaxUnits);
+                resource.Cost += shareCost;
+                resource.SpentCost += shareCost * (decimal)(task.Progress / 100.0);
                 resource.AssignedTaskCount++;
             }
 
