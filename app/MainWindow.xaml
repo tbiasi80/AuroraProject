@@ -172,7 +172,15 @@
 
                             <TextBlock Grid.Row="0" Text="SPAZIO DI LAVORO" Style="{StaticResource EyebrowText}" Foreground="#96A9C0" Margin="10,2,0,8"/>
 
-                            <StackPanel Grid.Row="1">
+                            <StackPanel Grid.Row="1">                                <RadioButton x:Name="NavCharter" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="charter">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M5,3.5 H14 L19,8.5 V20.5 H5 Z M14,3.5 V8.5 H19 M8,12 H16 M8,15.5 H16 M8,19 H13"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Project Charter" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </RadioButton>
+
                                 <RadioButton x:Name="NavDashboard" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="dashboard">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Data="M3.5,3.5 H9.5 V9.5 H3.5 Z M14.5,3.5 H20.5 V9.5 H14.5 Z M3.5,14.5 H9.5 V20.5 H3.5 Z M14.5,14.5 H20.5 V20.5 H14.5 Z"
@@ -206,6 +214,24 @@
                                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                               Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
                                         <TextBlock Text="Diagramma PERT" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <RadioButton x:Name="NavCalendar" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="calendar">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M3.5,5.5 H20.5 V20.5 H3.5 Z M3.5,9.5 H20.5 M7.5,3 V7 M16.5,3 V7"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round"
+                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Calendario" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <RadioButton x:Name="NavReport" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="report">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="M4,20 V11 M9.3,20 V4 M14.6,20 V14 M20,20 V7 M2,20.5 H22"
+                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Report" Margin="12,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
 
@@ -251,33 +277,6 @@
                                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeLineJoin="Round"
                                               Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
                                         <TextBlock Text="Ordini" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </RadioButton>
-
-                                <RadioButton x:Name="NavCalendar" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="calendar">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Data="M3.5,5.5 H20.5 V20.5 H3.5 Z M3.5,9.5 H20.5 M7.5,3 V7 M16.5,3 V7"
-                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round"
-                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Calendario" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </RadioButton>
-
-                                <RadioButton x:Name="NavReport" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="report">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Data="M4,20 V11 M9.3,20 V4 M14.6,20 V14 M20,20 V7 M2,20.5 H22"
-                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Report" Margin="12,0,0,0" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </RadioButton>
-
-                                <RadioButton x:Name="NavCharter" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="charter">
-                                    <StackPanel Orientation="Horizontal">
-                                        <Path Data="M5,3.5 H14 L19,8.5 V20.5 H5 Z M14,3.5 V8.5 H19 M8,12 H16 M8,15.5 H16 M8,19 H13"
-                                              Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" StrokeThickness="1.4" StrokeLineJoin="Round"
-                                              Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Project Charter" Margin="12,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </RadioButton>
                             </StackPanel>
