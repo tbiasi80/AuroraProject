@@ -1,0 +1,80 @@
+<UserControl x:Class="AuroraPlan.Views.SuppliersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <Grid Margin="28,18,28,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="2,0,2,16">
+            <TextBlock Text="APPROVVIGIONAMENTI" Style="{StaticResource EyebrowText}"/>
+            <TextBlock Text="Anagrafica fornitori" Style="{StaticResource H1Text}"/>
+            <TextBlock Text="Censisci i fornitori e il loro lead time predefinito, usato per calcolare le consegne degli ordini."
+                       Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,12">
+            <Button Style="{StaticResource GhostButton}" Content="Modifica" Click="Edit_Click" Margin="0,0,8,0"/>
+            <Button Style="{StaticResource DangerButton}" Content="Elimina" Click="Delete_Click" Margin="0,0,8,0"/>
+            <Button Style="{StaticResource AccentButton}" Content="+ Nuovo fornitore" Click="Add_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Margin="8,0,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="FORNITORE" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Grid.Column="1" Text="CONTATTO / CATEGORIA" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Grid.Column="2" Text="LEAD TIME" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Grid.Column="3" Text="ORDINI" Style="{StaticResource EyebrowText}"/>
+                    <TextBlock Grid.Column="4" Text="VALORE" Style="{StaticResource EyebrowText}"/>
+                </Grid>
+                <ListBox x:Name="SupplierList" Grid.Row="1" ItemsSource="{Binding SupplierRows}"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="9" Padding="10,8" Margin="0,0,0,6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Detail}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding LeadText}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding OrdersText}" Style="{StaticResource MutedText}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding SpendText}" Foreground="{StaticResource AccentBrush}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

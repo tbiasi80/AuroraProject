@@ -208,6 +208,35 @@ public sealed class GanttControl : FrameworkElement
 
         DrawDependencies(dc, headerH, rowH, XFor, pixelsPerDip);
 
+        // Consegne degli ordini sulle righe delle attività collegate
+        if (_project != null)
+        {
+            foreach (var order in _project.Orders)
+            {
+                foreach (var taskId in order.TaskIds)
+                {
+                    var row = _rows.FindIndex(t => t.Id == taskId);
+                    if (row < 0) continue;
+                    var task = _rows[row];
+                    var x = XFor(order.ReadyDate);
+                    var late = order.ReadyDate.Date > task.Start.Date;
+                    var brush = Brush(late ? "#FB7185" : "#34D399");
+                    var pen = new Pen(brush, 2);
+                    var top = headerH + row * rowH;
+                    dc.DrawLine(pen, new Point(x, top + 3), new Point(x, top + rowH - 3));
+                    var tip = new StreamGeometry();
+                    using (var ctx = tip.Open())
+                    {
+                        ctx.BeginFigure(new Point(x - 4, top + 2), true, true);
+                        ctx.LineTo(new Point(x + 4, top + 2), true, false);
+                        ctx.LineTo(new Point(x, top + 8), true, false);
+                    }
+                    tip.Freeze();
+                    dc.DrawGeometry(brush, null, tip);
+                }
+            }
+        }
+
         if (todayInside)
         {
             var pen = new Pen(new SolidColorBrush(Color.FromArgb(150, 34, 211, 238)), 1.2)

@@ -54,7 +54,45 @@ public class ProjectTask
     [JsonIgnore] public bool IsOverdue { get; set; }
     [JsonIgnore] public int DaysToDue { get; set; }
     [JsonIgnore] public string OverloadInfo { get; set; } = "";
+    [JsonIgnore] public string MaterialRiskInfo { get; set; } = "";
+    [JsonIgnore] public DateTime? MaterialReadyDate { get; set; }
     [JsonIgnore] public bool HasBaseline => BaselineStart.HasValue && BaselineFinish.HasValue;
+}
+
+public enum OrderStatus
+{
+    Ordered,
+    Delivered,
+    Delayed
+}
+
+public class Supplier
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Contact { get; set; } = "";
+    public string Category { get; set; } = "";
+    public int DefaultLeadTimeDays { get; set; } = 5;
+    public string Notes { get; set; } = "";
+}
+
+public class PurchaseOrder
+{
+    public int Id { get; set; }
+    public int SupplierId { get; set; }
+    public string Name { get; set; } = "";
+    public DateTime OrderDate { get; set; } = DateTime.Today;
+    public int LeadTimeDays { get; set; } = 5;
+    public double Quantity { get; set; } = 1;
+    public decimal UnitCost { get; set; }
+    public OrderStatus Status { get; set; } = OrderStatus.Ordered;
+    public DateTime? ActualDeliveryDate { get; set; }
+    public List<int> TaskIds { get; set; } = new();
+    public string Notes { get; set; } = "";
+
+    [JsonIgnore] public DateTime ExpectedDate { get; set; }
+    [JsonIgnore] public DateTime ReadyDate => ActualDeliveryDate ?? ExpectedDate;
+    [JsonIgnore] public decimal TotalCost => UnitCost * (decimal)Math.Max(1, Quantity);
 }
 
 public class ResourceUnavailability
@@ -164,8 +202,12 @@ public class Project
     public DateTime? BaselineSavedAt { get; set; }
     public List<ProjectTask> Tasks { get; set; } = new();
     public List<ProjectResource> Resources { get; set; } = new();
+    public List<Supplier> Suppliers { get; set; } = new();
+    public List<PurchaseOrder> Orders { get; set; } = new();
     public int NextTaskId { get; set; } = 1;
     public int NextResourceId { get; set; } = 1;
+    public int NextSupplierId { get; set; } = 1;
+    public int NextOrderId { get; set; } = 1;
 
     [JsonIgnore] public ScheduleSummary Summary { get; set; } = new();
     public event Action? Changed;

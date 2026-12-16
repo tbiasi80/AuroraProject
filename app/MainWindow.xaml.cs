@@ -44,6 +44,8 @@ public partial class MainWindow : Window
         _pages["resources"] = new ResourcesView();
         _pages["load"] = new ResourceLoadView();
         _pages["kanban"] = new ResourceKanbanView();
+        _pages["suppliers"] = new SuppliersView();
+        _pages["orders"] = new OrdersView();
         _pages["calendar"] = new CalendarPage();
         _pages["report"] = new ReportView();
         _pages["charter"] = new CharterView();
@@ -103,6 +105,8 @@ public partial class MainWindow : Window
             "resources" => NavResources,
             "load" => NavLoad,
             "kanban" => NavKanban,
+            "suppliers" => NavSuppliers,
+            "orders" => NavOrders,
             "calendar" => NavCalendar,
             "report" => NavReport,
             "charter" => NavCharter,
@@ -366,6 +370,8 @@ public partial class MainWindow : Window
             "resources" => NavResources,
             "load" => NavLoad,
             "kanban" => NavKanban,
+            "suppliers" => NavSuppliers,
+            "orders" => NavOrders,
             "calendar" => NavCalendar,
             "report" => NavReport,
             "charter" => NavCharter,
@@ -395,6 +401,18 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog() != true) return;
         _vm.UpdateProjectSettings(dialog.ProjectName, dialog.Description, dialog.StartDate, dialog.HoursPerDay);
         ShowToast("Impostazioni del progetto aggiornate");
+    }
+
+    public void LoadConstructionDemoForTest() => _vm.LoadConstructionDemo();
+
+    private void ConstructionDemo_Click(object sender, RoutedEventArgs e)
+    {
+        var answer = MessageBox.Show(this,
+            "Caricare il progetto di esempio \"Casa unifamiliare\" con fornitori e ordini? Il progetto corrente verrà sostituito.",
+            "Aurora Plan", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (answer != MessageBoxResult.Yes) return;
+        _vm.LoadConstructionDemo();
+        ShowToast("Esempio di costruzione caricato");
     }
 
     private void NewProject_Click(object sender, RoutedEventArgs e)

@@ -56,6 +56,30 @@ public sealed class TaskRowItem
     public bool HasBaseline { get; init; }
 }
 
+public sealed class SupplierRowItem
+{
+    public int Id { get; init; }
+    public string Name { get; init; } = "";
+    public string Detail { get; init; } = "";
+    public string LeadText { get; init; } = "";
+    public string OrdersText { get; init; } = "";
+    public string SpendText { get; init; } = "";
+}
+
+public sealed class OrderRowItem
+{
+    public int Id { get; init; }
+    public string Name { get; init; } = "";
+    public string SupplierName { get; init; } = "";
+    public string OrderedText { get; init; } = "";
+    public string ExpectedText { get; init; } = "";
+    public string ReadyText { get; init; } = "";
+    public string StatusText { get; init; } = "";
+    public string TotalText { get; init; } = "";
+    public string RiskText { get; init; } = "";
+    public Brush RiskBrush { get; init; } = Brushes.Transparent;
+}
+
 public sealed class ResourceBudgetItem
 {
     public string Name { get; init; } = "";

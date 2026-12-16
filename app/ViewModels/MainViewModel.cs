@@ -35,6 +35,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<ResourceLoadItem> ResourceLoads { get; private set; } = new();
     public ObservableCollection<ResourceLoadItem> ResourceRows { get; private set; } = new();
     public ObservableCollection<ResourceBudgetItem> ResourceBudgets { get; private set; } = new();
+    public ObservableCollection<SupplierRowItem> SupplierRows { get; private set; } = new();
+    public ObservableCollection<OrderRowItem> OrderRows { get; private set; } = new();
     public ObservableCollection<ReportPhaseItem> ReportPhases { get; private set; } = new();
     public ObservableCollection<ReportResourceItem> ReportResources { get; private set; } = new();
     public ObservableCollection<TaskRowItem> TaskRows { get; private set; } = new();
@@ -394,6 +396,44 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 ? $" {BaselineDeltaText} (baseline del {_project.BaselineSavedAt.Value.ToString("dd MMMM yyyy", It)})."
                 : "");
 
+        SupplierRows = new ObservableCollection<SupplierRowItem>(_project.Suppliers.Select(s =>
+        {
+            var orders = _project.Orders.Where(o => o.SupplierId == s.Id).ToList();
+            return new SupplierRowItem
+            {
+                Id = s.Id,
+                Name = s.Name,
+                Detail = string.IsNullOrWhiteSpace(s.Contact) ? s.Category : $"{s.Contact} · {s.Category}",
+                LeadText = $"{s.DefaultLeadTimeDays} gg",
+                OrdersText = $"{orders.Count} ordini",
+                SpendText = FormatMoney(orders.Sum(o => o.TotalCost))
+            };
+        }));
+
+        OrderRows = new ObservableCollection<OrderRowItem>(_project.Orders.Select(o =>
+        {
+            var linked = o.TaskIds.Select(id => _project.FindTask(id)).Where(t => t != null).ToList();
+            var atRisk = linked.Any(t => t!.MaterialReadyDate.HasValue && t.MaterialReadyDate!.Value.Date > t.Start.Date);
+            return new OrderRowItem
+            {
+                Id = o.Id,
+                Name = o.Name,
+                SupplierName = _project.Suppliers.FirstOrDefault(s => s.Id == o.SupplierId)?.Name ?? "—",
+                OrderedText = o.OrderDate.ToString("dd MMM", It),
+                ExpectedText = o.ExpectedDate.ToString("dd MMM", It),
+                ReadyText = o.ReadyDate.ToString("dd MMM", It),
+                StatusText = o.Status switch
+                {
+                    OrderStatus.Delivered => "Consegnato",
+                    OrderStatus.Delayed => "In ritardo",
+                    _ => "Ordinato"
+                },
+                TotalText = FormatMoney(o.TotalCost),
+                RiskText = atRisk ? "Consegna dopo l'inizio" : "OK",
+                RiskBrush = atRisk ? DisplayFactory.Brush("#FB7185") : DisplayFactory.Brush("#34D399")
+            };
+        }));
+
         ResourceBudgets = new ObservableCollection<ResourceBudgetItem>(_project.Resources.Select(r =>
         {
             var percent = r.Cost > 0 ? (double)(r.SpentCost / r.Cost * 100) : 0;
@@ -462,6 +502,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void NewProject(string name, DateTime start)
     {
         SetProject(DemoProject.CreateEmpty(name, start), null);
+        IsDirty = false;
+    }
+
+    public void LoadConstructionDemo()
+    {
+        SetProject(DemoProject.CreateConstruction(), null);
         IsDirty = false;
     }
 
@@ -672,6 +718,61 @@ public sealed class MainViewModel : INotifyPropertyChanged
         foreach (var task in _project.Tasks)
             task.ResourceIds.Remove(resource.Id);
         _project.Resources.Remove(resource);
+        Touch();
+    }
+
+    public Supplier AddSupplier(Supplier draft)
+    {
+        draft.Id = _project.NextSupplierId++;
+        _project.Suppliers.Add(draft);
+        Touch();
+        return draft;
+    }
+
+    public void UpdateSupplier(Supplier existing, Supplier draft)
+    {
+        existing.Name = draft.Name;
+        existing.Contact = draft.Contact;
+        existing.Category = draft.Category;
+        existing.DefaultLeadTimeDays = draft.DefaultLeadTimeDays;
+        existing.Notes = draft.Notes;
+        Touch();
+    }
+
+    public void DeleteSupplier(Supplier supplier)
+    {
+        _project.Suppliers.Remove(supplier);
+        foreach (var order in _project.Orders.Where(o => o.SupplierId == supplier.Id))
+            order.SupplierId = 0;
+        Touch();
+    }
+
+    public PurchaseOrder AddOrder(PurchaseOrder draft)
+    {
+        draft.Id = _project.NextOrderId++;
+        _project.Orders.Add(draft);
+        Touch();
+        return draft;
+    }
+
+    public void UpdateOrder(PurchaseOrder existing, PurchaseOrder draft)
+    {
+        existing.Name = draft.Name;
+        existing.SupplierId = draft.SupplierId;
+        existing.OrderDate = draft.OrderDate;
+        existing.LeadTimeDays = draft.LeadTimeDays;
+        existing.Quantity = draft.Quantity;
+        existing.UnitCost = draft.UnitCost;
+        existing.Status = draft.Status;
+        existing.ActualDeliveryDate = draft.ActualDeliveryDate;
+        existing.TaskIds = draft.TaskIds.Distinct().Where(id => _project.FindTask(id) != null).ToList();
+        existing.Notes = draft.Notes;
+        Touch();
+    }
+
+    public void DeleteOrder(PurchaseOrder order)
+    {
+        _project.Orders.Remove(order);
         Touch();
     }
 

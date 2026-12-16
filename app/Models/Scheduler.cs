@@ -100,6 +100,8 @@ public static class Scheduler
             task.IsOverdue = false;
             task.DaysToDue = 9999;
             task.OverloadInfo = "";
+            task.MaterialRiskInfo = "";
+            task.MaterialReadyDate = null;
         }
 
         foreach (var task in project.Tasks)
@@ -302,6 +304,7 @@ public static class Scheduler
 
         var totalWorkingDays = Math.Max(1, WorkingDaysInclusive(allStart, allFinish));
         ComputeDailyLoads(project, leaves, allStart, allFinish);
+        ComputeMaterialReadiness(project);
 
         project.Summary = new ScheduleSummary
         {
@@ -319,6 +322,26 @@ public static class Scheduler
             WorkingDays = totalWorkingDays,
             ResourceCount = project.Resources.Count(r => r.Kind == ResourceKind.Work)
         };
+    }
+
+    private static void ComputeMaterialReadiness(Project project)
+    {
+        foreach (var order in project.Orders)
+            order.ExpectedDate = AddWorkingDays(order.OrderDate, Math.Max(0, order.LeadTimeDays));
+
+        foreach (var task in project.Tasks)
+        {
+            var orders = project.Orders.Where(o => o.TaskIds.Contains(task.Id)).ToList();
+            if (orders.Count == 0) continue;
+            var ready = orders.Max(o => o.ReadyDate);
+            task.MaterialReadyDate = ready;
+            if (ready.Date > task.Start.Date)
+            {
+                var names = orders.Where(o => o.ReadyDate.Date > task.Start.Date)
+                    .Select(o => $"{o.Name} ({o.ReadyDate:dd/MM})");
+                task.MaterialRiskInfo = "Materiale non pronto: " + string.Join(", ", names);
+            }
+        }
     }
 
     private static void ComputeDailyLoads(Project project, List<ProjectTask> leaves, DateTime start, DateTime finish)

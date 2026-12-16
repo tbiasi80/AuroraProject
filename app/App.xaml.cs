@@ -15,6 +15,8 @@ public partial class App : Application
 {
     public static bool IsScreenshotMode { get; private set; }
     public static string? ScreenshotPath { get; private set; }
+    public static bool LoadConstructionDemo { get; private set; }
+
     public static string? StartupPage { get; private set; }
 
     public App()
@@ -44,6 +46,10 @@ public partial class App : Application
             {
                 StartupPage = e.Args[i + 1].Trim().ToLowerInvariant();
             }
+            else if (string.Equals(e.Args[i], "--construction", StringComparison.OrdinalIgnoreCase))
+            {
+                LoadConstructionDemo = true;
+            }
             else if (string.Equals(e.Args[i], "--inspect", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
             {
                 InspectImage(Path.GetFullPath(e.Args[i + 1]));
@@ -60,6 +66,7 @@ public partial class App : Application
 
         var window = new MainWindow(ScreenshotPath);
         MainWindow = window;
+        if (LoadConstructionDemo) window.LoadConstructionDemoForTest();
         window.Show();
     }
 

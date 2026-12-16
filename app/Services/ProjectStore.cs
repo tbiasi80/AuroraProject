@@ -31,6 +31,8 @@ public static class ProjectStore
 
         if (project.Tasks == null) project.Tasks = new List<ProjectTask>();
         if (project.Resources == null) project.Resources = new List<ProjectResource>();
+        if (project.Suppliers == null) project.Suppliers = new List<Supplier>();
+        if (project.Orders == null) project.Orders = new List<PurchaseOrder>();
         if (project.HoursPerDay <= 0) project.HoursPerDay = 8;
         if (project.StartDate == default) project.StartDate = DateTime.Today;
 
@@ -46,6 +48,9 @@ public static class ProjectStore
 
         project.NextTaskId = Math.Max(project.NextTaskId, project.Tasks.Select(t => t.Id).DefaultIfEmpty(0).Max() + 1);
         project.NextResourceId = Math.Max(project.NextResourceId, project.Resources.Select(r => r.Id).DefaultIfEmpty(0).Max() + 1);
+        project.NextSupplierId = Math.Max(project.NextSupplierId, project.Suppliers.Select(s => s.Id).DefaultIfEmpty(0).Max() + 1);
+        project.NextOrderId = Math.Max(project.NextOrderId, project.Orders.Select(o => o.Id).DefaultIfEmpty(0).Max() + 1);
+        foreach (var order in project.Orders) order.TaskIds ??= new List<int>();
         project.Recalculate();
         return project;
     }
