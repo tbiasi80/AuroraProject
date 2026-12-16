@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Shell;
 using System.Windows.Media.Media3D;
 using System.Windows.Threading;
 using AuroraPlan.Models;
@@ -73,6 +74,12 @@ public partial class MainWindow : Window
         PreviewKeyDown += Window_PreviewKeyDown;
         StateChanged += (_, _) => UpdateMaximize();
         Loaded += OnLoaded;
+
+        SourceInitialized += (_, _) =>
+        {
+            var handle = new WindowInteropHelper(this).Handle;
+            if (handle != IntPtr.Zero) HwndSource.FromHwnd(handle)?.AddHook(WndProc);
+        };
 
         if (_screenshotPath != null)
         {
@@ -220,8 +227,69 @@ public partial class MainWindow : Window
         SetWindowPos(handle, new IntPtr(1), 0, 0, 0, 0, swpNoSize | swpNoMove | swpNoActivate);
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PointApi
+    {
+        public int X;
+        public int Y;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RectApi
+    {
+        public int Left, Top, Right, Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MonitorInfo
+    {
+        public uint Size;
+        public RectApi Monitor;
+        public RectApi Work;
+        public uint Flags;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MinMaxInfo
+    {
+        public PointApi Reserved;
+        public PointApi MaxSize;
+        public PointApi MaxPosition;
+        public PointApi MinTrackSize;
+        public PointApi MaxTrackSize;
+    }
+
+    private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == 0x0024 && lParam != IntPtr.Zero) // WM_GETMINMAXINFO
+        {
+            var monitor = MonitorFromWindow(hwnd, 2); // MONITOR_DEFAULTTONEAREST
+            var info = Marshal.PtrToStructure<MinMaxInfo>(lParam);
+            var mi = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
+            if (monitor != IntPtr.Zero && GetMonitorInfo(monitor, ref mi))
+            {
+                // su monitor multipli Windows somma l'origine del monitor a ptMaxPosition
+                info.MaxPosition = new PointApi { X = 0, Y = 0 };
+                info.MaxSize = new PointApi
+                {
+                    X = mi.Work.Right - mi.Work.Left,
+                    Y = mi.Work.Bottom - mi.Work.Top
+                };
+                Marshal.StructureToPtr(info, lParam, false);
+                handled = true;
+            }
+        }
+        return IntPtr.Zero;
+    }
+
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int x, int y, int cx, int cy, uint uFlags);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr MonitorFromWindow(IntPtr hwnd, uint flags);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
 
     private void UpdateMaximize()
     {
@@ -231,7 +299,10 @@ public partial class MainWindow : Window
             MaximizeIcon.Data = Geometry.Parse(maximized
                 ? "M6,8 H18 V18 H6 Z M9,8 V6 H18 V15 H16"
                 : "M5,5 H19 V19 H5 Z");
-            RootBorder.Margin = maximized ? new Thickness(7) : new Thickness(0);
+            var chrome = WindowChrome.GetWindowChrome(this);
+            if (chrome != null)
+                chrome.ResizeBorderThickness = maximized ? new Thickness(0) : new Thickness(7);
+            RootBorder.Margin = new Thickness(0);
         }
         catch
         {
