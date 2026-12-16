@@ -17,7 +17,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public MainViewModel()
     {
-        _project = DemoProject.Create();
+        _project = DemoProject.CreateEmpty("Nuovo progetto", DateTime.Today);
         HookProject();
         RefreshDisplay();
     }
@@ -502,12 +502,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public void NewProject(string name, DateTime start)
     {
         SetProject(DemoProject.CreateEmpty(name, start), null);
-        IsDirty = false;
-    }
-
-    public void LoadConstructionDemo()
-    {
-        SetProject(DemoProject.CreateConstruction(), null);
         IsDirty = false;
     }
 

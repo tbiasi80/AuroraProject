@@ -1,0 +1,469 @@
+{
+  "Charter": {
+    "ProjectName": "",
+    "ProjectCode": "",
+    "Sponsor": "",
+    "ProjectManager": "",
+    "ApprovalDate": "",
+    "Version": "1.0",
+    "BusinessDescription": "",
+    "StrategicAlignment": "",
+    "Objectives": "",
+    "SuccessCriteria": "",
+    "InScope": "",
+    "OutScope": "",
+    "Deliverables": "",
+    "Risks": "",
+    "Constraints": "",
+    "Assumptions": "",
+    "Milestones": "",
+    "BudgetTotal": "",
+    "BudgetAllocation": "",
+    "Team": "",
+    "Customers": "",
+    "Suppliers": "",
+    "PmDecisionAuthority": "",
+    "PmResourceAuthority": "",
+    "Approvals": ""
+  },
+  "Name": "Lancio Aurora",
+  "Description": "Lancio della nuova piattaforma di gestione progetti: dal concept al rilascio.",
+  "StartDate": "2026-10-29T00:00:00+01:00",
+  "HoursPerDay": 8,
+  "BaselineSavedAt": "2026-12-02T00:00:00+01:00",
+  "Tasks": [
+    {
+      "Id": 1,
+      "ParentId": 0,
+      "Name": "Scoperta",
+      "Kind": "Summary",
+      "DurationDays": 12,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-10-29T00:00:00+01:00",
+      "BaselineFinish": "2026-11-13T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [],
+      "ResourceIds": []
+    },
+    {
+      "Id": 2,
+      "ParentId": 1,
+      "Name": "Ricerca utenti",
+      "Kind": "Task",
+      "DurationDays": 5,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-10-29T00:00:00+01:00",
+      "BaselineFinish": "2026-11-04T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "Interviste a 12 utenti pilota e sintesi dei bisogni.",
+      "PredecessorIds": [],
+      "ResourceIds": [
+        1
+      ]
+    },
+    {
+      "Id": 3,
+      "ParentId": 1,
+      "Name": "Analisi requisiti",
+      "Kind": "Task",
+      "DurationDays": 4,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-05T00:00:00+01:00",
+      "BaselineFinish": "2026-11-10T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        2
+      ],
+      "ResourceIds": [
+        1,
+        3
+      ]
+    },
+    {
+      "Id": 4,
+      "ParentId": 1,
+      "Name": "Definizione obiettivi",
+      "Kind": "Task",
+      "DurationDays": 3,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-11T00:00:00+01:00",
+      "BaselineFinish": "2026-11-13T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        3
+      ],
+      "ResourceIds": [
+        3,
+        2
+      ]
+    },
+    {
+      "Id": 5,
+      "ParentId": 0,
+      "Name": "Design",
+      "Kind": "Summary",
+      "DurationDays": 13,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-16T00:00:00+01:00",
+      "BaselineFinish": "2026-12-02T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [],
+      "ResourceIds": []
+    },
+    {
+      "Id": 6,
+      "ParentId": 5,
+      "Name": "Wireframe",
+      "Kind": "Task",
+      "DurationDays": 4,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-16T00:00:00+01:00",
+      "BaselineFinish": "2026-11-19T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        4
+      ],
+      "ResourceIds": [
+        4
+      ]
+    },
+    {
+      "Id": 7,
+      "ParentId": 5,
+      "Name": "UI Kit futuristico",
+      "Kind": "Task",
+      "DurationDays": 5,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-20T00:00:00+01:00",
+      "BaselineFinish": "2026-11-26T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        6
+      ],
+      "ResourceIds": [
+        4
+      ]
+    },
+    {
+      "Id": 8,
+      "ParentId": 5,
+      "Name": "Prototipo interattivo",
+      "Kind": "Task",
+      "DurationDays": 4,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-27T00:00:00+01:00",
+      "BaselineFinish": "2026-12-02T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        7
+      ],
+      "ResourceIds": [
+        4,
+        1
+      ]
+    },
+    {
+      "Id": 9,
+      "ParentId": 0,
+      "Name": "Sviluppo",
+      "Kind": "Summary",
+      "DurationDays": 19,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-16T00:00:00+01:00",
+      "BaselineFinish": "2026-12-10T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [],
+      "ResourceIds": []
+    },
+    {
+      "Id": 10,
+      "ParentId": 9,
+      "Name": "Architettura sistema",
+      "Kind": "Task",
+      "DurationDays": 4,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-16T00:00:00+01:00",
+      "BaselineFinish": "2026-11-19T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        4
+      ],
+      "ResourceIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "Id": 11,
+      "ParentId": 9,
+      "Name": "Backend API",
+      "Kind": "Task",
+      "DurationDays": 9,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-20T00:00:00+01:00",
+      "BaselineFinish": "2026-12-02T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        10
+      ],
+      "ResourceIds": [
+        2,
+        5
+      ]
+    },
+    {
+      "Id": 12,
+      "ParentId": 9,
+      "Name": "Interfaccia WPF",
+      "Kind": "Task",
+      "DurationDays": 10,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-11-20T00:00:00+01:00",
+      "BaselineFinish": "2026-12-03T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        10
+      ],
+      "ResourceIds": [
+        4,
+        5
+      ]
+    },
+    {
+      "Id": 13,
+      "ParentId": 9,
+      "Name": "Integrazione",
+      "Kind": "Task",
+      "DurationDays": 5,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-04T00:00:00+01:00",
+      "BaselineFinish": "2026-12-10T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        11,
+        12
+      ],
+      "ResourceIds": [
+        2,
+        5
+      ]
+    },
+    {
+      "Id": 14,
+      "ParentId": 0,
+      "Name": "Qualit\u00E0",
+      "Kind": "Summary",
+      "DurationDays": 8,
+      "PlannedEffortDays": 0,
+      "Progress": 25,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-11T00:00:00+01:00",
+      "BaselineFinish": "2026-12-22T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [],
+      "ResourceIds": []
+    },
+    {
+      "Id": 15,
+      "ParentId": 14,
+      "Name": "Test end-to-end",
+      "Kind": "Task",
+      "DurationDays": 5,
+      "PlannedEffortDays": 0,
+      "Progress": 40,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-11T00:00:00+01:00",
+      "BaselineFinish": "2026-12-17T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        13
+      ],
+      "ResourceIds": [
+        1
+      ]
+    },
+    {
+      "Id": 16,
+      "ParentId": 14,
+      "Name": "Correzione bug",
+      "Kind": "Task",
+      "DurationDays": 3,
+      "PlannedEffortDays": 0,
+      "Progress": 0,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-18T00:00:00+01:00",
+      "BaselineFinish": "2026-12-22T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        15
+      ],
+      "ResourceIds": [
+        5
+      ]
+    },
+    {
+      "Id": 17,
+      "ParentId": 0,
+      "Name": "Lancio",
+      "Kind": "Summary",
+      "DurationDays": 9,
+      "PlannedEffortDays": 0,
+      "Progress": 75,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-11T00:00:00+01:00",
+      "BaselineFinish": "2026-12-23T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [],
+      "ResourceIds": []
+    },
+    {
+      "Id": 18,
+      "ParentId": 17,
+      "Name": "Documentazione",
+      "Kind": "Task",
+      "DurationDays": 3,
+      "PlannedEffortDays": 0,
+      "Progress": 100,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-11T00:00:00+01:00",
+      "BaselineFinish": "2026-12-15T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        13
+      ],
+      "ResourceIds": [
+        3
+      ]
+    },
+    {
+      "Id": 19,
+      "ParentId": 17,
+      "Name": "Rilascio v1.0",
+      "Kind": "Milestone",
+      "DurationDays": 0,
+      "PlannedEffortDays": 0,
+      "Progress": 0,
+      "StartNoEarlierThan": null,
+      "BaselineStart": "2026-12-23T00:00:00+01:00",
+      "BaselineFinish": "2026-12-23T00:00:00+01:00",
+      "FixedCost": 0,
+      "Notes": "",
+      "PredecessorIds": [
+        16,
+        18
+      ],
+      "ResourceIds": []
+    }
+  ],
+  "Resources": [
+    {
+      "Id": 1,
+      "Name": "Giulia Ferri",
+      "Role": "UX Researcher",
+      "Kind": "Work",
+      "Rate": 38,
+      "MaxUnits": 1,
+      "AccentIndex": 0,
+      "Unavailability": []
+    },
+    {
+      "Id": 2,
+      "Name": "Marco Rinaldi",
+      "Role": "Solution Architect",
+      "Kind": "Work",
+      "Rate": 52,
+      "MaxUnits": 1,
+      "AccentIndex": 1,
+      "Unavailability": []
+    },
+    {
+      "Id": 3,
+      "Name": "Elena Conti",
+      "Role": "Project Manager",
+      "Kind": "Work",
+      "Rate": 45,
+      "MaxUnits": 1,
+      "AccentIndex": 5,
+      "Unavailability": []
+    },
+    {
+      "Id": 4,
+      "Name": "Luca Bianchi",
+      "Role": "Product Designer",
+      "Kind": "Work",
+      "Rate": 40,
+      "MaxUnits": 1,
+      "AccentIndex": 2,
+      "Unavailability": []
+    },
+    {
+      "Id": 5,
+      "Name": "Sara Neri",
+      "Role": "Full-stack Developer",
+      "Kind": "Work",
+      "Rate": 42,
+      "MaxUnits": 1,
+      "AccentIndex": 3,
+      "Unavailability": []
+    },
+    {
+      "Id": 6,
+      "Name": "Licenze \u0026 strumenti",
+      "Role": "Licenze software",
+      "Kind": "Material",
+      "Rate": 890,
+      "MaxUnits": 1,
+      "AccentIndex": 4,
+      "Unavailability": []
+    }
+  ],
+  "Suppliers": [],
+  "Orders": [],
+  "NextTaskId": 20,
+  "NextResourceId": 7,
+  "NextSupplierId": 1,
+  "NextOrderId": 1
+}

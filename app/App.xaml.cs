@@ -15,7 +15,7 @@ public partial class App : Application
 {
     public static bool IsScreenshotMode { get; private set; }
     public static string? ScreenshotPath { get; private set; }
-    public static bool LoadConstructionDemo { get; private set; }
+    public static string? OpenProjectPath { get; private set; }
 
     public static string? StartupPage { get; private set; }
 
@@ -46,9 +46,9 @@ public partial class App : Application
             {
                 StartupPage = e.Args[i + 1].Trim().ToLowerInvariant();
             }
-            else if (string.Equals(e.Args[i], "--construction", StringComparison.OrdinalIgnoreCase))
+            else if (string.Equals(e.Args[i], "--open", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
             {
-                LoadConstructionDemo = true;
+                OpenProjectPath = Path.GetFullPath(e.Args[i + 1]);
             }
             else if (string.Equals(e.Args[i], "--inspect", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
             {
@@ -66,7 +66,7 @@ public partial class App : Application
 
         var window = new MainWindow(ScreenshotPath);
         MainWindow = window;
-        if (LoadConstructionDemo) window.LoadConstructionDemoForTest();
+        if (OpenProjectPath != null) window.OpenProjectForTest(OpenProjectPath);
         window.Show();
     }
 

@@ -403,18 +403,7 @@ public partial class MainWindow : Window
         ShowToast("Impostazioni del progetto aggiornate");
     }
 
-    public void LoadConstructionDemoForTest() => _vm.LoadConstructionDemo();
-
-    private void ConstructionDemo_Click(object sender, RoutedEventArgs e)
-    {
-        var answer = MessageBox.Show(this,
-            "Caricare il progetto di esempio \"Casa unifamiliare\" con fornitori e ordini? Il progetto corrente verrà sostituito.",
-            "Aurora Plan", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (answer != MessageBoxResult.Yes) return;
-        _vm.LoadConstructionDemo();
-        ShowToast("Esempio di costruzione caricato");
-    }
-
+    public void OpenProjectForTest(string path) => _vm.OpenProject(path);
     private void NewProject_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new NewProjectDialog(_vm.Project.Name) { Owner = this };
