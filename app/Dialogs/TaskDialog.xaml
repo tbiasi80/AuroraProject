@@ -63,7 +63,7 @@
                         <StackPanel Margin="0,0,18,0">
                             <Grid>
                                 <TextBlock Text="AVANZAMENTO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,0"/>
-                                <TextBlock x:Name="ProgressValue" Text="0%" FontFamily="{StaticResource DisplayFont}" FontSize="10" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right"/>
+                                <TextBlock x:Name="ProgressValue" Text="0%" FontFamily="{StaticResource DisplayFont}" FontSize="10" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right"/>
                             </Grid>
                             <Slider x:Name="ProgressSlider" Style="{StaticResource WideSlider}" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="ProgressSlider_ValueChanged" Margin="0,8,0,0"/>
                         </StackPanel>
@@ -80,6 +80,23 @@
                             <TextBlock Text="gg/mm/aaaa · opzionale, le date seguono le dipendenze" FontSize="9.5" Foreground="#7A8FA8" VerticalAlignment="Center" Margin="204,0,0,0"/>
                         </Grid>
                     </StackPanel>
+
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,9,0">
+                            <TextBlock Text="INIZIO PIANIFICATO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <DatePicker x:Name="ManualStartBox" Background="#122236" Foreground="#EAF2FF" Padding="8,6"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="9,0,0,0">
+                            <TextBlock Text="FINE PIANIFICATA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <DatePicker x:Name="ManualFinishBox" Background="#122236" Foreground="#EAF2FF" Padding="8,6"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Se impostate, queste date hanno la precedenza su durata, dipendenze e vincoli. Lasciate vuoto per il calcolo automatico."
+                               FontSize="9.5" Foreground="#7A8FA8" Margin="1,6,0,0" TextWrapping="Wrap"/>
 
                     <Grid Margin="0,16,0,0">
                         <Grid.ColumnDefinitions>
@@ -107,7 +124,7 @@
                     <TextBlock Text="NOTE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,16,0,6"/>
                     <TextBox x:Name="NotesBox" Style="{StaticResource FieldBoxMulti}" Height="64"/>
 
-                    <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" FontSize="11" Margin="2,10,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="11" Margin="2,10,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>
 

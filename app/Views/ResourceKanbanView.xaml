@@ -10,12 +10,12 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="{Binding Wbs}" FontSize="9" Foreground="#8FA4BC"/>
-                        <TextBlock Text="{Binding KindLabel}" FontSize="9" Foreground="{StaticResource AccentBrush}" Margin="8,0,0,0"/>
+                        <TextBlock Text="{Binding KindLabel}" FontSize="9" Foreground="{DynamicResource AccentBrush}" Margin="8,0,0,0"/>
                     </StackPanel>
-                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"
                                TextWrapping="Wrap" Margin="0,4,0,0"/>
                     <TextBlock Text="{Binding DateText}" Style="{StaticResource MutedText}" FontSize="10" Margin="0,3,0,0"/>
-                    <TextBlock Text="{Binding ProgressText}" FontSize="9" Foreground="{StaticResource SecondaryBrush}" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding ProgressText}" FontSize="9" Foreground="{DynamicResource SecondaryBrush}" Margin="0,4,0,0"/>
                     <TextBlock Text="{Binding DueText}" FontSize="9" Foreground="{Binding DueBrush}" Margin="0,2,0,0"/>
                 </StackPanel>
             </Border>
@@ -66,10 +66,10 @@
                                                 VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Initials}" HorizontalAlignment="Center"
                                                        VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold"
-                                                       Foreground="{StaticResource AccentBrush}"/>
+                                                       Foreground="{DynamicResource AccentBrush}"/>
                                         </Border>
                                         <StackPanel Margin="10,0,0,0">
-                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
                                             <TextBlock Text="{Binding Role}" Style="{StaticResource MutedText}" FontSize="10"/>
                                         </StackPanel>
                                     </StackPanel>
@@ -94,7 +94,7 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,8">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="DA FARE" Style="{StaticResource EyebrowText}" Margin="8,0,0,0"/>
                             <TextBlock x:Name="TodoCount" Text="0" Style="{StaticResource MutedText}" Margin="6,0,0,0"/>
                         </StackPanel>
@@ -111,7 +111,7 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,8">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="IN CORSO" Style="{StaticResource EyebrowText}" Margin="8,0,0,0"/>
                             <TextBlock x:Name="DoingCount" Text="0" Style="{StaticResource MutedText}" Margin="6,0,0,0"/>
                         </StackPanel>
@@ -128,7 +128,7 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,8">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="FATTE" Style="{StaticResource EyebrowText}" Margin="8,0,0,0"/>
                             <TextBlock x:Name="DoneCount" Text="0" Style="{StaticResource MutedText}" Margin="6,0,0,0"/>
                         </StackPanel>

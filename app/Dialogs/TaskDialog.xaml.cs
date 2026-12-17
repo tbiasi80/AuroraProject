@@ -115,6 +115,8 @@ public partial class TaskDialog : Window
         DurationBox.Text = Math.Max(0, _task.DurationDays).ToString(It);
         FixedCostBox.Text = _task.FixedCost.ToString("0.##", It);
         StartBox.Text = _task.StartNoEarlierThan?.ToString("dd/MM/yyyy", It) ?? "";
+        ManualStartBox.SelectedDate = _task.ManualStart;
+        ManualFinishBox.SelectedDate = _task.ManualFinish;
         ProgressSlider.Value = Math.Clamp(_task.Progress, 0, 100);
         ProgressValue.Text = $"{_task.Progress:0}%";
         NotesBox.Text = _task.Notes;
@@ -213,6 +215,14 @@ public partial class TaskDialog : Window
             .Select(c => (int)c.Tag!)
             .ToList();
 
+        var manualStart = ManualStartBox.SelectedDate;
+        var manualFinish = ManualFinishBox.SelectedDate;
+        if (manualStart.HasValue && manualFinish.HasValue && manualFinish.Value < manualStart.Value)
+        {
+            ShowError("La fine pianificata non può essere prima dell'inizio pianificato.");
+            return;
+        }
+
         Result = new ProjectTask
         {
             Name = name,
@@ -220,6 +230,8 @@ public partial class TaskDialog : Window
             DurationDays = duration,
             Progress = Math.Clamp(ProgressSlider.Value, 0, 100),
             StartNoEarlierThan = notEarlier,
+            ManualStart = manualStart,
+            ManualFinish = manualFinish,
             FixedCost = fixedCost,
             Notes = NotesBox.Text.Trim(),
             PredecessorIds = predecessorIds,

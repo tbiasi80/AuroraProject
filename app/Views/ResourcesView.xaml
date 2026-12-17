@@ -51,7 +51,7 @@
             <Border Grid.Column="1" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <StackPanel>
                     <TextBlock Text="COSTO RISORSE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Text="{Binding ResourceCostText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="{Binding ResourceCostText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource AccentBrush}"/>
                     <TextBlock Text="{Binding CostDetailText}" FontSize="10" Foreground="#AEC0D4" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
             </Border>
@@ -65,7 +65,7 @@
             <Border Grid.Column="3" Style="{StaticResource MiniCardBorder}">
                 <StackPanel>
                     <TextBlock Text="TARIFFA MEDIA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Text="{Binding AvgRateText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource VioletBrush}"/>
+                    <TextBlock Text="{Binding AvgRateText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource VioletBrush}"/>
                     <TextBlock Text="costo orario del team" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
             </Border>

@@ -6,7 +6,7 @@
     <UserControl.Resources>
         <Style x:Key="CbsItemStyle" TargetType="TreeViewItem">
             <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
-            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
         <HierarchicalDataTemplate x:Key="CbsRow" ItemsSource="{Binding Children}">
             <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1"
@@ -24,12 +24,12 @@
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Code}"
                                FontSize="9" Foreground="#8FA4BC" VerticalAlignment="Center"/>
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Label}"
-                               Foreground="{StaticResource TextBrush}" FontWeight="{Binding Weight}"
+                               Foreground="{DynamicResource TextBrush}" FontWeight="{Binding Weight}"
                                TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,14,0"/>
                     <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{Binding Detail}" Style="{StaticResource MutedText}" FontSize="9"
                                    Margin="0,0,12,0" MaxWidth="210" TextTrimming="CharacterEllipsis"/>
-                        <TextBlock Text="{Binding AmountText}" Foreground="{StaticResource TextBrush}"
+                        <TextBlock Text="{Binding AmountText}" Foreground="{DynamicResource TextBrush}"
                                    FontSize="10" FontWeight="SemiBold" Width="86" TextAlignment="Right" Margin="0,0,10,0"/>
                         <TextBlock Text="{Binding PercentText}" Foreground="{Binding AccentBrush}"
                                    FontSize="10" FontWeight="SemiBold" Width="38" TextAlignment="Right"/>

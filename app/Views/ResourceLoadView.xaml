@@ -54,11 +54,11 @@
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
                                         </Grid.RowDefinitions>
-                                        <TextBlock Grid.Row="0" Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Grid.Row="0" Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"/>
                                         <TextBlock Grid.Row="1" Text="{Binding Role}" Style="{StaticResource MutedText}" FontSize="10"/>
                                         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6,0,0">
                                             <TextBlock Text="{Binding UtilizationPercent, StringFormat={}{0:F0}%}"
-                                                       Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                                       Foreground="{DynamicResource AccentBrush}" FontSize="11" FontWeight="SemiBold"/>
                                             <TextBlock Text="  ·  " Style="{StaticResource MutedText}"/>
                                             <TextBlock Text="{Binding OverloadDays, StringFormat={}{0} gg sovrallocati}"
                                                        Style="{StaticResource MutedText}" FontSize="10"/>
@@ -82,19 +82,19 @@
                     <Border Style="{StaticResource MiniCardBorder}" Padding="12,8" Margin="0,0,8,0" MinWidth="140">
                         <StackPanel>
                             <TextBlock Text="UTILIZZO MEDIO" Style="{StaticResource EyebrowText}"/>
-                            <TextBlock x:Name="UtilText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock x:Name="UtilText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource MiniCardBorder}" Padding="12,8" Margin="0,0,8,0" MinWidth="140">
                         <StackPanel>
                             <TextBlock Text="PICCO GIORNALIERO" Style="{StaticResource EyebrowText}"/>
-                            <TextBlock x:Name="PeakText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock x:Name="PeakText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
                         </StackPanel>
                     </Border>
                     <Border Style="{StaticResource MiniCardBorder}" Padding="12,8" MinWidth="140">
                         <StackPanel>
                             <TextBlock Text="GIORNI IN ECCESSO" Style="{StaticResource EyebrowText}"/>
-                            <TextBlock x:Name="OverText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource WarnBrush}"/>
+                            <TextBlock x:Name="OverText" Text="—" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource WarnBrush}"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -112,9 +112,9 @@
                             <DataTemplate>
                                 <Border Background="#1E141C" BorderBrush="#5A3040" BorderThickness="1" CornerRadius="8" Padding="9,6" Margin="0,0,0,5">
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding DateText}" Width="90" Foreground="{StaticResource TextBrush}"/>
-                                        <TextBlock Text="{Binding DetailText}" Foreground="{StaticResource SecondaryBrush}"/>
-                                        <TextBlock Text="{Binding TaskText}" Foreground="{StaticResource AccentBrush}" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding DateText}" Width="90" Foreground="{DynamicResource TextBrush}"/>
+                                        <TextBlock Text="{Binding DetailText}" Foreground="{DynamicResource SecondaryBrush}"/>
+                                        <TextBlock Text="{Binding TaskText}" Foreground="{DynamicResource AccentBrush}" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>

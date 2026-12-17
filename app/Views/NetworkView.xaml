@@ -69,7 +69,7 @@
             <Border Grid.Column="1" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <StackPanel>
                     <TextBlock Text="COLLEGAMENTI" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Text="{Binding DependencyCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text="{Binding DependencyCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource AccentBrush}"/>
                     <TextBlock Text="precedenze tra attività" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
             </Border>
@@ -77,7 +77,7 @@
             <Border Grid.Column="2" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <StackPanel>
                     <TextBlock Text="PERCORSO CRITICO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource DangerBrush}"/>
+                    <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource DangerBrush}"/>
                     <TextBlock Text="{Binding CriticalSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
             </Border>
@@ -85,7 +85,7 @@
             <Border Grid.Column="3" Style="{StaticResource MiniCardBorder}">
                 <StackPanel>
                     <TextBlock Text="MARGINE MEDIO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Text="{Binding AverageSlackText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource VioletBrush}"/>
+                    <TextBlock Text="{Binding AverageSlackText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource VioletBrush}"/>
                     <TextBlock Text="prima che il piano slitti" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
             </Border>
@@ -103,7 +103,7 @@
                 <Border Width="40" Height="40" CornerRadius="11" Background="#10263A"
                         BorderBrush="#1E465C" BorderThickness="1" VerticalAlignment="Center">
                     <TextBlock Text="PERT" FontFamily="{StaticResource DisplayFont}" FontSize="9.5"
-                               FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}"
+                               FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
 
@@ -118,7 +118,7 @@
 
                 <Border Grid.Column="2" Style="{StaticResource PillBorder}" Padding="11,6" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="6" Height="6" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                        <Ellipse Width="6" Height="6" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
                         <TextBlock Text="Attività sui nodi" FontSize="9.5" FontWeight="SemiBold" Foreground="#9FB2CC"/>
                     </StackPanel>
                 </Border>
@@ -170,11 +170,11 @@
                 <Border Grid.Row="2" BorderBrush="#142136" BorderThickness="0,1,0,0" Background="#33071019">
                     <Grid Margin="18,0,16,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="In corso" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="Completata" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center"/>
                             <TextBlock Text="Critica" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,0,0"/>
                         </StackPanel>
                         <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="IP/FP = precoci · IT/FT = tardivi · M = margine · doppio clic per modificare" FontSize="9.5" Foreground="#8A9FB8"/>

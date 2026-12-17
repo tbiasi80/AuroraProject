@@ -33,7 +33,7 @@
                     <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="{Binding HeaderMetaText, Mode=OneWay}"/>
                 </TextBlock>
                 <TextBlock x:Name="OverloadHint" Margin="0,5,0,0" FontSize="10"
-                           Foreground="{StaticResource WarnBrush}" Visibility="Collapsed" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource WarnBrush}" Visibility="Collapsed" TextWrapping="Wrap"/>
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,10,0,0">
@@ -87,7 +87,7 @@
                         </Border>
                     </Grid>
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5,0,7">
-                        <TextBlock Text="{Binding ProgressText}" Style="{StaticResource MetricText}" Foreground="{StaticResource AccentBrush}"/>
+                        <TextBlock Text="{Binding ProgressText}" Style="{StaticResource MetricText}" Foreground="{DynamicResource AccentBrush}"/>
                         <TextBlock Text="{Binding DoneSummaryText}" FontSize="10" Foreground="#8FA2BA" VerticalAlignment="Bottom" Margin="8,0,0,4"/>
                     </StackPanel>
                     <ProgressBar Grid.Row="2" Style="{StaticResource Meter}" Value="{Binding Progress, Mode=OneWay}" Height="5"/>
@@ -99,7 +99,7 @@
                     <TextBlock Text="FINE PREVISTA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                     <TextBlock Text="{Binding FinishText}" Style="{StaticResource MetricText}" FontSize="21" Margin="0,5,0,4"/>
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="5" Height="5" Fill="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <Ellipse Width="5" Height="5" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <TextBlock Text="{Binding RemainingDaysText}" FontSize="10.5" Foreground="#C2D5E8"/>
                         <TextBlock Text="rimanenti" FontSize="10.5" Foreground="#8FA2BA" Margin="5,0,0,0"/>
                     </StackPanel>
@@ -123,7 +123,7 @@
                     </Grid.RowDefinitions>
                     <TextBlock Text="PERCORSO CRITICO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5,0,4">
-                        <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="21" Foreground="{StaticResource DangerBrush}"/>
+                        <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="21" Foreground="{DynamicResource DangerBrush}"/>
                         <TextBlock Text="attività" FontSize="10.5" Foreground="#C2D5E8" VerticalAlignment="Bottom" Margin="7,0,0,4"/>
                     </StackPanel>
                     <StackPanel Grid.Row="2" Orientation="Horizontal">
@@ -152,8 +152,8 @@
                         <TextBlock Text="Diagramma di Gantt" Style="{StaticResource CardTitleText}"/>
                         <Border Style="{StaticResource PillBorder}" Margin="12,0,0,0" Padding="8,3" Background="#1A1019" BorderBrush="#4A2430">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="5" Height="5" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
-                                <TextBlock Text="Percorso critico" FontSize="9" Foreground="{StaticResource DangerBrush}" FontWeight="SemiBold"/>
+                                <Ellipse Width="5" Height="5" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock Text="Percorso critico" FontSize="9" Foreground="{DynamicResource DangerBrush}" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -176,11 +176,11 @@
                 <Border Grid.Row="2" BorderBrush="#142136" BorderThickness="0,1,0,0" Background="#33071019">
                     <Grid Margin="18,0,16,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center"/><TextBlock Text="Completato" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center"/><TextBlock Text="In corso" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/><TextBlock Text="Completato" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/><TextBlock Text="In corso" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
                             <Ellipse Width="6" Height="6" Fill="#869AB4" VerticalAlignment="Center"/><TextBlock Text="Da avviare" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center"/><TextBlock Text="Critico" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
-                            <Path Data="M6,1 L11,6 L6,11 L1,6 Z" Fill="{StaticResource VioletBrush}" Width="8" Height="8" Stretch="Uniform" VerticalAlignment="Center"/><TextBlock Text="Milestone" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center"/><TextBlock Text="Critico" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
+                            <Path Data="M6,1 L11,6 L6,11 L1,6 Z" Fill="{DynamicResource VioletBrush}" Width="8" Height="8" Stretch="Uniform" VerticalAlignment="Center"/><TextBlock Text="Milestone" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
                             <Rectangle Width="12" Height="2.6" RadiusX="1.3" RadiusY="1.3" Fill="#FBBF24" VerticalAlignment="Center"/><TextBlock Text="Baseline" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
                             <Path Data="M7,1 L13,12 L1,12 Z" Fill="#FB7185" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/><TextBlock Text="Risorse in eccesso" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>
                             <Path Data="M7,1 L13,12 L1,12 Z" Fill="#FBBF24" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center"/><TextBlock Text="In scadenza" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,14,0"/>

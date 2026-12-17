@@ -32,6 +32,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        ThemeManager.ApplySaved();
         DispatcherUnhandledException += OnUnhandled;
 
         for (var i = 0; i < e.Args.Length; i++)

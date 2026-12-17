@@ -45,14 +45,14 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Background="{StaticResource HeroGradient}" Padding="22,18" Margin="0,0,0,14">
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Background="{DynamicResource HeroGradient}" Padding="22,18" Margin="0,0,0,14">
                     <StackPanel>
                         <Grid>
                             <TextBlock Text="Sintesi esecutiva" Style="{StaticResource CardTitleText}"/>
                             <Border HorizontalAlignment="Right" Style="{StaticResource PillBorder}" Padding="9,3" Background="#0E2B38" BorderBrush="#1D4054">
                                 <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="5" Height="5" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="{Binding TodayText}" FontSize="8.5" Foreground="{StaticResource AccentBrush}"/>
+                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="{Binding TodayText}" FontSize="8.5" Foreground="{DynamicResource AccentBrush}"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -68,7 +68,7 @@
                             <Border Grid.Column="0" Background="#66101C2D" CornerRadius="11" Padding="12,9" Margin="0,0,9,0">
                                 <StackPanel>
                                     <TextBlock Text="BUDGET TOTALE" FontSize="8" FontFamily="{StaticResource DisplayFont}" Foreground="#9AAEC6"/>
-                                    <TextBlock Text="{Binding BudgetText}" FontFamily="{StaticResource DisplayFont}" FontSize="15" Foreground="{StaticResource AccentBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="{Binding BudgetText}" FontFamily="{StaticResource DisplayFont}" FontSize="15" Foreground="{DynamicResource AccentBrush}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
                             <Border Grid.Column="1" Background="#66101C2D" CornerRadius="11" Padding="12,9" Margin="0,0,9,0">
@@ -86,7 +86,7 @@
                             <Border Grid.Column="3" Background="#66101C2D" CornerRadius="11" Padding="12,9">
                                 <StackPanel>
                                     <TextBlock Text="CRITICHE" FontSize="8" FontFamily="{StaticResource DisplayFont}" Foreground="#9AAEC6"/>
-                                    <TextBlock Text="{Binding CriticalCountText}" FontFamily="{StaticResource DisplayFont}" FontSize="15" Foreground="{StaticResource DangerBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="{Binding CriticalCountText}" FontFamily="{StaticResource DisplayFont}" FontSize="15" Foreground="{DynamicResource DangerBrush}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -190,29 +190,29 @@
                         <TextBlock Text="Indicatori chiave" Style="{StaticResource CardTitleText}" Margin="0,0,0,12"/>
                         <Grid Margin="0,0,0,9">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Avanzamento complessivo" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="{Binding ProgressText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right"/>
+                            <TextBlock Text="{Binding ProgressText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right"/>
                         </Grid>
                         <ProgressBar Style="{StaticResource Meter}" Value="{Binding Progress, Mode=OneWay}" Height="5" Margin="0,0,0,12"/>
                         <Grid Margin="0,0,0,7">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource WarnBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Attività in ritardo" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding LateCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#EAF2FF" HorizontalAlignment="Right"/>
                         </Grid>
                         <Grid Margin="0,0,0,7">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Percorso critico" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding CriticalSummaryText}" FontSize="10.5" Foreground="#EAF2FF" HorizontalAlignment="Right"/>
                         </Grid>
                         <Grid>
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource VioletBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource VioletBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Tariffa media" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding AvgRateText}" FontSize="11" Foreground="#EAF2FF" HorizontalAlignment="Right"/>

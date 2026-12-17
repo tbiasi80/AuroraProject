@@ -71,14 +71,14 @@
                                         <ColumnDefinition Width="1.3*"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"/>
                                         <TextBlock Text="{Binding StatusText}" Style="{StaticResource MutedText}" FontSize="9"/>
                                     </StackPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding SupplierName}" Style="{StaticResource MutedText}"/>
                                     <TextBlock Grid.Column="2" Text="{Binding OrderedText}" Style="{StaticResource MutedText}"/>
                                     <TextBlock Grid.Column="3" Text="{Binding ExpectedText}" Style="{StaticResource MutedText}"/>
                                     <TextBlock Grid.Column="4" Text="{Binding ReadyText}" Style="{StaticResource MutedText}"/>
-                                    <TextBlock Grid.Column="5" Text="{Binding TotalText}" Foreground="{StaticResource AccentBrush}"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding TotalText}" Foreground="{DynamicResource AccentBrush}"/>
                                     <TextBlock Grid.Column="6" Text="{Binding RiskText}" Foreground="{Binding RiskBrush}" TextWrapping="Wrap"/>
                                 </Grid>
                             </Border>

@@ -25,6 +25,8 @@ public class ProjectTask
     public double PlannedEffortDays { get; set; } = 0; // 0 = uguale a DurationDays
     public double Progress { get; set; }
     public DateTime? StartNoEarlierThan { get; set; }
+    public DateTime? ManualStart { get; set; }
+    public DateTime? ManualFinish { get; set; }
     public DateTime? BaselineStart { get; set; }
     public DateTime? BaselineFinish { get; set; }
     public decimal FixedCost { get; set; }

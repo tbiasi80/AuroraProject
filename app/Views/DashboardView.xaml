@@ -23,7 +23,7 @@
                     <TextBlock Text="Centro di controllo" Style="{StaticResource H1Text}"/>
                     <Border Style="{StaticResource PillBorder}" Margin="14,5,0,0" VerticalAlignment="Top">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="6" Height="6" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <Ellipse Width="6" Height="6" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
                             <TextBlock Text="{Binding TodayText}" FontSize="9.5" FontWeight="SemiBold" Foreground="#C2D5E8" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
@@ -65,7 +65,7 @@
                         <TextBlock Text="{Binding DoneSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
                     </StackPanel>
                     <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="28" Height="28" CornerRadius="9" Background="#122A38">
-                        <Path Data="M4,5.5 H20 M4,12 H20 M4,18.5 H20" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.5" Width="13" Height="13" Stretch="Uniform" StrokeStartLineCap="Round"/>
+                        <Path Data="M4,5.5 H20 M4,12 H20 M4,18.5 H20" Stroke="{DynamicResource AccentBrush}" StrokeThickness="1.5" Width="13" Height="13" Stretch="Uniform" StrokeStartLineCap="Round"/>
                     </Border>
                 </Grid>
             </Border>
@@ -74,11 +74,11 @@
                 <Grid>
                     <StackPanel>
                         <TextBlock Text="COMPLETATE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                        <TextBlock Text="{Binding DoneRatioText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource SuccessBrush}"/>
+                        <TextBlock Text="{Binding DoneRatioText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource SuccessBrush}"/>
                         <TextBlock Text="sul totale pianificato" FontSize="10" Foreground="#AEC0D4"/>
                     </StackPanel>
                     <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="28" Height="28" CornerRadius="9" Background="#0F2B26">
-                        <Path Data="M4,11 L9,16 L19,5" Stroke="{StaticResource SuccessBrush}" StrokeThickness="2" Width="13" Height="13" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                        <Path Data="M4,11 L9,16 L19,5" Stroke="{DynamicResource SuccessBrush}" StrokeThickness="2" Width="13" Height="13" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
                     </Border>
                 </Grid>
             </Border>
@@ -87,13 +87,13 @@
                 <Grid>
                     <StackPanel>
                         <TextBlock Text="IN RITARDO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                        <TextBlock Text="{Binding LateCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource WarnBrush}"/>
+                        <TextBlock Text="{Binding LateCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource WarnBrush}"/>
                         <TextBlock FontSize="10" Foreground="#AEC0D4">
                             <Run Text="{Binding LateShareText, Mode=OneWay}"/><Run Text=" del piano"/>
                         </TextBlock>
                     </StackPanel>
                     <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="28" Height="28" CornerRadius="9" Background="#2A2210">
-                        <Path Data="M12,4 V14 M12,19 V19.2" Stroke="{StaticResource WarnBrush}" StrokeThickness="2" Width="12" Height="12" Stretch="Uniform" StrokeStartLineCap="Round"/>
+                        <Path Data="M12,4 V14 M12,19 V19.2" Stroke="{DynamicResource WarnBrush}" StrokeThickness="2" Width="12" Height="12" Stretch="Uniform" StrokeStartLineCap="Round"/>
                     </Border>
                 </Grid>
             </Border>
@@ -107,7 +107,7 @@
                     </StackPanel>
                     <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="28" Height="28" CornerRadius="9" Background="#1A1630">
                         <Path Data="M9,4 A4,4 0 1 1 8.9,4 Z M2,20 C2,15 5,13 9,13 C13,13 16,15 16,20 M17.5,5 A2.8,2.8 0 1 1 17.4,5 Z M17,13 C20,13 22,15 22,20"
-                              Stroke="{StaticResource VioletBrush}" StrokeThickness="1.4" Width="14" Height="14" Stretch="Uniform" StrokeStartLineCap="Round" StrokeLineJoin="Round"/>
+                              Stroke="{DynamicResource VioletBrush}" StrokeThickness="1.4" Width="14" Height="14" Stretch="Uniform" StrokeStartLineCap="Round" StrokeLineJoin="Round"/>
                     </Border>
                 </Grid>
             </Border>
@@ -127,7 +127,7 @@
                 </Grid.RowDefinitions>
 
                 <!-- Progress hero -->
-                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Background="{StaticResource HeroGradient}" Padding="20" Margin="0,0,0,14">
+                <Border Grid.Row="0" Style="{StaticResource CardBorder}" Background="{DynamicResource HeroGradient}" Padding="20" Margin="0,0,0,14">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -176,7 +176,7 @@
                             <Border Grid.Column="2" Background="#66101C2D" CornerRadius="11" Padding="12,9">
                                 <StackPanel>
                                     <TextBlock Text="GIORNI RESIDUI" FontSize="8.5" FontFamily="{StaticResource DisplayFont}" Foreground="#9AAEC6"/>
-                                    <TextBlock Text="{Binding RemainingDaysText}" FontFamily="{StaticResource DisplayFont}" FontSize="14" Foreground="{StaticResource AccentBrush}" Margin="0,3,0,0"/>
+                                    <TextBlock Text="{Binding RemainingDaysText}" FontFamily="{StaticResource DisplayFont}" FontSize="14" Foreground="{DynamicResource AccentBrush}" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -270,21 +270,21 @@
                         <TextBlock Text="Salute del progetto" Style="{StaticResource CardTitleText}" Margin="0,0,0,10"/>
                         <Grid Margin="0,0,0,7">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource DangerBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource DangerBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Attività critiche" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding CriticalCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#EAF2FF" HorizontalAlignment="Right"/>
                         </Grid>
                         <Grid Margin="0,0,0,7">
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource WarnBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Attività in ritardo" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding LateCountText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#EAF2FF" HorizontalAlignment="Right"/>
                         </Grid>
                         <Grid>
                             <StackPanel Orientation="Horizontal">
-                                <Ellipse Width="7" Height="7" Fill="{StaticResource SuccessBrush}" VerticalAlignment="Center"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/>
                                 <TextBlock Text="Prossima scadenza" FontSize="11" Foreground="#C6D8E8" Margin="8,0,0,0"/>
                             </StackPanel>
                             <TextBlock Text="{Binding NextDeadlineText}" FontSize="10" Foreground="#C2D5E8" HorizontalAlignment="Right"/>
@@ -301,7 +301,7 @@
                         </Grid.RowDefinitions>
                         <StackPanel Grid.Row="0">
                             <TextBlock Text="Budget e impegno" Style="{StaticResource CardTitleText}"/>
-                            <TextBlock Text="{Binding BudgetText}" FontFamily="{StaticResource DisplayFont}" FontSize="27" Foreground="{StaticResource AccentBrush}" Margin="0,6,0,2"/>
+                            <TextBlock Text="{Binding BudgetText}" FontFamily="{StaticResource DisplayFont}" FontSize="27" Foreground="{DynamicResource AccentBrush}" Margin="0,6,0,2"/>
                             <TextBlock Text="{Binding CostDetailText}" FontSize="9.5" Foreground="#9AAEC6" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                         <Grid Grid.Row="1" Margin="0,10,0,0">
@@ -333,11 +333,11 @@
                                                                       CommittedPercent="{Binding CommittedPercent}"
                                                                       PercentText="{Binding PercentText}"/>
                                                 <StackPanel Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{StaticResource TextBrush}"/>
+                                                    <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{DynamicResource TextBrush}"/>
                                                     <TextBlock Text="{Binding Role}" FontSize="9" Foreground="#8FA2BA"/>
                                                     <TextBlock Text="{Binding SpentText, StringFormat={}Speso {0}}" FontSize="10" Foreground="#DCE7F7" Margin="0,5,0,0"/>
                                                     <TextBlock Text="{Binding TotalText, StringFormat={}Totale {0}}" FontSize="9" Foreground="#8FA2BA"/>
-                                                    <TextBlock Text="{Binding CommittedText, StringFormat={}Impegnato {0}}" FontSize="9" Foreground="{StaticResource WarnBrush}"/>
+                                                    <TextBlock Text="{Binding CommittedText, StringFormat={}Impegnato {0}}" FontSize="9" Foreground="{DynamicResource WarnBrush}"/>
                                                 </StackPanel>
                                             </Grid>
                                         </Border>

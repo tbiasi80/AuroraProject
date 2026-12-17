@@ -57,12 +57,12 @@
 
                     <Border Background="#66101C2D" CornerRadius="11" Padding="13,11" Margin="0,20,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <Ellipse Width="7" Height="7" Fill="{StaticResource VioletBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <Ellipse Width="7" Height="7" Fill="{DynamicResource VioletBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
                             <TextBlock Text="La data di avvio riallinea tutte le attività; la baseline salvata resta come riferimento." FontSize="10.5" Foreground="#C2D5E8" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" FontSize="11" Margin="2,12,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="11" Margin="2,12,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>
 

@@ -95,7 +95,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <TextBlock Text="AVANZAMENTO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Grid.Row="1" Text="{Binding ProgressText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,4" Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Grid.Row="1" Text="{Binding ProgressText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,4" Foreground="{DynamicResource AccentBrush}"/>
                     <ProgressBar Grid.Row="2" Style="{StaticResource Meter}" Value="{Binding Progress, Mode=OneWay}" Height="5"/>
                 </Grid>
             </Border>
@@ -105,7 +105,7 @@
                     <TextBlock Text="FINE PREVISTA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
                     <TextBlock Text="{Binding FinishText}" Style="{StaticResource MetricText}" FontSize="21" Margin="0,5,0,4"/>
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="5" Height="5" Fill="{StaticResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <Ellipse Width="5" Height="5" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                         <TextBlock Text="{Binding RemainingDaysText}" FontSize="10.5" Foreground="#C2D5E8"/>
                         <TextBlock Text="rimanenti" FontSize="10.5" Foreground="#8FA2BA" Margin="5,0,0,0"/>
                     </StackPanel>
@@ -115,7 +115,7 @@
             <Border Grid.Column="3" Style="{StaticResource MiniCardBorder}">
                 <StackPanel>
                     <TextBlock Text="PERCORSO CRITICO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
-                    <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{StaticResource DangerBrush}"/>
+                    <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource DangerBrush}"/>
                     <TextBlock Text="{Binding CriticalSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
                 </StackPanel>
             </Border>

@@ -89,7 +89,7 @@
                         </ListBox>
                     </Border>
 
-                    <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" FontSize="11" Margin="2,12,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="11" Margin="2,12,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>
 

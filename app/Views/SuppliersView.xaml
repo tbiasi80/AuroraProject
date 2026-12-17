@@ -64,11 +64,11 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding Name}" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextBrush}" FontWeight="SemiBold"/>
                                     <TextBlock Grid.Column="1" Text="{Binding Detail}" Style="{StaticResource MutedText}"/>
                                     <TextBlock Grid.Column="2" Text="{Binding LeadText}" Style="{StaticResource MutedText}"/>
                                     <TextBlock Grid.Column="3" Text="{Binding OrdersText}" Style="{StaticResource MutedText}"/>
-                                    <TextBlock Grid.Column="4" Text="{Binding SpendText}" Foreground="{StaticResource AccentBrush}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding SpendText}" Foreground="{DynamicResource AccentBrush}"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>

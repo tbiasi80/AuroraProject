@@ -12,12 +12,12 @@
         <TextBox x:Name="Box" Grid.Row="0"
                  Text="{Binding Text, ElementName=Root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                  FontFamily="{StaticResource BodyFont}" FontSize="13"
-                 Foreground="{StaticResource TextBrush}" CaretBrush="{StaticResource AccentBrush}"
+                 Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource AccentBrush}"
                  SelectionBrush="#6652D3EE" Padding="11,8" AcceptsReturn="True" TextWrapping="Wrap"
                  VerticalContentAlignment="Top" VerticalAlignment="Stretch">
             <TextBox.Template>
                 <ControlTemplate TargetType="TextBox">
-                    <Border Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource StrokeBrush}"
+                    <Border Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource StrokeBrush}"
                             BorderThickness="1" CornerRadius="10" SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
                                       VerticalContentAlignment="Top"

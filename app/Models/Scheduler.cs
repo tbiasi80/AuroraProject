@@ -62,6 +62,15 @@ public static class Scheduler
         return n;
     }
 
+    private static int EffectiveDuration(ProjectTask task)
+    {
+        if (task.Kind == TaskKind.Milestone) return 0;
+        if (task.ManualStart.HasValue && task.ManualFinish.HasValue)
+            return Math.Max(1, WorkingDaysInclusive(NextWorkingDay(task.ManualStart.Value),
+                NextWorkingDay(task.ManualFinish.Value)));
+        return Math.Max(1, task.DurationDays);
+    }
+
     public static void Compute(Project project)
     {
         var start = NextWorkingDay(project.StartDate);
@@ -170,8 +179,10 @@ public static class Scheduler
 
             if (task.StartNoEarlierThan.HasValue)
                 early = Math.Max(early, WorkingIndex(start, NextWorkingDay(task.StartNoEarlierThan.Value)));
+            if (task.ManualStart.HasValue)
+                early = WorkingIndex(start, NextWorkingDay(task.ManualStart.Value));
 
-            var duration = task.Kind == TaskKind.Milestone ? 0 : Math.Max(1, task.DurationDays);
+            var duration = EffectiveDuration(task);
             task.DurationDays = task.Kind == TaskKind.Milestone ? 0 : duration;
             startIndex[task.Id] = early;
             finishIndex[task.Id] = early + Math.Max(0, duration - 1);
@@ -183,7 +194,7 @@ public static class Scheduler
         for (var i = order.Count - 1; i >= 0; i--)
         {
             var task = order[i];
-            var duration = task.Kind == TaskKind.Milestone ? 0 : Math.Max(1, task.DurationDays);
+            var duration = EffectiveDuration(task);
             var lf = lateFinish[task.Id];
             var ls = lf - Math.Max(0, duration - 1);
             lateFinish[task.Id] = lf;
@@ -207,7 +218,7 @@ public static class Scheduler
         {
             var si = startIndex.TryGetValue(task.Id, out var s) ? s : 0;
             var fi = finishIndex.TryGetValue(task.Id, out var f) ? f : si;
-            var duration = task.Kind == TaskKind.Milestone ? 0 : Math.Max(1, task.DurationDays);
+            var duration = EffectiveDuration(task);
             var effortDays = task.PlannedEffortDays > 0 ? task.PlannedEffortDays : duration;
             task.Start = AddWorkingDays(start, si);
             task.Finish = AddWorkingDays(start, fi);

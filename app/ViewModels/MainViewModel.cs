@@ -608,6 +608,8 @@ public sealed class MainViewModel : INotifyPropertyChanged
         existing.PlannedEffortDays = existing.Kind == TaskKind.Milestone ? 0 : existing.DurationDays;
         existing.Progress = draft.Progress;
         existing.StartNoEarlierThan = draft.StartNoEarlierThan;
+        existing.ManualStart = draft.ManualStart;
+        existing.ManualFinish = draft.ManualFinish;
         existing.FixedCost = draft.FixedCost;
         existing.Notes = draft.Notes;
         existing.PredecessorIds = draft.PredecessorIds

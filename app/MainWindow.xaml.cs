@@ -12,6 +12,7 @@ using System.Windows.Threading;
 using AuroraPlan.Models;
 using AuroraPlan.Dialogs;
 using AuroraPlan.ViewModels;
+using AuroraPlan.Services;
 using AuroraPlan.Views;
 using Microsoft.Win32;
 
@@ -575,6 +576,9 @@ public partial class MainWindow : Window
             e.Handled = true;
         }
     }
+
+    private void Theme_Click(object sender, RoutedEventArgs e)
+        => ShowToast("Tema grafico: " + ThemeManager.CycleNext());
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 

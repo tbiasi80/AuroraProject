@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using AuroraPlan.Models;
 
@@ -21,6 +22,8 @@ public sealed class GanttControl : FrameworkElement
     {
         ClipToBounds = true;
         Cursor = System.Windows.Input.Cursors.Arrow;
+        MouseMove += OnMouseMove;
+        MouseLeave += (_, _) => ToolTip = null;
     }
 
     public event EventHandler? SelectionChanged;
@@ -110,6 +113,9 @@ public sealed class GanttControl : FrameworkElement
                 dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(46, 5, 10, 19)), null, new Rect(x, headerH, dayW + 0.5, ActualHeight - headerH));
             }
 
+            var gridX = timeX + i * dayW;
+            dc.DrawLine(new Pen(Brush("#1A2A3D"), 0.5), new Point(gridX, headerH), new Point(gridX, ActualHeight));
+
             if (date.DayOfWeek == DayOfWeek.Monday)
             {
                 var x = timeX + i * dayW;
@@ -151,15 +157,18 @@ public sealed class GanttControl : FrameworkElement
         for (var i = 0; i < totalDays; i++)
         {
             var date = timelineStart.AddDays(i);
+            var x = timeX + i * dayW;
+            var weekend = date.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
+            var label = Text(date.Day.ToString("00"), Math.Clamp(dayW * 0.42, 6, 9.5),
+                Brush(weekend ? "#7289A3" : "#D7E5F2"), Body, pixelsPerDip);
+            dc.DrawText(label, new Point(x + (dayW - label.Width) / 2, 43));
+
             if (date.DayOfWeek == DayOfWeek.Monday)
             {
-                var x = timeX + i * dayW;
                 var week = ISOWeek.GetWeekOfYear(date);
-                var weekFt = Text("S" + week.ToString("00"), 8.5, Brush("#546986"), Body, pixelsPerDip);
+                var weekFt = Text("S" + week.ToString("00"), 8.5, Brush("#7B93AE"), Body, pixelsPerDip);
                 if (weekFt.Width < dayW * 7)
                     dc.DrawText(weekFt, new Point(x + 4, 32));
-                var dayFt = Text(date.Day.ToString("00"), 8.5, Brush("#546986"), Body, pixelsPerDip);
-                dc.DrawText(dayFt, new Point(x + 4, 43));
             }
         }
 
@@ -481,6 +490,19 @@ public sealed class GanttControl : FrameworkElement
             var outline = new Rect(xStart, barY - 3, width + 5, barH + 6);
             dc.DrawRoundedRectangle(null, new Pen(new SolidColorBrush(Color.FromArgb(200, 34, 211, 238)), 1.2), outline, 7, 7);
         }
+    }
+
+    private void OnMouseMove(object sender, MouseEventArgs e)
+    {
+        if (_rows.Count == 0) { ToolTip = null; return; }
+        const double headerH = 54.0;
+        var rowH = Math.Clamp((ActualHeight - headerH - 4) / _rows.Count, 20, 36);
+        var y = e.GetPosition(this).Y;
+        if (y < headerH) { ToolTip = null; return; }
+        var index = (int)((y - headerH) / rowH);
+        if (index < 0 || index >= _rows.Count) { ToolTip = null; return; }
+        var task = _rows[index];
+        ToolTip = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
     }
 
     private void DrawDependencies(DrawingContext dc, double headerH, double rowH, Func<DateTime, double> xFor, double pixelsPerDip)

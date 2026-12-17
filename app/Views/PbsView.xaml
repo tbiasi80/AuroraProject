@@ -6,7 +6,7 @@
     <UserControl.Resources>
         <Style x:Key="PbsItemStyle" TargetType="TreeViewItem">
             <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
-            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
     </UserControl.Resources>
 
@@ -48,7 +48,7 @@
                                     <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Code}"
                                                FontSize="9" Foreground="#8FA4BC" VerticalAlignment="Center"/>
                                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Label}"
-                                               Foreground="{StaticResource TextBrush}" FontWeight="{Binding Weight}"
+                                               Foreground="{DynamicResource TextBrush}" FontWeight="{Binding Weight}"
                                                TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,14,0"/>
                                     <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Dates}" Style="{StaticResource MutedText}"
