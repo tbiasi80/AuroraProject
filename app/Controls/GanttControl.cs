@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Controls;
 using System.Windows.Media;
 using AuroraPlan.Models;
 
@@ -23,7 +24,9 @@ public sealed class GanttControl : FrameworkElement
         ClipToBounds = true;
         Cursor = System.Windows.Input.Cursors.Arrow;
         MouseMove += OnMouseMove;
-        MouseLeave += (_, _) => ToolTip = null;
+        MouseLeave += (_, _) => ClearTooltip();
+        ToolTipService.SetShowDuration(this, 8000);
+        ToolTipService.SetInitialShowDelay(this, 250);
     }
 
     public event EventHandler? SelectionChanged;
@@ -492,17 +495,28 @@ public sealed class GanttControl : FrameworkElement
         }
     }
 
+    private int _tooltipTaskId = -1;
+
     private void OnMouseMove(object sender, MouseEventArgs e)
     {
-        if (_rows.Count == 0) { ToolTip = null; return; }
+        if (_rows.Count == 0) { ClearTooltip(); return; }
         const double headerH = 54.0;
         var rowH = Math.Clamp((ActualHeight - headerH - 4) / _rows.Count, 20, 36);
         var y = e.GetPosition(this).Y;
-        if (y < headerH) { ToolTip = null; return; }
+        if (y < headerH) { ClearTooltip(); return; }
         var index = (int)((y - headerH) / rowH);
-        if (index < 0 || index >= _rows.Count) { ToolTip = null; return; }
+        if (index < 0 || index >= _rows.Count) { ClearTooltip(); return; }
         var task = _rows[index];
+        if (task.Id == _tooltipTaskId) return;
+        _tooltipTaskId = task.Id;
         ToolTip = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
+    }
+
+    private void ClearTooltip()
+    {
+        if (_tooltipTaskId < 0) return;
+        _tooltipTaskId = -1;
+        ToolTip = null;
     }
 
     private void DrawDependencies(DrawingContext dc, double headerH, double rowH, Func<DateTime, double> xFor, double pixelsPerDip)

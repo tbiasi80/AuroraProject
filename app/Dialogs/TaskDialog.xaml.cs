@@ -102,6 +102,9 @@ public partial class TaskDialog : Window
             DurationBox.Text = "3";
             FixedCostBox.Text = "0";
             StartBox.Text = "";
+            ManualStartBox.Text = "";
+            ManualFinishBox.Text = "";
+            ComputedDatesHint.Text = "Lascia vuoto per il calcolo automatico delle date.";
             ProgressSlider.Value = 0;
             ProgressValue.Text = "0%";
             ActivityChip.IsChecked = true;
@@ -115,8 +118,10 @@ public partial class TaskDialog : Window
         DurationBox.Text = Math.Max(0, _task.DurationDays).ToString(It);
         FixedCostBox.Text = _task.FixedCost.ToString("0.##", It);
         StartBox.Text = _task.StartNoEarlierThan?.ToString("dd/MM/yyyy", It) ?? "";
-        ManualStartBox.SelectedDate = _task.ManualStart;
-        ManualFinishBox.SelectedDate = _task.ManualFinish;
+        ManualStartBox.Text = _task.ManualStart?.ToString("dd/MM/yyyy", It) ?? "";
+        ManualFinishBox.Text = _task.ManualFinish?.ToString("dd/MM/yyyy", It) ?? "";
+        ComputedDatesHint.Text = $"Date calcolate dal piano: {_task.Start:dd/MM/yyyy} - {_task.Finish:dd/MM/yyyy}. " +
+                                 "Se impostate, le date manuali hanno la precedenza.";
         ProgressSlider.Value = Math.Clamp(_task.Progress, 0, 100);
         ProgressValue.Text = $"{_task.Progress:0}%";
         NotesBox.Text = _task.Notes;
@@ -215,8 +220,20 @@ public partial class TaskDialog : Window
             .Select(c => (int)c.Tag!)
             .ToList();
 
-        var manualStart = ManualStartBox.SelectedDate;
-        var manualFinish = ManualFinishBox.SelectedDate;
+        var manualStartText = ManualStartBox.Text.Trim();
+        var manualFinishText = ManualFinishBox.Text.Trim();
+        DateTime? manualStart = null;
+        DateTime? manualFinish = null;
+        if (manualStartText.Length > 0)
+        {
+            manualStart = ParseDate(manualStartText);
+            if (manualStart == null) { ShowError("Inizio pianificato non valido (gg/mm/aaaa)."); ManualStartBox.Focus(); return; }
+        }
+        if (manualFinishText.Length > 0)
+        {
+            manualFinish = ParseDate(manualFinishText);
+            if (manualFinish == null) { ShowError("Fine pianificata non valida (gg/mm/aaaa)."); ManualFinishBox.Focus(); return; }
+        }
         if (manualStart.HasValue && manualFinish.HasValue && manualFinish.Value < manualStart.Value)
         {
             ShowError("La fine pianificata non può essere prima dell'inizio pianificato.");
@@ -249,6 +266,9 @@ public partial class TaskDialog : Window
     }
 
     private void ShowError(string message) => ErrorText.Text = message;
+
+    private static DateTime? ParseDate(string value)
+        => DateTime.TryParseExact(value, "dd/MM/yyyy", It, DateTimeStyles.None, out var date) ? date : null;
 
     private static int ParseInt(string value, int fallback)
     {

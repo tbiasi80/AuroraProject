@@ -11,7 +11,7 @@ namespace AuroraPlan.Services;
 /// </summary>
 public static class ThemeManager
 {
-    public static readonly string[] Names = { "Aurora", "Ocean", "Emerald", "Sunset" };
+    public static readonly string[] Names = { "Aurora", "Ocean", "Steel", "Sky" };
 
     private sealed record Palette(
         string Accent, string AccentDeep, string Violet, string Selection,
@@ -35,20 +35,20 @@ public static class ThemeManager
             new[] { "#60A5FA", "#3B82F6" },
             new[] { "#0B1828", "#07111D" },
             new[] { "#0B1B2E", "#071321", "#0B1730" }),
-        new("#34D399", "#059669", "#6EE7B7", "#10B981",
-            "#050C0A", "#081A15", "#0B241D", "#071611", "#123D31",
-            "#E6FFF5", "#BFE8D8", "#96C3B3",
-            new[] { "#34D399", "#10B981", "#A7F3D0" },
-            new[] { "#6EE7B7", "#34D399" },
-            new[] { "#0B241D", "#071611" },
-            new[] { "#0B2A21", "#071A14", "#0A221B" }),
-        new("#FBBF24", "#D97706", "#F472B6", "#F59E0B",
-            "#0C0908", "#18110D", "#21160F", "#130D0A", "#3A291D",
-            "#FFF3E6", "#E6CCB8", "#BFA68F",
-            new[] { "#FBBF24", "#F97316", "#F472B6" },
-            new[] { "#F472B6", "#FB7185" },
-            new[] { "#21160F", "#130D0A" },
-            new[] { "#2A170F", "#1A0F0A", "#26140E" })
+        new("#94A3B8", "#64748B", "#CBD5E1", "#475569",
+            "#080B10", "#0E141C", "#141C26", "#0B1017", "#263241",
+            "#E8EEF5", "#B8C5D2", "#94A3B8",
+            new[] { "#94A3B8", "#7DD3FC", "#CBD5E1" },
+            new[] { "#CBD5E1", "#94A3B8" },
+            new[] { "#141C26", "#0B1017" },
+            new[] { "#182231", "#0E1620", "#141E2B" }),
+        new("#0EA5E9", "#0369A1", "#7DD3FC", "#38BDF8",
+            "#050B12", "#081725", "#0B2033", "#07121D", "#15354B",
+            "#E4F4FF", "#B8DDF2", "#8CB6CE",
+            new[] { "#38BDF8", "#0EA5E9", "#7DD3FC" },
+            new[] { "#7DD3FC", "#38BDF8" },
+            new[] { "#0B2033", "#07121D" },
+            new[] { "#0B2238", "#071525", "#0A1C30" })
     };
 
     public static int Current { get; private set; }
