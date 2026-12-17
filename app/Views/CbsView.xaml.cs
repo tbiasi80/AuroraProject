@@ -80,6 +80,19 @@ public partial class CbsView : UserControl, IProjectPage
         _roots.Add(resources);
     }
 
+    private static void SetExpanded(ItemsControl parent, bool expanded)
+    {
+        foreach (var item in parent.Items)
+        {
+            if (parent.ItemContainerGenerator.ContainerFromItem(item) is not TreeViewItem node) continue;
+            node.IsExpanded = expanded;
+            SetExpanded(node, expanded);
+        }
+    }
+
+    private void ExpandAll_Click(object sender, RoutedEventArgs e) => SetExpanded(CbsTree, true);
+    private void CollapseAll_Click(object sender, RoutedEventArgs e) => SetExpanded(CbsTree, false);
+
     private static CbsItem Node(string code, string label, string detail, decimal amount,
         decimal total, Brush brush, FontWeight weight)
     {

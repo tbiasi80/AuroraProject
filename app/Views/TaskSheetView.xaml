@@ -229,7 +229,7 @@
 
                                 <TextBlock Grid.Column="0" Text="{Binding Wbs}" FontSize="10" Foreground="#8FA4BC" VerticalAlignment="Center"/>
 
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="{Binding Indent}">
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
                                     <TextBlock Text="{Binding KindGlyph}" FontSize="10" Foreground="{Binding GlyphBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
                                     <TextBlock Text="{Binding Name}" FontSize="11.8" Foreground="{Binding NameBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="330"/>
                                     <Rectangle Width="10" Height="2.4" RadiusX="1.2" RadiusY="1.2" Fill="#FBBF24" VerticalAlignment="Center" Margin="9,1,0,0">

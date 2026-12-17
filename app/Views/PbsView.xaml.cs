@@ -80,6 +80,19 @@ public partial class PbsView : UserControl, IProjectPage
                 task.Progress, FontWeights.Normal, DisplayFactory.Brush("#8FA4BC")));
     }
 
+    private static void SetExpanded(ItemsControl parent, bool expanded)
+    {
+        foreach (var item in parent.Items)
+        {
+            if (parent.ItemContainerGenerator.ContainerFromItem(item) is not TreeViewItem node) continue;
+            node.IsExpanded = expanded;
+            SetExpanded(node, expanded);
+        }
+    }
+
+    private void ExpandAll_Click(object sender, RoutedEventArgs e) => SetExpanded(PbsList, true);
+    private void CollapseAll_Click(object sender, RoutedEventArgs e) => SetExpanded(PbsList, false);
+
     private static string Kind(ProjectTask task) => task.Kind switch
     {
         TaskKind.Milestone => "Milestone",

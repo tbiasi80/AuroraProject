@@ -12,26 +12,31 @@
             <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1"
                     CornerRadius="9" Padding="10,7" Margin="0,0,0,6">
                 <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="42"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <Grid>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding Code}" FontSize="9" Foreground="#8FA4BC" Width="40"/>
-                            <TextBlock Text="{Binding Label}" Foreground="{StaticResource TextBrush}"
-                                       FontWeight="{Binding Weight}" TextWrapping="Wrap"/>
-                        </StackPanel>
-                        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
-                            <TextBlock Text="{Binding Detail}" Style="{StaticResource MutedText}" FontSize="9" Margin="0,0,12,0"/>
-                            <TextBlock Text="{Binding AmountText}" Foreground="{StaticResource TextBrush}"
-                                       FontSize="10" FontWeight="SemiBold" Margin="0,0,10,0"/>
-                            <TextBlock Text="{Binding PercentText}" Foreground="{Binding AccentBrush}"
-                                       FontSize="10" FontWeight="SemiBold" Width="38" TextAlignment="Right"/>
-                        </StackPanel>
-                    </Grid>
-                    <ProgressBar Grid.Row="1" Minimum="0" Maximum="100" Value="{Binding Percent}"
-                                 Height="4" Margin="40,6,0,0" Foreground="{Binding AccentBrush}"
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Code}"
+                               FontSize="9" Foreground="#8FA4BC" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Label}"
+                               Foreground="{StaticResource TextBrush}" FontWeight="{Binding Weight}"
+                               TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                    <StackPanel Grid.Row="0" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Detail}" Style="{StaticResource MutedText}" FontSize="9"
+                                   Margin="0,0,12,0" MaxWidth="210" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding AmountText}" Foreground="{StaticResource TextBrush}"
+                                   FontSize="10" FontWeight="SemiBold" Width="86" TextAlignment="Right" Margin="0,0,10,0"/>
+                        <TextBlock Text="{Binding PercentText}" Foreground="{Binding AccentBrush}"
+                                   FontSize="10" FontWeight="SemiBold" Width="38" TextAlignment="Right"/>
+                    </StackPanel>
+                    <ProgressBar Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                                 Minimum="0" Maximum="100" Value="{Binding Percent}"
+                                 Height="4" Margin="0,6,0,0" Foreground="{Binding AccentBrush}"
                                  Background="#22364A" BorderThickness="0"/>
                 </Grid>
             </Border>
@@ -49,6 +54,10 @@
             <TextBlock Text="CBS · Cost Breakdown Structure" Style="{StaticResource H1Text}"/>
             <TextBlock Text="Ripartizione del budget per categoria, work package e risorsa, calcolata direttamente dal piano di progetto."
                        Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+            <StackPanel Orientation="Horizontal" Margin="0,9,0,0">
+                <Button Content="Espandi tutto" Style="{StaticResource GhostButton}" Click="ExpandAll_Click" Margin="0,0,8,0"/>
+                <Button Content="Riduci tutto" Style="{StaticResource GhostButton}" Click="CollapseAll_Click"/>
+            </StackPanel>
         </StackPanel>
 
         <TreeView x:Name="CbsTree" Grid.Row="1" Background="Transparent" BorderThickness="0"
