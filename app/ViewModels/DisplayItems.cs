@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Media;
 using AuroraPlan.Models;
 
@@ -54,6 +55,8 @@ public sealed class TaskRowItem
     public Brush StatusBrush { get; init; } = Brushes.Cyan;
     public bool IsSummary { get; init; }
     public bool HasBaseline { get; init; }
+    public bool IsExpanded { get; set; } = true;
+    public ObservableCollection<TaskRowItem> Children { get; } = new();
 }
 
 public sealed class SupplierRowItem

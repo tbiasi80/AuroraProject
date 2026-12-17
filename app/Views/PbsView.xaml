@@ -3,6 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Background="Transparent">
 
+    <UserControl.Resources>
+        <Style x:Key="PbsItemStyle" TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        </Style>
+    </UserControl.Resources>
+
     <Grid Margin="28,18,28,22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -18,11 +25,12 @@
 
         <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="16">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <ItemsControl x:Name="PbsList">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
+                <TreeView x:Name="PbsList" Background="Transparent" BorderThickness="0"
+                          ItemContainerStyle="{StaticResource PbsItemStyle}">
+                    <TreeView.ItemTemplate>
+                        <HierarchicalDataTemplate ItemsSource="{Binding Children}">
                             <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1"
-                                    CornerRadius="9" Padding="11,8" Margin="{Binding Indent}">
+                                    CornerRadius="9" Padding="11,8" Margin="0,0,0,4">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
@@ -45,9 +53,9 @@
                                                  Background="#22364A" BorderThickness="0"/>
                                 </Grid>
                             </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                        </HierarchicalDataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>
             </ScrollViewer>
         </Border>
     </Grid>

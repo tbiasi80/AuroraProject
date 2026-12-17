@@ -4,7 +4,11 @@
              Background="Transparent">
 
     <UserControl.Resources>
-        <DataTemplate x:Key="CbsRow">
+        <Style x:Key="CbsItemStyle" TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        </Style>
+        <HierarchicalDataTemplate x:Key="CbsRow" ItemsSource="{Binding Children}">
             <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1"
                     CornerRadius="9" Padding="10,7" Margin="0,0,0,6">
                 <Grid>
@@ -31,7 +35,7 @@
                                  Background="#22364A" BorderThickness="0"/>
                 </Grid>
             </Border>
-        </DataTemplate>
+        </HierarchicalDataTemplate>
     </UserControl.Resources>
 
     <Grid Margin="28,18,28,22">
@@ -47,17 +51,8 @@
                        Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
         </StackPanel>
 
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel>
-                <TextBlock Text="PER CATEGORIA" Style="{StaticResource H2Text}" Margin="0,0,0,8"/>
-                <ItemsControl x:Name="CategoryList" ItemTemplate="{StaticResource CbsRow}"/>
-
-                <TextBlock Text="PER WORK PACKAGE" Style="{StaticResource H2Text}" Margin="0,18,0,8"/>
-                <ItemsControl x:Name="PackageList" ItemTemplate="{StaticResource CbsRow}"/>
-
-                <TextBlock Text="PER RISORSA" Style="{StaticResource H2Text}" Margin="0,18,0,8"/>
-                <ItemsControl x:Name="ResourceList" ItemTemplate="{StaticResource CbsRow}"/>
-            </StackPanel>
-        </ScrollViewer>
+        <TreeView x:Name="CbsTree" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                  ItemContainerStyle="{StaticResource CbsItemStyle}"
+                  ItemTemplate="{StaticResource CbsRow}"/>
     </Grid>
 </UserControl>

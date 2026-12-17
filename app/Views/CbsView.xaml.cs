@@ -17,21 +17,19 @@ public sealed class CbsItem
     public double Percent { get; init; }
     public FontWeight Weight { get; init; } = FontWeights.Normal;
     public Brush AccentBrush { get; init; } = Brushes.Cyan;
+    public bool IsExpanded { get; set; } = true;
+    public ObservableCollection<CbsItem> Children { get; } = new();
 }
 
 public partial class CbsView : UserControl, IProjectPage
 {
-    private readonly ObservableCollection<CbsItem> _categories = new();
-    private readonly ObservableCollection<CbsItem> _packages = new();
-    private readonly ObservableCollection<CbsItem> _resources = new();
+    private readonly ObservableCollection<CbsItem> _roots = new();
     private Project? _project;
 
     public CbsView()
     {
         InitializeComponent();
-        CategoryList.ItemsSource = _categories;
-        PackageList.ItemsSource = _packages;
-        ResourceList.ItemsSource = _resources;
+        CbsTree.ItemsSource = _roots;
     }
 
     public void AttachProject(Project project)
@@ -46,9 +44,7 @@ public partial class CbsView : UserControl, IProjectPage
 
     private void Build()
     {
-        _categories.Clear();
-        _packages.Clear();
-        _resources.Clear();
+        _roots.Clear();
         if (_project == null) return;
 
         var total = Math.Max(1m, _project.Summary.TotalCost);
@@ -57,44 +53,38 @@ public partial class CbsView : UserControl, IProjectPage
         var fixedCost = _project.Summary.FixedCost;
         var other = total - people - materials - fixedCost;
 
-        AddCategory("01", "Costi del personale", people, total, "Risorse di lavoro",
+        var categories = Node("01", "PER CATEGORIA", "", total, 100,
             DisplayFactory.Brush("#22D3EE"), FontWeights.SemiBold);
-        AddCategory("02", "Materiali e servizi", materials, total, "Risorse materiali",
-            DisplayFactory.Brush("#A78BFA"), FontWeights.SemiBold);
-        AddCategory("03", "Costi fissi", fixedCost, total, "Somme non attribuite a risorse",
-            DisplayFactory.Brush("#FBBF24"), FontWeights.SemiBold);
+        categories.Children.Add(Item("01", "Costi del personale", people, total, "Risorse di lavoro", "#22D3EE", true));
+        categories.Children.Add(Item("02", "Materiali e servizi", materials, total, "Risorse materiali", "#A78BFA", true));
+        categories.Children.Add(Item("03", "Costi fissi", fixedCost, total, "Somme non attribuite a risorse", "#FBBF24", true));
         if (other > 0.01m)
-            AddCategory("04", "Altre differenze", other, total, "Resto del budget",
-                DisplayFactory.Brush("#869AB4"), FontWeights.Normal);
+            categories.Children.Add(Item("04", "Altre differenze", other, total, "Resto del budget", "#869AB4", false));
+        _roots.Add(categories);
 
-        var summaries = _project.Tasks
-            .Where(t => t.Kind == TaskKind.Summary || t.Children.Count > 0)
-            .OrderBy(t => t.Wbs).ToList();
-        foreach (var phase in summaries)
-            AddPackage(phase.Wbs, phase.Name, phase.Cost, total,
-                $"{phase.DurationDays} gg · {phase.Progress:0}%");
+        var packages = Node("02", "PER WORK PACKAGE", "", total, 100,
+            DisplayFactory.Brush("#34D399"), FontWeights.SemiBold);
+        foreach (var phase in _project.Tasks
+                     .Where(t => t.Kind == TaskKind.Summary || t.Children.Count > 0)
+                     .OrderBy(t => t.Wbs))
+            packages.Children.Add(Item(phase.Wbs, phase.Name, phase.Cost, total,
+                $"{phase.DurationDays} gg · {phase.Progress:0}%", "#34D399", false));
+        _roots.Add(packages);
 
+        var resources = Node("03", "PER RISORSA", "", total, 100,
+            DisplayFactory.Brush("#F472B6"), FontWeights.SemiBold);
         foreach (var resource in _project.Resources.Where(r => r.Cost > 0).OrderByDescending(r => r.Cost))
-        {
-            var percent = (double)(resource.Cost / total * 100);
-            _resources.Add(new CbsItem
-            {
-                Code = resource.Initials,
-                Label = resource.Name,
-                Detail = resource.Kind == ResourceKind.Work ? "Persona" : "Materiale",
-                AmountText = MainViewModel.FormatMoney(resource.Cost),
-                PercentText = $"{percent:0}%",
-                Percent = Math.Clamp(percent, 0, 100),
-                AccentBrush = DisplayFactory.Brush(Theme.ForIndex(resource.AccentIndex))
-            });
-        }
+            resources.Children.Add(Item(resource.Initials, resource.Name, resource.Cost, total,
+                resource.Kind == ResourceKind.Work ? "Persona" : "Materiale",
+                Theme.ForIndex(resource.AccentIndex), false));
+        _roots.Add(resources);
     }
 
-    private void AddCategory(string code, string label, decimal amount, decimal total,
-        string detail, Brush brush, FontWeight weight)
+    private static CbsItem Node(string code, string label, string detail, decimal amount,
+        decimal total, Brush brush, FontWeight weight)
     {
         var percent = (double)(amount / total * 100);
-        _categories.Add(new CbsItem
+        return new CbsItem
         {
             Code = code,
             Label = label,
@@ -104,21 +94,11 @@ public partial class CbsView : UserControl, IProjectPage
             Percent = Math.Clamp(percent, 0, 100),
             Weight = weight,
             AccentBrush = brush
-        });
+        };
     }
 
-    private void AddPackage(string code, string label, decimal amount, decimal total, string detail)
-    {
-        var percent = (double)(amount / total * 100);
-        _packages.Add(new CbsItem
-        {
-            Code = code,
-            Label = label,
-            Detail = detail,
-            AmountText = MainViewModel.FormatMoney(amount),
-            PercentText = $"{percent:0}%",
-            Percent = Math.Clamp(percent, 0, 100),
-            AccentBrush = DisplayFactory.Brush("#34D399")
-        });
-    }
+    private static CbsItem Item(string code, string label, decimal amount, decimal total,
+        string detail, string color, bool bold)
+        => Node(code, label, detail, amount, total, DisplayFactory.Brush(color),
+            bold ? FontWeights.SemiBold : FontWeights.Normal);
 }

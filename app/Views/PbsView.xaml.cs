@@ -18,6 +18,8 @@ public sealed class PbsItem
     public FontWeight Weight { get; init; } = FontWeights.Normal;
     public Brush AccentBrush { get; init; } = Brushes.Cyan;
     public Thickness Indent { get; init; }
+    public bool IsExpanded { get; set; } = true;
+    public ObservableCollection<PbsItem> Children { get; } = new();
 }
 
 public partial class PbsView : UserControl, IProjectPage
@@ -47,8 +49,9 @@ public partial class PbsView : UserControl, IProjectPage
         _items.Clear();
         if (_project == null) return;
 
-        Add(0, "PRODOTTO", _project.Name, "", "", 100, FontWeights.SemiBold,
-            DisplayFactory.Brush("#34D399"), 0);
+        var root = Create("PRODOTTO", _project.Name, "", "", 100,
+            FontWeights.SemiBold, DisplayFactory.Brush("#34D399"));
+        _items.Add(root);
 
         var summaries = _project.Tasks
             .Where(t => t.Kind == TaskKind.Summary || t.Children.Count > 0)
@@ -59,21 +62,22 @@ public partial class PbsView : UserControl, IProjectPage
             var children = phase.Children.Count > 0
                 ? phase.Children
                 : _project.Tasks.Where(t => t.ParentId == phase.Id).ToList();
-            Add(1, phase.Wbs, phase.Name, $"{children.Count} componenti",
+            var phaseNode = Create(phase.Wbs, phase.Name, $"{children.Count} componenti",
                 DateRange(phase), phase.Progress, FontWeights.SemiBold,
-                DisplayFactory.Brush("#22D3EE"), 18);
+                DisplayFactory.Brush("#22D3EE"));
+            root.Children.Add(phaseNode);
 
             foreach (var child in children.OrderBy(t => t.Wbs))
-                Add(2, child.Wbs, child.Name, Kind(child), DateRange(child),
-                    child.Progress, FontWeights.Normal,
-                    DisplayFactory.Brush(child.Kind == TaskKind.Milestone ? "#A78BFA" : "#8FA4BC"), 36);
+                phaseNode.Children.Add(Create(child.Wbs, child.Name, Kind(child),
+                    DateRange(child), child.Progress, FontWeights.Normal,
+                    DisplayFactory.Brush(child.Kind == TaskKind.Milestone ? "#A78BFA" : "#8FA4BC")));
         }
 
         var standalone = _project.Tasks.Where(t => t.ParentId == 0 &&
             t.Kind != TaskKind.Summary && !summaries.Contains(t)).OrderBy(t => t.Wbs);
         foreach (var task in standalone)
-            Add(1, task.Wbs, task.Name, Kind(task), DateRange(task), task.Progress,
-                FontWeights.Normal, DisplayFactory.Brush("#8FA4BC"), 18);
+            root.Children.Add(Create(task.Wbs, task.Name, Kind(task), DateRange(task),
+                task.Progress, FontWeights.Normal, DisplayFactory.Brush("#8FA4BC")));
     }
 
     private static string Kind(ProjectTask task) => task.Kind switch
@@ -86,19 +90,18 @@ public partial class PbsView : UserControl, IProjectPage
     private static string DateRange(ProjectTask task) =>
         $"{task.Start:dd MMM} - {task.Finish:dd MMM}";
 
-    private void Add(int level, string code, string label, string meta, string dates,
-        double progress, FontWeight weight, Brush brush, double left)
+    private static PbsItem Create(string code, string label, string meta, string dates,
+        double progress, FontWeight weight, Brush brush)
     {
-        _items.Add(new PbsItem
+        return new PbsItem
         {
             Code = code,
-            Label = string.IsNullOrWhiteSpace(meta) ? label : label,
+            Label = label,
             Dates = string.IsNullOrWhiteSpace(meta) ? dates : meta + " · " + dates,
             ProgressText = $"{progress:0}%",
             Progress = Math.Clamp(progress, 0, 100),
             Weight = weight,
-            AccentBrush = brush,
-            Indent = new Thickness(left, 0, 0, 6)
-        });
+            AccentBrush = brush
+        };
     }
 }

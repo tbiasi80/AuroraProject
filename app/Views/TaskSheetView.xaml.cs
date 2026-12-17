@@ -42,12 +42,29 @@ public partial class TaskSheetView : UserControl, IProjectPage
         SelectRow(task.Id);
     }
 
+    private static TreeViewItem? FindContainer(ItemsControl parent, object item)
+    {
+        foreach (var candidate in parent.Items)
+        {
+            var container = parent.ItemContainerGenerator.ContainerFromItem(candidate) as TreeViewItem;
+            if (container == null) continue;
+            if (ReferenceEquals(candidate, item)) return container;
+            var nested = FindContainer(container, item);
+            if (nested != null) return nested;
+        }
+        return null;
+    }
+
     private void SelectRow(int id)
     {
         Dispatcher.BeginInvoke(new Action(() =>
         {
-            var row = Vm?.TaskRows.FirstOrDefault(r => r.Id == id);
-            if (row != null) TaskList.SelectedItem = row;
+            var row = Vm?.FindTaskRow(id);
+            if (row == null) return;
+            var container = FindContainer(TaskList, row);
+            if (container == null) return;
+            container.IsSelected = true;
+            container.BringIntoView();
         }), DispatcherPriority.Loaded);
     }
 
@@ -161,9 +178,9 @@ public partial class TaskSheetView : UserControl, IProjectPage
         Host?.OpenTaskInGantt(task);
     }
 
-    private void TaskList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void TaskList_SelectionChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
-        // Selection powers the toolbar commands; nothing else to refresh.
+        // La selezione alimenta i comandi della barra; non serve altro.
     }
 
     private void TaskList_MouseDoubleClick(object sender, MouseButtonEventArgs e)

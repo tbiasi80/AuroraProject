@@ -4,14 +4,17 @@
              Background="Transparent">
 
     <UserControl.Resources>
-        <Style x:Key="SheetRowContainer" TargetType="ListBoxItem">
+        <Style x:Key="SheetRowContainer" TargetType="TreeViewItem">
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
             <Setter Property="Template">
                 <Setter.Value>
-                    <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="Bd" Background="Transparent" CornerRadius="9" Margin="7,1">
-                            <ContentPresenter/>
+                    <ControlTemplate TargetType="TreeViewItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="9" Margin="2,1">
+                            <StackPanel>
+                                <ContentPresenter/>
+                                <ItemsPresenter Margin="14,0,0,0"/>
+                            </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -200,17 +203,17 @@
                     </Grid>
                 </Border>
 
-                <ListBox x:Name="TaskList" Grid.Row="2" Margin="0,5,0,5"
-                         Background="Transparent" BorderThickness="0"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         ItemContainerStyle="{StaticResource SheetRowContainer}"
-                         ItemsSource="{Binding TaskRows}"
-                         SelectionChanged="TaskList_SelectionChanged"
-                         MouseDoubleClick="TaskList_MouseDoubleClick"
-                         KeyDown="TaskList_KeyDown">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
+                <TreeView x:Name="TaskList" Grid.Row="2" Margin="0,5,0,5"
+                          Background="Transparent" BorderThickness="0"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ItemContainerStyle="{StaticResource SheetRowContainer}"
+                          ItemsSource="{Binding TaskRows}"
+                          SelectedItemChanged="TaskList_SelectionChanged"
+                          MouseDoubleClick="TaskList_MouseDoubleClick"
+                          KeyDown="TaskList_KeyDown">
+                    <TreeView.ItemTemplate>
+                        <HierarchicalDataTemplate ItemsSource="{Binding Children}">
                             <Grid Height="44">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="46"/>
@@ -261,9 +264,9 @@
 
                                 <TextBlock Grid.Column="8" Text="{Binding CostText}" FontSize="10.5" Foreground="#DCE7F7" VerticalAlignment="Center" TextAlignment="Right"/>
                             </Grid>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                        </HierarchicalDataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>
 
                 <Border Grid.Row="3" BorderBrush="#142136" BorderThickness="0,1,0,0" Background="#33071019">
                     <Grid Margin="18,0,16,0">

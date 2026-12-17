@@ -300,7 +300,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             Walk(root);
         foreach (var leftover in _project.Tasks) Walk(leftover);
 
-        TaskRows = new ObservableCollection<TaskRowItem>(ordered.Select(t =>
+        var rows = ordered.Select(t =>
         {
             var summary = t.Kind == TaskKind.Summary || t.Children.Count > 0;
             var milestone = t.Kind == TaskKind.Milestone;
@@ -346,7 +346,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 IsSummary = summary,
                 HasBaseline = t.HasBaseline
             };
-        }));
+        }).ToList();
+
+        var roots = new List<TaskRowItem>();
+        foreach (var task in ordered)
+        {
+            var row = rows.First(r => r.Id == task.Id);
+            var parent = rows.FirstOrDefault(r => r.Id == task.ParentId && r.Id != task.Id);
+            if (parent == null) roots.Add(row);
+            else parent.Children.Add(row);
+        }
+        TaskRows = new ObservableCollection<TaskRowItem>(roots);
 
         DependencyCountText = $"{ordered.Where(t => t.IsLeaf).Sum(t => t.PredecessorIds.Count)} collegamenti";
         PhaseCountText = $"{phases.Count} fasi";
@@ -768,6 +778,21 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         _project.Orders.Remove(order);
         Touch();
+    }
+
+    public TaskRowItem? FindTaskRow(int id)
+    {
+        TaskRowItem? Walk(IEnumerable<TaskRowItem> items)
+        {
+            foreach (var item in items)
+            {
+                if (item.Id == id) return item;
+                var found = Walk(item.Children);
+                if (found != null) return found;
+            }
+            return null;
+        }
+        return Walk(TaskRows);
     }
 
     public ProjectTask? SearchTask(string query)
