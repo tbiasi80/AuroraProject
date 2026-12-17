@@ -39,6 +39,8 @@ public partial class MainWindow : Window
 
         _pages["dashboard"] = new DashboardView();
         _pages["tasks"] = new TaskSheetView();
+        _pages["pbs"] = new PbsView();
+        _pages["cbs"] = new CbsView();
         _pages["gantt"] = new GanttPage();
         _pages["network"] = new NetworkView();
         _pages["resources"] = new ResourcesView();
@@ -101,6 +103,8 @@ public partial class MainWindow : Window
         {
             "dashboard" => NavDashboard,
             "tasks" => NavTasks,
+            "pbs" => NavPbs,
+            "cbs" => NavCbs,
             "network" => NavNetwork,
             "resources" => NavResources,
             "load" => NavLoad,
@@ -365,6 +369,8 @@ public partial class MainWindow : Window
         {
             "dashboard" => NavDashboard,
             "tasks" => NavTasks,
+            "pbs" => NavPbs,
+            "cbs" => NavCbs,
             "gantt" => NavGantt,
             "network" => NavNetwork,
             "resources" => NavResources,

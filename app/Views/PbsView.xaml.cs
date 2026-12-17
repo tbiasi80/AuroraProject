@@ -1,0 +1,104 @@
+using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using AuroraPlan.Models;
+using AuroraPlan.ViewModels;
+
+namespace AuroraPlan.Views;
+
+public sealed class PbsItem
+{
+    public string Code { get; init; } = "";
+    public string Label { get; init; } = "";
+    public string Dates { get; init; } = "";
+    public string ProgressText { get; init; } = "";
+    public double Progress { get; init; }
+    public FontWeight Weight { get; init; } = FontWeights.Normal;
+    public Brush AccentBrush { get; init; } = Brushes.Cyan;
+    public Thickness Indent { get; init; }
+}
+
+public partial class PbsView : UserControl, IProjectPage
+{
+    private readonly ObservableCollection<PbsItem> _items = new();
+    private Project? _project;
+    private static readonly CultureInfo It = CultureInfo.GetCultureInfo("it-IT");
+
+    public PbsView()
+    {
+        InitializeComponent();
+        PbsList.ItemsSource = _items;
+    }
+
+    public void AttachProject(Project project)
+    {
+        if (_project != null) _project.Changed -= OnChanged;
+        _project = project;
+        _project.Changed += OnChanged;
+        Build();
+    }
+
+    private void OnChanged() => Build();
+
+    private void Build()
+    {
+        _items.Clear();
+        if (_project == null) return;
+
+        Add(0, "PRODOTTO", _project.Name, "", "", 100, FontWeights.SemiBold,
+            DisplayFactory.Brush("#34D399"), 0);
+
+        var summaries = _project.Tasks
+            .Where(t => t.Kind == TaskKind.Summary || t.Children.Count > 0)
+            .OrderBy(t => t.Wbs).ToList();
+
+        foreach (var phase in summaries)
+        {
+            var children = phase.Children.Count > 0
+                ? phase.Children
+                : _project.Tasks.Where(t => t.ParentId == phase.Id).ToList();
+            Add(1, phase.Wbs, phase.Name, $"{children.Count} componenti",
+                DateRange(phase), phase.Progress, FontWeights.SemiBold,
+                DisplayFactory.Brush("#22D3EE"), 18);
+
+            foreach (var child in children.OrderBy(t => t.Wbs))
+                Add(2, child.Wbs, child.Name, Kind(child), DateRange(child),
+                    child.Progress, FontWeights.Normal,
+                    DisplayFactory.Brush(child.Kind == TaskKind.Milestone ? "#A78BFA" : "#8FA4BC"), 36);
+        }
+
+        var standalone = _project.Tasks.Where(t => t.ParentId == 0 &&
+            t.Kind != TaskKind.Summary && !summaries.Contains(t)).OrderBy(t => t.Wbs);
+        foreach (var task in standalone)
+            Add(1, task.Wbs, task.Name, Kind(task), DateRange(task), task.Progress,
+                FontWeights.Normal, DisplayFactory.Brush("#8FA4BC"), 18);
+    }
+
+    private static string Kind(ProjectTask task) => task.Kind switch
+    {
+        TaskKind.Milestone => "Milestone",
+        TaskKind.Summary => "Fase",
+        _ => "Componente"
+    };
+
+    private static string DateRange(ProjectTask task) =>
+        $"{task.Start:dd MMM} - {task.Finish:dd MMM}";
+
+    private void Add(int level, string code, string label, string meta, string dates,
+        double progress, FontWeight weight, Brush brush, double left)
+    {
+        _items.Add(new PbsItem
+        {
+            Code = code,
+            Label = string.IsNullOrWhiteSpace(meta) ? label : label,
+            Dates = string.IsNullOrWhiteSpace(meta) ? dates : meta + " · " + dates,
+            ProgressText = $"{progress:0}%",
+            Progress = Math.Clamp(progress, 0, 100),
+            Weight = weight,
+            AccentBrush = brush,
+            Indent = new Thickness(left, 0, 0, 6)
+        });
+    }
+}

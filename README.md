@@ -21,4 +21,4 @@ dotnet run --project app/AuroraPlan.csproj
 ```
 
 Il progetto `app/AuroraPlan.csproj` è incluso nella solution `AuroraPlan.sln`, apribile con Visual Studio 2022 o con `dotnet`.
-Il menu laterale segue l ordine cronologico dei moduli: Project Charter, Panoramica, Attività, Gantt, Diagramma PERT, Calendario, Report, Risorse, Carico, Kanban, Fornitori, Ordini.
+Il menu laterale segue l ordine cronologico dei moduli: Project Charter, Panoramica, Attività/WBS, PBS (Product Breakdown Structure), CBS (Cost Breakdown Structure), Gantt, Diagramma PERT, Calendario, Report, Risorse, Carico, Kanban, Fornitori, Ordini. PBS e CBS sono viste derivate dal piano aperto.
