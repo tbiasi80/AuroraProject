@@ -39,6 +39,7 @@ public partial class MainWindow : Window
         DataContext = _vm;
 
         _pages["dashboard"] = new DashboardView();
+        _pages["kestrel"] = new KestrelView();
         _pages["tasks"] = new TaskSheetView();
         _pages["pbs"] = new PbsView();
         _pages["cbs"] = new CbsView();
@@ -103,6 +104,7 @@ public partial class MainWindow : Window
         var startRadio = startTag switch
         {
             "dashboard" => NavDashboard,
+            "kestrel" => NavKestrel,
             "tasks" => NavTasks,
             "pbs" => NavPbs,
             "cbs" => NavCbs,
@@ -118,6 +120,8 @@ public partial class MainWindow : Window
             _ => NavGantt
         };
         startRadio.IsChecked = true;
+        if (ThemeManager.Name.Contains("Kestrel", StringComparison.OrdinalIgnoreCase))
+            NavKestrel.IsChecked = true;
         UpdateMaximize();
     }
 
@@ -369,6 +373,7 @@ public partial class MainWindow : Window
         var radio = tag switch
         {
             "dashboard" => NavDashboard,
+            "kestrel" => NavKestrel,
             "tasks" => NavTasks,
             "pbs" => NavPbs,
             "cbs" => NavCbs,
@@ -579,7 +584,9 @@ public partial class MainWindow : Window
 
     private void Theme_Click(object sender, RoutedEventArgs e)
     {
-        ShowToast("Tema grafico: " + ThemeManager.CycleNext());
+        var name = ThemeManager.CycleNext();
+        if (name.Contains("Kestrel", StringComparison.OrdinalIgnoreCase)) NavigateTo("kestrel");
+        ShowToast("Tema grafico: " + name);
     }
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

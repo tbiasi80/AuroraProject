@@ -1,0 +1,178 @@
+<UserControl x:Class="AuroraPlan.Views.KestrelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AuroraPlan.Controls"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="KpiCard" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StrokeBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+        <Style x:Key="NavItem" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,9"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="20,16,20,16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{DynamicResource PanelBrush}"
+                BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="14" Padding="10" Margin="0,0,14,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="8,8,0,18">
+                    <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource AccentBrush}">
+                        <TextBlock Text="AP" FontWeight="Bold" Foreground="#041018" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Margin="9,0,0,0">
+                        <TextBlock Text="AURORA PLAN" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
+                        <TextBlock Text="Project intelligence" FontSize="9" Foreground="{DynamicResource MutedBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Text="MONITOR" Style="{StaticResource EyebrowText}" Margin="10,0,0,6"/>
+                <Button Style="{StaticResource NavItem}" Content="Panoramica" Click="GoDashboard"/>
+                <Button Style="{StaticResource NavItem}" Content="Attività / WBS" Click="GoTasks"/>
+                <Button Style="{StaticResource NavItem}" Content="Gantt" Click="GoGantt"/>
+
+                <TextBlock Text="ANALISI" Style="{StaticResource EyebrowText}" Margin="10,16,0,6"/>
+                <Button Style="{StaticResource NavItem}" Content="Risorse" Click="GoResources"/>
+                <Button Style="{StaticResource NavItem}" Content="Carico" Click="GoLoad"/>
+                <Button Style="{StaticResource NavItem}" Content="Fornitori" Click="GoSuppliers"/>
+                <Button Style="{StaticResource NavItem}" Content="Ordini" Click="GoOrders"/>
+
+                <TextBlock Text="ACCOUNT" Style="{StaticResource EyebrowText}" Margin="10,16,0,6"/>
+                <Button Style="{StaticResource NavItem}" Content="Impostazioni" Click="GoSettings"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="2,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="PROJECT CONTROL" Style="{StaticResource EyebrowText}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ProjectTitle" Text="Progetto" Style="{StaticResource H1Text}"/>
+                        <Border Style="{StaticResource PillBorder}" Margin="14,6,0,0" Padding="9,3" Background="{DynamicResource PanelAltBrush}">
+                            <TextBlock x:Name="StatusText" Text="In corso" FontSize="10" Foreground="{DynamicResource SuccessBrush}"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="ClockText" Text="--:--:--" FontSize="20" Foreground="{DynamicResource TextBrush}"
+                               FontFamily="{StaticResource DisplayFont}"/>
+                </StackPanel>
+            </Grid>
+
+            <ItemsControl x:Name="KpiList" Grid.Row="1">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource KpiCard}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="42"/>
+                                </Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Label}" FontSize="10" Foreground="{DynamicResource MutedBrush}"/>
+                                    <Border Background="{DynamicResource PanelAltBrush}" CornerRadius="8" Padding="6,1" Margin="8,0,0,0">
+                                        <TextBlock Text="{Binding Delta}" FontSize="9" Foreground="{Binding DeltaBrush}"/>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,4,0,0">
+                                    <TextBlock Text="{Binding Value}" FontSize="26" Foreground="{DynamicResource TextBrush}"
+                                               FontFamily="{StaticResource DisplayFont}"/>
+                                    <TextBlock Text="{Binding Unit}" FontSize="11" Foreground="{DynamicResource MutedBrush}"
+                                               Margin="4,10,0,0"/>
+                                </StackPanel>
+                                <controls:Sparkline Grid.Row="2" Values="{Binding Values}" Margin="0,6,0,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.6*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                        BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,14,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="STATO DEL PROGETTO" Style="{StaticResource EyebrowText}"/>
+                            <TextBlock x:Name="PhaseTitle" Text="Fase corrente" FontSize="18" Foreground="{DynamicResource TextBrush}" Margin="0,4,0,10"/>
+                        </StackPanel>
+                        <ItemsControl x:Name="PhaseList" Grid.Row="1">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Wbs}" FontSize="9" Foreground="{DynamicResource MutedBrush}" Width="36"/>
+                                            <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{DynamicResource TextBrush}"/>
+                                            <TextBlock Text="{Binding PercentText}" FontSize="10" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                        </StackPanel>
+                                        <ProgressBar Grid.Row="1" Minimum="0" Maximum="100" Value="{Binding Percent}" Height="4"
+                                                     Foreground="{Binding BarBrush}" Background="{DynamicResource PanelAltBrush}" BorderThickness="0" Margin="36,4,0,0"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource StrokeBrush}"
+                        BorderThickness="1" CornerRadius="14" Padding="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="170"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="OVERALL PROJECT HEALTH" Style="{StaticResource EyebrowText}"/>
+                        <controls:RadialGauge x:Name="HealthGauge" Grid.Row="1" Value="0" Label="0" SubLabel="INDICE"/>
+                        <ItemsControl x:Name="MetricList" Grid.Row="2">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <TextBlock Text="{Binding Label}" FontSize="10" Foreground="{DynamicResource SecondaryBrush}"/>
+                                        <TextBlock Text="{Binding ValueText}" FontSize="10" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>
