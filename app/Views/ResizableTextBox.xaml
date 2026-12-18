@@ -35,6 +35,6 @@
 
         <GridSplitter Grid.Row="1" Height="6" Margin="0,2" HorizontalAlignment="Stretch"
                       VerticalAlignment="Center" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
-                      Background="#3B5968" Cursor="SizeNS" ToolTip="Trascina per ridimensionare"/>
+                      Background="{DynamicResource C3B5968}" Cursor="SizeNS" ToolTip="Trascina per ridimensionare"/>
     </Grid>
 </UserControl>

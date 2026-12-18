@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using AuroraPlan.Models;
 using AuroraPlan.ViewModels;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Views;
 
@@ -29,6 +30,7 @@ public partial class CbsView : UserControl, IProjectPage
     public CbsView()
     {
         InitializeComponent();
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(Build);
         CbsTree.ItemsSource = _roots;
     }
 
@@ -54,7 +56,7 @@ public partial class CbsView : UserControl, IProjectPage
         var other = total - people - materials - fixedCost;
 
         var categories = Node("01", "PER CATEGORIA", "", total, 100,
-            DisplayFactory.Brush("#22D3EE"), FontWeights.SemiBold);
+            ThemeColors.Brush("C22D3EE"), FontWeights.SemiBold);
         categories.Children.Add(Item("01", "Costi del personale", people, total, "Risorse di lavoro", "#22D3EE", true));
         categories.Children.Add(Item("02", "Materiali e servizi", materials, total, "Risorse materiali", "#A78BFA", true));
         categories.Children.Add(Item("03", "Costi fissi", fixedCost, total, "Somme non attribuite a risorse", "#FBBF24", true));
@@ -63,7 +65,7 @@ public partial class CbsView : UserControl, IProjectPage
         _roots.Add(categories);
 
         var packages = Node("02", "PER WORK PACKAGE", "", total, 100,
-            DisplayFactory.Brush("#34D399"), FontWeights.SemiBold);
+            ThemeColors.Brush("C34D399"), FontWeights.SemiBold);
         foreach (var phase in _project.Tasks
                      .Where(t => t.Kind == TaskKind.Summary || t.Children.Count > 0)
                      .OrderBy(t => t.Wbs))
@@ -72,7 +74,7 @@ public partial class CbsView : UserControl, IProjectPage
         _roots.Add(packages);
 
         var resources = Node("03", "PER RISORSA", "", total, 100,
-            DisplayFactory.Brush("#F472B6"), FontWeights.SemiBold);
+            ThemeColors.Brush("CF472B6"), FontWeights.SemiBold);
         foreach (var resource in _project.Resources.Where(r => r.Cost > 0).OrderByDescending(r => r.Cost))
             resources.Children.Add(Item(resource.Initials, resource.Name, resource.Cost, total,
                 resource.Kind == ResourceKind.Work ? "Persona" : "Materiale",

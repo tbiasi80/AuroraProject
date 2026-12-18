@@ -55,7 +55,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
     public string TodayText => $"OGGI · {DateTime.Today.ToString("dd MMM yyyy", It).ToUpperInvariant()}";
 
     public string StatusText { get; private set; } = "In corso";
-    public Brush StatusBrush { get; private set; } = DisplayFactory.Brush("#22D3EE");
+    public Brush StatusBrush { get; private set; } = ThemeColors.Brush("C22D3EE");
     public string BudgetText { get; private set; } = "€ 0";
     public string CostDetailText { get; private set; } = "";
     public string EffortText { get; private set; } = "0 h";
@@ -158,17 +158,17 @@ public sealed class MainViewModel : INotifyPropertyChanged
         if (summary.LateCount > 0)
         {
             StatusText = "In ritardo";
-            StatusBrush = DisplayFactory.Brush("#FBBF24");
+            StatusBrush = ThemeColors.Brush("CFBBF24");
         }
         else if (summary.TaskCount > 0 && summary.DoneCount >= summary.TaskCount)
         {
             StatusText = "Completato";
-            StatusBrush = DisplayFactory.Brush("#34D399");
+            StatusBrush = ThemeColors.Brush("C34D399");
         }
         else
         {
             StatusText = "In corso";
-            StatusBrush = DisplayFactory.Brush("#22D3EE");
+            StatusBrush = ThemeColors.Brush("C22D3EE");
         }
 
         BudgetText = FormatMoney(summary.TotalCost);
@@ -208,7 +208,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 DayText = t.Finish.ToString("dd", It),
                 MonthText = t.Finish.ToString("MMM", It).ToUpperInvariant().TrimEnd('.'),
                 RelativeText = Relative(t.Finish),
-                AccentBrush = DisplayFactory.Brush("#A78BFA")
+                AccentBrush = ThemeColors.Brush("CA78BFA")
             }));
 
         var upcoming = leaves
@@ -228,14 +228,14 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 DateText = t.Finish.ToString("dd MMM", It),
                 RelativeText = Relative(t.Finish),
                 PhaseText = parent?.Name ?? "Progetto",
-                AccentBrush = DisplayFactory.Brush("#22D3EE"),
+                AccentBrush = ThemeColors.Brush("C22D3EE"),
                 StatusBrush = t.IsLate
-                    ? DisplayFactory.Brush("#FB7185")
+                    ? ThemeColors.Brush("CFB7185")
                     : t.IsDone
-                        ? DisplayFactory.Brush("#34D399")
+                        ? ThemeColors.Brush("C34D399")
                         : t.Progress > 0
-                            ? DisplayFactory.Brush("#22D3EE")
-                            : DisplayFactory.Brush("#869AB4")
+                            ? ThemeColors.Brush("C22D3EE")
+                            : ThemeColors.Brush("C869AB4")
             };
         }));
 
@@ -311,12 +311,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 .Select(id => _project.FindResource(id)?.Name)
                 .Where(n => !string.IsNullOrWhiteSpace(n));
             var statusBrush = t.IsLate
-                ? DisplayFactory.Brush("#FB7185")
+                ? ThemeColors.Brush("CFB7185")
                 : t.IsDone
-                    ? DisplayFactory.Brush("#34D399")
+                    ? ThemeColors.Brush("C34D399")
                     : t.Progress > 0
-                        ? DisplayFactory.Brush("#22D3EE")
-                        : DisplayFactory.Brush("#869AB4");
+                        ? ThemeColors.Brush("C22D3EE")
+                        : ThemeColors.Brush("C869AB4");
 
             return new TaskRowItem
             {
@@ -335,12 +335,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 Progress = Math.Clamp(t.Progress, 0, 100),
                 Indent = new Thickness(10 + Math.Min(8, t.Level) * 14, 0, 0, 0),
                 NameBrush = summary
-                    ? DisplayFactory.Brush("#F2F8FF")
-                    : DisplayFactory.Brush("#DCE7F7"),
+                    ? ThemeColors.Brush("CF2F8FF")
+                    : ThemeColors.Brush("CDCE7F7"),
                 GlyphBrush = milestone
-                    ? DisplayFactory.Brush("#A78BFA")
+                    ? ThemeColors.Brush("CA78BFA")
                     : summary
-                        ? DisplayFactory.Brush("#C2D5E8")
+                        ? ThemeColors.Brush("CC2D5E8")
                         : DisplayFactory.Brush(Theme.ForIndex(t.Level == 0 ? 0 : t.Level)),
                 StatusBrush = statusBrush,
                 IsSummary = summary,
@@ -440,7 +440,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
                 },
                 TotalText = FormatMoney(o.TotalCost),
                 RiskText = atRisk ? "Consegna dopo l'inizio" : "OK",
-                RiskBrush = atRisk ? DisplayFactory.Brush("#FB7185") : DisplayFactory.Brush("#34D399")
+                RiskBrush = atRisk ? ThemeColors.Brush("CFB7185") : ThemeColors.Brush("C34D399")
             };
         }));
 

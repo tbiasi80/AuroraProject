@@ -4,11 +4,11 @@
         Title="Impostazioni progetto" Width="580" Height="620"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Foreground="#EAF2FF">
+        Foreground="{DynamicResource CEAF2FF}">
 
-    <Border Background="#0A1320" BorderBrush="#22395A" BorderThickness="1" CornerRadius="18">
+    <Border Background="{DynamicResource C0A1320}" BorderBrush="{DynamicResource C22395A}" BorderThickness="1" CornerRadius="18">
         <Border.Effect>
-            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
+            <DropShadowEffect Color="{DynamicResource C000000}" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
         </Border.Effect>
         <Grid>
             <Grid.RowDefinitions>
@@ -24,7 +24,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="22,0,0,0">
                     <TextBlock Text="Impostazioni progetto" Style="{StaticResource H2Text}"/>
-                    <TextBlock Text="Nome, avvio e calendario di lavoro" FontSize="9.5" Foreground="#9AAEC6" Margin="0,2,0,0"/>
+                    <TextBlock Text="Nome, avvio e calendario di lavoro" FontSize="9.5" Foreground="{DynamicResource C9AAEC6}" Margin="0,2,0,0"/>
                 </StackPanel>
                 <Button Grid.Column="1" Style="{StaticResource CloseWindowButton}" Click="Cancel_Click" Margin="0,0,12,0" VerticalAlignment="Center">
                     <Path Data="M6,6 L18,18 M18,6 L6,18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" Width="11" Height="11" Stretch="Uniform"/>
@@ -33,10 +33,10 @@
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="24,20,24,10">
-                    <TextBlock Text="NOME PROGETTO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                    <TextBlock Text="NOME PROGETTO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                     <TextBox x:Name="NameBox" Style="{StaticResource FieldBox}" FontSize="13.5" MaxLength="120" KeyDown="NameBox_KeyDown"/>
 
-                    <TextBlock Text="DESCRIZIONE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,16,0,6"/>
+                    <TextBlock Text="DESCRIZIONE" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,16,0,6"/>
                     <TextBox x:Name="DescriptionBox" Style="{StaticResource FieldBoxMulti}" Height="76" MaxLength="320"/>
 
                     <Grid Margin="0,16,0,0">
@@ -45,20 +45,20 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,9,0">
-                            <TextBlock Text="DATA DI INIZIO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="DATA DI INIZIO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <TextBox x:Name="StartBox" Style="{StaticResource FieldBox}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="9,0,0,0">
-                            <TextBlock Text="ORE DI LAVORO / GIORNO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="ORE DI LAVORO / GIORNO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <TextBox x:Name="HoursBox" Style="{StaticResource FieldBox}"/>
                         </StackPanel>
                     </Grid>
-                    <TextBlock Text="Formato gg/mm/aaaa · le ore giornaliere moltiplicano durate e costi del team." FontSize="9.5" Foreground="#7A8FA8" Margin="1,7,0,0"/>
+                    <TextBlock Text="Formato gg/mm/aaaa · le ore giornaliere moltiplicano durate e costi del team." FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" Margin="1,7,0,0"/>
 
                     <Border Background="#66101C2D" CornerRadius="11" Padding="13,11" Margin="0,20,0,0">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="7" Height="7" Fill="{DynamicResource VioletBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
-                            <TextBlock Text="La data di avvio riallinea tutte le attività; la baseline salvata resta come riferimento." FontSize="10.5" Foreground="#C2D5E8" TextWrapping="Wrap"/>
+                            <TextBlock Text="La data di avvio riallinea tutte le attività; la baseline salvata resta come riferimento." FontSize="10.5" Foreground="{DynamicResource CC2D5E8}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
 
@@ -66,9 +66,9 @@
                 </StackPanel>
             </ScrollViewer>
 
-            <Border Grid.Row="2" BorderBrush="#16253C" BorderThickness="0,1,0,0" Background="#6608121F">
+            <Border Grid.Row="2" BorderBrush="{DynamicResource C16253C}" BorderThickness="0,1,0,0" Background="#6608121F">
                 <Grid Margin="22,0">
-                    <TextBlock Text="Le modifiche si applicano subito al piano" FontSize="9.5" Foreground="#7A8FA8" VerticalAlignment="Center"/>
+                    <TextBlock Text="Le modifiche si applicano subito al piano" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" VerticalAlignment="Center"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <Button Style="{StaticResource GhostButton}" Content="Annulla" Click="Cancel_Click" Margin="0,0,8,0"/>
                         <Button Style="{StaticResource AccentButton}" Content="Salva impostazioni" Click="Save_Click"/>

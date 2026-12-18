@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Media;
 using AuroraPlan.Models;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Controls;
 
@@ -54,7 +55,7 @@ public sealed class CalendarControl : FrameworkElement
         // Weekday header
         for (var c = 0; c < 7; c++)
         {
-            var ft = Text(DayNames[c], 9, c >= 5 ? Brush("#5A6E8C") : Brush("#7F95B3"), Display, pixelsPerDip);
+            var ft = Text(DayNames[c], 9, c >= 5 ? ThemeColors.Brush("C5A6E8C") : ThemeColors.Brush("C7F95B3"), Display, pixelsPerDip);
             dc.DrawText(ft, new Point(c * cellW + (cellW - ft.Width) / 2, 7));
         }
 
@@ -89,8 +90,8 @@ public sealed class CalendarControl : FrameworkElement
                 dc.DrawLine(new Pen(new SolidColorBrush(Color.FromArgb(42, 20, 33, 54)), 1), new Point(x + cellW, y), new Point(x + cellW, y + cellH));
 
                 var dayBrush = !inMonth
-                    ? Brush("#3D506A")
-                    : date == today ? Brush("#22D3EE") : Brush("#AABBD4");
+                    ? ThemeColors.Brush("C3D506A")
+                    : date == today ? ThemeColors.Brush("C22D3EE") : ThemeColors.Brush("CAABBD4");
                 var dayFt = Text(date.Day.ToString(CultureInfo.InvariantCulture), 10.5, dayBrush, date == today ? BodyBold : Body, pixelsPerDip);
                 dc.DrawText(dayFt, new Point(x + 8, y + 6));
 
@@ -128,7 +129,7 @@ public sealed class CalendarControl : FrameworkElement
 
                 if (active.Count > shown)
                 {
-                    var ft = Text("+" + (active.Count - shown) + " altre", 8, Brush("#AABDD2"), Body, pixelsPerDip);
+                    var ft = Text("+" + (active.Count - shown) + " altre", 8, ThemeColors.Brush("CAABDD2"), Body, pixelsPerDip);
                     dc.DrawText(ft, new Point(x + 8, chipY + 1));
                 }
             }

@@ -9,7 +9,7 @@
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
         <HierarchicalDataTemplate x:Key="CbsRow" ItemsSource="{Binding Children}">
-            <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1"
+            <Border Background="{DynamicResource C142433}" BorderBrush="{DynamicResource C20384A}" BorderThickness="1"
                     CornerRadius="9" Padding="10,7" Margin="0,0,0,6">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -22,7 +22,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Code}"
-                               FontSize="9" Foreground="#8FA4BC" VerticalAlignment="Center"/>
+                               FontSize="9" Foreground="{DynamicResource C8FA4BC}" VerticalAlignment="Center"/>
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Label}"
                                Foreground="{DynamicResource TextBrush}" FontWeight="{Binding Weight}"
                                TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,14,0"/>
@@ -37,7 +37,7 @@
                     <ProgressBar Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                                  Minimum="0" Maximum="100" Value="{Binding Percent}"
                                  Height="4" Margin="0,6,0,0" Foreground="{Binding AccentBrush}"
-                                 Background="#22364A" BorderThickness="0"/>
+                                 Background="{DynamicResource C22364A}" BorderThickness="0"/>
                 </Grid>
             </Border>
         </HierarchicalDataTemplate>

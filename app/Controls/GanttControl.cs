@@ -2,8 +2,10 @@
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using AuroraPlan.Models;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Controls;
 
@@ -22,6 +24,7 @@ public sealed class GanttControl : FrameworkElement
     public GanttControl()
     {
         ClipToBounds = true;
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(InvalidateVisual);
         Cursor = System.Windows.Input.Cursors.Arrow;
         MouseMove += OnMouseMove;
         MouseLeave += (_, _) => ClearTooltip();
@@ -117,7 +120,7 @@ public sealed class GanttControl : FrameworkElement
             }
 
             var gridX = timeX + i * dayW;
-            dc.DrawLine(new Pen(Brush("#1A2A3D"), 0.5), new Point(gridX, headerH), new Point(gridX, ActualHeight));
+            dc.DrawLine(new Pen(ThemeColors.Brush("C1A2A3D"), 0.5), new Point(gridX, headerH), new Point(gridX, ActualHeight));
 
             if (date.DayOfWeek == DayOfWeek.Monday)
             {
@@ -149,11 +152,11 @@ public sealed class GanttControl : FrameworkElement
             var x = timeX + monthGroups.Take(monthIndex).Sum(g => g.Days) * dayW;
             var w = group.Days * dayW;
             var label = group.Start.ToString("MMM yyyy", It).ToUpperInvariant().Replace(".", "");
-            var ft = Text(label, 10.5, Brush("#8FA6C6"), Display, pixelsPerDip);
+            var ft = Text(label, 10.5, ThemeColors.Brush("C8FA6C6"), Display, pixelsPerDip);
             if (w > ft.Width + 10)
                 dc.DrawText(ft, new Point(x + w / 2 - ft.Width / 2, 8));
             else if (w > 30)
-                dc.DrawText(Text(group.Start.ToString("MMM", It).ToUpperInvariant().Replace(".", ""), 9.5, Brush("#8FA6C6"), Display, pixelsPerDip), new Point(x + 4, 9));
+                dc.DrawText(Text(group.Start.ToString("MMM", It).ToUpperInvariant().Replace(".", ""), 9.5, ThemeColors.Brush("C8FA6C6"), Display, pixelsPerDip), new Point(x + 4, 9));
             monthIndex++;
         }
 
@@ -169,14 +172,14 @@ public sealed class GanttControl : FrameworkElement
             if (date.DayOfWeek == DayOfWeek.Monday)
             {
                 var week = ISOWeek.GetWeekOfYear(date);
-                var weekFt = Text("S" + week.ToString("00"), 8.5, Brush("#7B93AE"), Body, pixelsPerDip);
+                var weekFt = Text("S" + week.ToString("00"), 8.5, ThemeColors.Brush("C7B93AE"), Body, pixelsPerDip);
                 if (weekFt.Width < dayW * 7)
                     dc.DrawText(weekFt, new Point(x + 4, 32));
             }
         }
 
         // Table header
-        var labelBrush = Brush("#AABDD2");
+        var labelBrush = ThemeColors.Brush("CAABDD2");
         DrawHeaderLabel(dc, "WBS", 16, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabel(dc, "ATTIVITÀ", 66, 19, pixelsPerDip, labelBrush);
         DrawHeaderLabel(dc, "RISORSE", tableW - 196, 19, pixelsPerDip, labelBrush);
@@ -202,7 +205,7 @@ public sealed class GanttControl : FrameworkElement
             if (selected)
             {
                 dc.DrawRectangle(new SolidColorBrush(Color.FromArgb(255, 16, 38, 58)), null, new Rect(0, y, ActualWidth, rowH));
-                dc.DrawRectangle(Brush("#22D3EE"), null, new Rect(0, y + 3, 3, rowH - 6));
+                dc.DrawRectangle(ThemeColors.Brush("C22D3EE"), null, new Rect(0, y + 3, 3, rowH - 6));
             }
             else if (i == _hoverIndex)
             {
@@ -257,8 +260,8 @@ public sealed class GanttControl : FrameworkElement
             };
             dc.DrawLine(pen, new Point(todayX, 30), new Point(todayX, ActualHeight));
             var pillRect = new Rect(todayX - 21, 6, 42, 17);
-            dc.DrawRoundedRectangle(Brush("#22D3EE"), null, pillRect, 8.5, 8.5);
-            var ft = Text("OGGI", 8.5, Brush("#041018"), Display, pixelsPerDip);
+            dc.DrawRoundedRectangle(ThemeColors.Brush("C22D3EE"), null, pillRect, 8.5, 8.5);
+            var ft = Text("OGGI", 8.5, ThemeColors.Brush("C041018"), Display, pixelsPerDip);
             dc.DrawText(ft, new Point(todayX - ft.Width / 2, 8));
         }
 
@@ -289,21 +292,21 @@ public sealed class GanttControl : FrameworkElement
         }
 
         foreach (var root in _project.Tasks.Where(t => t.ParentId == 0 || _project.FindTask(t.ParentId) == null))
-            Walk(root, Brush("#22D3EE"));
+            Walk(root, ThemeColors.Brush("C22D3EE"));
 
         foreach (var leftover in _project.Tasks.Where(t => !visited.Contains(t.Id)))
-            Walk(leftover, Brush("#869AB4"));
+            Walk(leftover, ThemeColors.Brush("C869AB4"));
     }
 
     private void DrawTaskRow(DrawingContext dc, ProjectTask task, double y, double rowH, double tableW, double pixelsPerDip)
     {
         var centerY = y + rowH / 2;
         var indent = 16 + task.Level * 15;
-        var phase = _phaseBrushes.TryGetValue(task.Id, out var brush) ? brush : Brush("#22D3EE");
+        var phase = _phaseBrushes.TryGetValue(task.Id, out var brush) ? brush : ThemeColors.Brush("C22D3EE");
         var isSummary = task.Kind == TaskKind.Summary || task.Children.Count > 0;
         var isMilestone = task.Kind == TaskKind.Milestone;
 
-        var wbsFt = Text(task.Wbs, 10, Brush("#8FA4BC"), Body, pixelsPerDip);
+        var wbsFt = Text(task.Wbs, 10, ThemeColors.Brush("C8FA4BC"), Body, pixelsPerDip);
         dc.DrawText(wbsFt, new Point(16, centerY - wbsFt.Height / 2));
 
         if (isSummary)
@@ -330,7 +333,7 @@ public sealed class GanttControl : FrameworkElement
                 ctx.LineTo(new Point(indent - 1, centerY), true, false);
             }
             diamond.Freeze();
-            dc.DrawGeometry(Brush("#A78BFA"), null, diamond);
+            dc.DrawGeometry(ThemeColors.Brush("CA78BFA"), null, diamond);
             indent += 14;
         }
         else
@@ -345,7 +348,7 @@ public sealed class GanttControl : FrameworkElement
             .Select(r => r!.Initials));
         if (!string.IsNullOrWhiteSpace(resourceText))
         {
-            var rft = Text(resourceText, 9.5, Brush("#9FB3C8"), Body, pixelsPerDip, 62);
+            var rft = Text(resourceText, 9.5, ThemeColors.Brush("C9FB3C8"), Body, pixelsPerDip, 62);
             dc.DrawText(rft, new Point(tableW - 196, centerY - rft.Height / 2));
         }
 
@@ -359,7 +362,7 @@ public sealed class GanttControl : FrameworkElement
                 ctx.LineTo(new Point(indent - 1, centerY + 6), true, false);
             }
             alert.Freeze();
-            dc.DrawGeometry(Brush("#FB7185"), null, alert);
+            dc.DrawGeometry(ThemeColors.Brush("CFB7185"), null, alert);
             indent += 14;
         }
         else if (task.IsOverdue || task.IsDueSoon)
@@ -372,21 +375,21 @@ public sealed class GanttControl : FrameworkElement
                 ctx.LineTo(new Point(indent - 1, centerY + 6), true, false);
             }
             due.Freeze();
-            dc.DrawGeometry(Brush("#FBBF24"), null, due);
+            dc.DrawGeometry(ThemeColors.Brush("CFBBF24"), null, due);
             indent += 14;
         }
 
-        var nameBrush = isSummary ? Brush("#EAF2FF") : task.IsDone ? Brush("#C9D6EA") : Brush("#DCE7F7");
+        var nameBrush = isSummary ? ThemeColors.Brush("CEAF2FF") : task.IsDone ? ThemeColors.Brush("CC9D6EA") : ThemeColors.Brush("CDCE7F7");
         var name = task.Name;
         var nameMax = tableW - indent - 215;
         var ft = Text(name, isSummary ? 12.0 : 11.6, nameBrush, isSummary ? BodyBold : Body, pixelsPerDip, nameMax);
         dc.DrawText(ft, new Point(indent, centerY - ft.Height / 2));
 
         var durationText = isMilestone ? "◆" : task.DisplayDuration + " gg";
-        var durFt = Text(durationText, 10, Brush("#7F95B3"), Body, pixelsPerDip);
+        var durFt = Text(durationText, 10, ThemeColors.Brush("C7F95B3"), Body, pixelsPerDip);
         dc.DrawText(durFt, new Point(tableW - 114 - durFt.Width, centerY - durFt.Height / 2));
 
-        var startFt = Text(task.Start.ToString("dd MMM", It), 10, Brush("#C2D5E8"), Body, pixelsPerDip);
+        var startFt = Text(task.Start.ToString("dd MMM", It), 10, ThemeColors.Brush("CC2D5E8"), Body, pixelsPerDip);
         dc.DrawText(startFt, new Point(tableW - 62 - startFt.Width, centerY - startFt.Height / 2));
 
         // Bars
@@ -410,7 +413,7 @@ public sealed class GanttControl : FrameworkElement
             }
             geom.Freeze();
             dc.DrawEllipse(new SolidColorBrush(Color.FromArgb(28, 167, 139, 250)), null, new Point(mx, centerY), 12, 12);
-            dc.DrawGeometry(Brush("#A78BFA"), new Pen(Brush("#DDD0FF"), 1), geom);
+            dc.DrawGeometry(ThemeColors.Brush("CA78BFA"), new Pen(ThemeColors.Brush("CDDD0FF"), 1), geom);
             return;
         }
 
@@ -443,10 +446,10 @@ public sealed class GanttControl : FrameworkElement
 
         var fullRect = new Rect(xStart + 2, barY, width, barH);
         Brush accent;
-        if (task.IsCritical) accent = Brush("#FB7185");
-        else if (task.IsDone) accent = Brush("#34D399");
+        if (task.IsCritical) accent = ThemeColors.Brush("CFB7185");
+        else if (task.IsDone) accent = ThemeColors.Brush("C34D399");
         else if (task.Progress > 0) accent = phase;
-        else accent = Brush("#869AB4");
+        else accent = ThemeColors.Brush("C869AB4");
 
         var baseColor = ((SolidColorBrush)accent).Color;
         var baseFill = new SolidColorBrush(Color.FromArgb(44, baseColor.R, baseColor.G, baseColor.B));
@@ -470,9 +473,9 @@ public sealed class GanttControl : FrameworkElement
         if (task.IsCritical && !task.IsDone)
             dc.DrawEllipse(new SolidColorBrush(Color.FromArgb(50, 251, 113, 133)), null, new Point(xStart + 2 + width + 8, centerY), 7, 7);
         if (task.IsCritical && !task.IsDone)
-            dc.DrawEllipse(Brush("#FB7185"), null, new Point(xStart + 2 + width + 8, centerY), 2.3, 2.3);
+            dc.DrawEllipse(ThemeColors.Brush("CFB7185"), null, new Point(xStart + 2 + width + 8, centerY), 2.3, 2.3);
 
-        var pct = Text($"{task.Progress:0}%", 8.6, Brush("#8FA6C6"), Body, pixelsPerDip);
+        var pct = Text($"{task.Progress:0}%", 8.6, ThemeColors.Brush("C8FA6C6"), Body, pixelsPerDip);
         if (width + 40 < TimeWidth - (xStart - TimeX(DateTime.Today)) && width < 160)
             dc.DrawText(pct, new Point(xStart + width + 12, centerY - pct.Height / 2));
 
@@ -496,6 +499,11 @@ public sealed class GanttControl : FrameworkElement
     }
 
     private int _tooltipTaskId = -1;
+    private readonly ToolTip _hoverTip = new()
+    {
+        Placement = PlacementMode.Mouse,
+        StaysOpen = false
+    };
 
     private void OnMouseMove(object sender, MouseEventArgs e)
     {
@@ -509,13 +517,16 @@ public sealed class GanttControl : FrameworkElement
         var task = _rows[index];
         if (task.Id == _tooltipTaskId) return;
         _tooltipTaskId = task.Id;
-        ToolTip = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
+        _hoverTip.PlacementTarget = this;
+        _hoverTip.Content = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
+        _hoverTip.IsOpen = true;
     }
 
     private void ClearTooltip()
     {
         if (_tooltipTaskId < 0) return;
         _tooltipTaskId = -1;
+        _hoverTip.IsOpen = false;
         ToolTip = null;
     }
 
@@ -579,8 +590,8 @@ public sealed class GanttControl : FrameworkElement
     private void DrawEmpty(DrawingContext dc)
     {
         var pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var ft = Text("Nessuna attività nel piano", 16, Brush("#C2D5E8"), Display, pixelsPerDip);
-        var sub = Text("Aggiungi la prima attività per vedere il diagramma di Gantt.", 12, Brush("#8A9FB8"), Body, pixelsPerDip);
+        var ft = Text("Nessuna attività nel piano", 16, ThemeColors.Brush("CC2D5E8"), Display, pixelsPerDip);
+        var sub = Text("Aggiungi la prima attività per vedere il diagramma di Gantt.", 12, ThemeColors.Brush("C8A9FB8"), Body, pixelsPerDip);
         dc.DrawText(ft, new Point(ActualWidth / 2 - ft.Width / 2, ActualHeight / 2 - 20));
         dc.DrawText(sub, new Point(ActualWidth / 2 - sub.Width / 2, ActualHeight / 2 + 8));
     }

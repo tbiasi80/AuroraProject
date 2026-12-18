@@ -4,11 +4,11 @@
         Title="Attività" Width="680" Height="790" MinHeight="640"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Foreground="#EAF2FF">
+        Foreground="{DynamicResource CEAF2FF}">
 
-    <Border Background="#0A1320" BorderBrush="#22395A" BorderThickness="1" CornerRadius="18">
+    <Border Background="{DynamicResource C0A1320}" BorderBrush="{DynamicResource C22395A}" BorderThickness="1" CornerRadius="18">
         <Border.Effect>
-            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
+            <DropShadowEffect Color="{DynamicResource C000000}" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
         </Border.Effect>
         <Grid>
             <Grid.RowDefinitions>
@@ -24,7 +24,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="22,0,0,0">
                     <TextBlock x:Name="TitleText" Text="Nuova attività" Style="{StaticResource H2Text}"/>
-                    <TextBlock x:Name="SubtitleText" Text="Dettagli dell'attività" FontSize="9.5" Foreground="#9AAEC6" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="SubtitleText" Text="Dettagli dell'attività" FontSize="9.5" Foreground="{DynamicResource C9AAEC6}" Margin="0,2,0,0"/>
                 </StackPanel>
                 <Button Grid.Column="1" Style="{StaticResource CloseWindowButton}" Click="Cancel_Click" Margin="0,0,12,0" VerticalAlignment="Center">
                     <Path Data="M6,6 L18,18 M18,6 L6,18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" Width="11" Height="11" Stretch="Uniform"/>
@@ -33,7 +33,7 @@
 
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="24,18,24,10">
-                    <TextBlock Text="NOME ATTIVITÀ" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                    <TextBlock Text="NOME ATTIVITÀ" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                     <TextBox x:Name="NameBox" Style="{StaticResource FieldBox}" FontSize="13.5" MaxLength="140"/>
 
                     <Grid Margin="0,16,0,0">
@@ -42,7 +42,7 @@
                             <ColumnDefinition Width="150"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="TIPO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="TIPO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton x:Name="ActivityChip" Style="{StaticResource ChipRadio}" GroupName="TaskKind" Content="Attività" IsChecked="True" Margin="0,0,6,0"/>
                                 <RadioButton x:Name="SummaryChip" Style="{StaticResource ChipRadio}" GroupName="TaskKind" Content="Fase" Margin="0,0,6,0"/>
@@ -50,7 +50,7 @@
                             </StackPanel>
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="DURATA (GIORNI)" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="DURATA (GIORNI)" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <TextBox x:Name="DurationBox" Style="{StaticResource FieldBox}" Text="3"/>
                         </StackPanel>
                     </Grid>
@@ -62,22 +62,22 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,18,0">
                             <Grid>
-                                <TextBlock Text="AVANZAMENTO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,0"/>
+                                <TextBlock Text="AVANZAMENTO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,0"/>
                                 <TextBlock x:Name="ProgressValue" Text="0%" FontFamily="{StaticResource DisplayFont}" FontSize="10" Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Right"/>
                             </Grid>
                             <Slider x:Name="ProgressSlider" Style="{StaticResource WideSlider}" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="ProgressSlider_ValueChanged" Margin="0,8,0,0"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="COSTO FISSO (€)" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="COSTO FISSO (€)" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <TextBox x:Name="FixedCostBox" Style="{StaticResource FieldBox}" Text="0"/>
                         </StackPanel>
                     </Grid>
 
                     <StackPanel Margin="0,16,0,0">
-                        <TextBlock Text="INIZIO NON PRIMA DEL" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                        <TextBlock Text="INIZIO NON PRIMA DEL" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                         <Grid>
                             <TextBox x:Name="StartBox" Style="{StaticResource FieldBox}" Width="190" HorizontalAlignment="Left"/>
-                            <TextBlock Text="gg/mm/aaaa · opzionale, le date seguono le dipendenze" FontSize="9.5" Foreground="#7A8FA8" VerticalAlignment="Center" Margin="204,0,0,0"/>
+                            <TextBlock Text="gg/mm/aaaa · opzionale, le date seguono le dipendenze" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" VerticalAlignment="Center" Margin="204,0,0,0"/>
                         </Grid>
                     </StackPanel>
 
@@ -87,15 +87,15 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,9,0">
-                            <TextBlock Text="INIZIO PIANIFICATO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="INIZIO PIANIFICATO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <TextBox x:Name="ManualStartBox" Style="{StaticResource FieldBox}" FontSize="12"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="9,0,0,0">
-                            <TextBlock Text="FINE PIANIFICATA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                            <TextBlock Text="FINE PIANIFICATA" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                             <TextBox x:Name="ManualFinishBox" Style="{StaticResource FieldBox}" FontSize="12"/>
                         </StackPanel>
                     </Grid>
-                    <TextBlock x:Name="ComputedDatesHint" FontSize="9.5" Foreground="#7A8FA8" Margin="1,3,0,0" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ComputedDatesHint" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" Margin="1,3,0,0" TextWrapping="Wrap"/>
 
                     <Grid Margin="0,16,0,0">
                         <Grid.ColumnDefinitions>
@@ -103,16 +103,16 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Margin="0,0,9,0">
-                            <TextBlock Text="PREDECESSORI" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
-                            <Border Background="#07101C" BorderBrush="#1A2A42" BorderThickness="1" CornerRadius="10" Height="126">
+                            <TextBlock Text="PREDECESSORI" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
+                            <Border Background="{DynamicResource C07101C}" BorderBrush="{DynamicResource C1A2A42}" BorderThickness="1" CornerRadius="10" Height="126">
                                 <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,6">
                                     <StackPanel x:Name="PredecessorPanel"/>
                                 </ScrollViewer>
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="9,0,0,0">
-                            <TextBlock Text="RISORSE ASSEGNATE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
-                            <Border Background="#07101C" BorderBrush="#1A2A42" BorderThickness="1" CornerRadius="10" Height="126">
+                            <TextBlock Text="RISORSE ASSEGNATE" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
+                            <Border Background="{DynamicResource C07101C}" BorderBrush="{DynamicResource C1A2A42}" BorderThickness="1" CornerRadius="10" Height="126">
                                 <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="10,6">
                                     <StackPanel x:Name="ResourcePanel"/>
                                 </ScrollViewer>
@@ -120,16 +120,16 @@
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="NOTE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,16,0,6"/>
+                    <TextBlock Text="NOTE" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,16,0,6"/>
                     <TextBox x:Name="NotesBox" Style="{StaticResource FieldBoxMulti}" Height="64"/>
 
                     <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="11" Margin="2,10,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
             </ScrollViewer>
 
-            <Border Grid.Row="2" BorderBrush="#16253C" BorderThickness="0,1,0,0" Background="#6608121F">
+            <Border Grid.Row="2" BorderBrush="{DynamicResource C16253C}" BorderThickness="0,1,0,0" Background="#6608121F">
                 <Grid Margin="22,0">
-                    <TextBlock Text="Le date si aggiornano automaticamente in base alle dipendenze" FontSize="9.5" Foreground="#7A8FA8" VerticalAlignment="Center"/>
+                    <TextBlock Text="Le date si aggiornano automaticamente in base alle dipendenze" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" VerticalAlignment="Center"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <Button Style="{StaticResource GhostButton}" Content="Annulla" Click="Cancel_Click" Margin="0,0,8,0"/>
                         <Button Style="{StaticResource AccentButton}" Content="Salva attività" Click="Save_Click"/>

@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using AuroraPlan.ViewModels;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Views;
 
@@ -9,6 +10,7 @@ public partial class DashboardView : UserControl
     public DashboardView()
     {
         InitializeComponent();
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(() => Vm?.RefreshAll());
     }
 
     private MainViewModel? Vm => DataContext as MainViewModel;

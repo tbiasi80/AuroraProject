@@ -5,11 +5,11 @@
 
     <UserControl.Resources>
         <DataTemplate x:Key="KanbanCardTemplate">
-            <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="10"
+            <Border Background="{DynamicResource C142433}" BorderBrush="{DynamicResource C20384A}" BorderThickness="1" CornerRadius="10"
                     Padding="10,8" Margin="0,0,0,8" Cursor="Hand" MouseLeftButtonDown="Card_Click">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="{Binding Wbs}" FontSize="9" Foreground="#8FA4BC"/>
+                        <TextBlock Text="{Binding Wbs}" FontSize="9" Foreground="{DynamicResource C8FA4BC}"/>
                         <TextBlock Text="{Binding KindLabel}" FontSize="9" Foreground="{DynamicResource AccentBrush}" Margin="8,0,0,0"/>
                     </StackPanel>
                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"
@@ -60,9 +60,9 @@
                         </ListBox.ItemContainerStyle>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="10" Padding="10,8">
+                                <Border Background="{DynamicResource C142433}" BorderBrush="{DynamicResource C20384A}" BorderThickness="1" CornerRadius="10" Padding="10,8">
                                     <StackPanel Orientation="Horizontal">
-                                        <Border Width="30" Height="30" CornerRadius="15" Background="#24455A"
+                                        <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource C24455A}"
                                                 VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Initials}" HorizontalAlignment="Center"
                                                        VerticalAlignment="Center" FontSize="10" FontWeight="SemiBold"

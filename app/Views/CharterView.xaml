@@ -123,12 +123,12 @@
                 </ScrollViewer>
             </Border>
 
-            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="8" Background="#FFFFFF">
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="8" Background="{DynamicResource CFFFFFF}">
                 <Viewbox Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                     <FlowDocumentScrollViewer x:Name="Preview" Width="793.7" Height="1122.5"
                                               VerticalScrollBarVisibility="Auto"
                                               HorizontalScrollBarVisibility="Disabled"
-                                              Zoom="100" Background="#FFFFFF"/>
+                                              Zoom="100" Background="{DynamicResource CFFFFFF}"/>
                 </Viewbox>
             </Border>
         </Grid>

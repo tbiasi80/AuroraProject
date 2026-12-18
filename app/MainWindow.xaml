@@ -6,7 +6,7 @@
         Width="1500" Height="940" MinWidth="1180" MinHeight="760"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None" ResizeMode="CanResize"
-        Background="#060A12" Foreground="#EAF2FF"
+        Background="{DynamicResource C060A12}" Foreground="{DynamicResource CEAF2FF}"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         TextOptions.TextRenderingMode="ClearType">
 
@@ -16,7 +16,7 @@
                             UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
-    <Border x:Name="RootBorder" Background="{DynamicResource AppBrush}" BorderBrush="#152238" BorderThickness="1">
+    <Border x:Name="RootBorder" Background="{DynamicResource AppBrush}" BorderBrush="{DynamicResource C152238}" BorderThickness="1">
         <Grid>
             <!-- Ambient glow -->
             <Canvas IsHitTestVisible="False" ClipToBounds="True">
@@ -64,26 +64,26 @@
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="22,0,16,0">
                         <Border Width="38" Height="38" CornerRadius="12" Background="{DynamicResource AccentGradient}">
                             <Grid>
-                                <Ellipse Width="19" Height="19" Stroke="#EAF2FF" StrokeThickness="1.1" Opacity="0.92"/>
-                                <Ellipse Width="6" Height="6" Fill="#051018"/>
-                                <Ellipse Width="3.4" Height="3.4" Fill="#EAF2FF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,6,0"/>
-                                <Path Data="M8,29 C16,25 22,19 30,9" Stroke="#FFFFFF" StrokeThickness="1" Opacity="0.55" StrokeDashArray="2 2"/>
+                                <Ellipse Width="19" Height="19" Stroke="{DynamicResource CEAF2FF}" StrokeThickness="1.1" Opacity="0.92"/>
+                                <Ellipse Width="6" Height="6" Fill="{DynamicResource C051018}"/>
+                                <Ellipse Width="3.4" Height="3.4" Fill="{DynamicResource CEAF2FF}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,6,0"/>
+                                <Path Data="M8,29 C16,25 22,19 30,9" Stroke="{DynamicResource CFFFFFF}" StrokeThickness="1" Opacity="0.55" StrokeDashArray="2 2"/>
                             </Grid>
                         </Border>
                         <StackPanel VerticalAlignment="Center" Margin="11,0,0,0">
-                            <TextBlock FontFamily="{StaticResource DisplayFont}" FontSize="15.5" FontWeight="Bold" Foreground="#F2F8FF">
+                            <TextBlock FontFamily="{StaticResource DisplayFont}" FontSize="15.5" FontWeight="Bold" Foreground="{DynamicResource CF2F8FF}">
                                 AURORA <Run Foreground="{DynamicResource AccentBrush}">PLAN</Run>
                             </TextBlock>
-                            <TextBlock Text="PROJECT INTELLIGENCE" FontFamily="{StaticResource DisplayFont}" FontSize="7.4" Foreground="#9AAEC6" Margin="1,1,0,0"/>
+                            <TextBlock Text="PROJECT INTELLIGENCE" FontFamily="{StaticResource DisplayFont}" FontSize="7.4" Foreground="{DynamicResource C9AAEC6}" Margin="1,1,0,0"/>
                         </StackPanel>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
-                        <Border Background="#0C1727" BorderBrush="#1A2B45" BorderThickness="1" CornerRadius="20" Padding="12,6" Height="32">
+                        <Border Background="{DynamicResource C0C1727}" BorderBrush="{DynamicResource C1A2B45}" BorderThickness="1" CornerRadius="20" Padding="12,6" Height="32">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" Margin="0,0,8,0"/>
-                                <TextBlock Text="{Binding ProjectName}" Foreground="#DCE7F7" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                <Border Background="#101F33" CornerRadius="10" Padding="7,2" Margin="10,0,0,0">
+                                <TextBlock Text="{Binding ProjectName}" Foreground="{DynamicResource CDCE7F7}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <Border Background="{DynamicResource C101F33}" CornerRadius="10" Padding="7,2" Margin="10,0,0,0">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse Width="5" Height="5" Fill="{Binding StatusBrush}" Margin="0,0,5,0" VerticalAlignment="Center"/>
                                         <TextBlock Text="{Binding StatusText}" FontSize="9.5" Foreground="{Binding StatusBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -96,20 +96,20 @@
                     <Grid Grid.Column="2"/>
 
                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
-                        <Border Width="256" Height="34" Background="#0A1321" BorderBrush="#17263D" BorderThickness="1" CornerRadius="10" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <Border Width="256" Height="34" Background="{DynamicResource C0A1321}" BorderBrush="{DynamicResource C17263D}" BorderThickness="1" CornerRadius="10" Margin="0,0,10,0" VerticalAlignment="Center">
                             <Grid Margin="10,0,8,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Path Data="M10.5,10.5 A6,6 0 1 1 10.4,10.5 Z M15,15 L20,20"
-                                      Stroke="#92A6BE" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      Stroke="{DynamicResource C92A6BE}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                       Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <Grid Grid.Column="1" VerticalAlignment="Center">
                                     <TextBox x:Name="SearchBox" Style="{StaticResource FieldBox}" Background="Transparent" BorderThickness="0"
-                                             Padding="0" FontSize="12" Foreground="#CFDDF0" VerticalContentAlignment="Center"
+                                             Padding="0" FontSize="12" Foreground="{DynamicResource CCFDDF0}" VerticalContentAlignment="Center"
                                              TextChanged="SearchBox_TextChanged" KeyDown="SearchBox_KeyDown"/>
-                                    <TextBlock x:Name="SearchHint" Text="Cerca attività o risorse…" FontSize="11.5" Foreground="#9AADC4"
+                                    <TextBlock x:Name="SearchHint" Text="Cerca attività o risorse…" FontSize="11.5" Foreground="{DynamicResource C9AADC4}"
                                                VerticalAlignment="Center" IsHitTestVisible="False"/>
                                 </Grid>
                             </Grid>
@@ -135,13 +135,13 @@
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" Width="15" Height="15" Stretch="Uniform"/>
                         </Button>
 
-                        <Border Width="1" Height="24" Background="#18263C" Margin="0,0,12,0"/>
+                        <Border Width="1" Height="24" Background="{DynamicResource C18263C}" Margin="0,0,12,0"/>
 
                         <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource VioletGradient}" Margin="0,0,14,0" ToolTip="Elena Conti · Project Manager">
                             <Grid>
-                                <TextBlock Text="EC" FontFamily="{StaticResource DisplayFont}" FontSize="10.5" FontWeight="Bold" Foreground="#0A0718"
+                                <TextBlock Text="EC" FontFamily="{StaticResource DisplayFont}" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource C0A0718}"
                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                <Ellipse Width="7" Height="7" Fill="#34D399" Stroke="#0A1320" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource C34D399}" Stroke="{DynamicResource C0A1320}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1"/>
                             </Grid>
                         </Border>
 
@@ -165,7 +165,7 @@
                     </Grid.ColumnDefinitions>
 
                     <!-- SIDEBAR -->
-                    <Border Grid.Column="0" Background="#8C070D17" BorderBrush="#142136" BorderThickness="0,1,1,0">
+                    <Border Grid.Column="0" Background="#8C070D17" BorderBrush="{DynamicResource C142136}" BorderThickness="0,1,1,0">
                         <Grid Margin="14,16,14,16">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -175,7 +175,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Text="SPAZIO DI LAVORO" Style="{StaticResource EyebrowText}" Foreground="#96A9C0" Margin="10,2,0,8"/>
+                            <TextBlock Grid.Row="0" Text="SPAZIO DI LAVORO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource C96A9C0}" Margin="10,2,0,8"/>
 
                             <StackPanel Grid.Row="1">                                <RadioButton x:Name="NavCharter" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="charter">
                                     <StackPanel Orientation="Horizontal">
@@ -305,17 +305,17 @@
                             </StackPanel>
 
                             <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                                <TextBlock Text="PROGETTO ATTIVO" Style="{StaticResource EyebrowText}" Foreground="#96A9C0" Margin="10,0,0,8"/>
-                                <Border Background="#B30C1929" BorderBrush="#1C2E49" BorderThickness="1" CornerRadius="14" Padding="14,12">
+                                <TextBlock Text="PROGETTO ATTIVO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource C96A9C0}" Margin="10,0,0,8"/>
+                                <Border Background="#B30C1929" BorderBrush="{DynamicResource C1C2E49}" BorderThickness="1" CornerRadius="14" Padding="14,12">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="28" Height="28" CornerRadius="9" Background="{DynamicResource AccentGradient}">
-                                                <TextBlock Text="LA" FontFamily="{StaticResource DisplayFont}" FontSize="9.5" FontWeight="Bold" Foreground="#041018"
+                                                <TextBlock Text="LA" FontFamily="{StaticResource DisplayFont}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource C041018}"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             </Border>
                                             <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding ProjectName}" FontSize="11.5" FontWeight="SemiBold" Foreground="#DCE7F7"/>
-                                                <TextBlock Text="{Binding DateRangeText}" FontSize="9" Foreground="#9AAEC6" Margin="0,2,0,0"/>
+                                                <TextBlock Text="{Binding ProjectName}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource CDCE7F7}"/>
+                                                <TextBlock Text="{Binding DateRangeText}" FontSize="9" Foreground="{DynamicResource C9AAEC6}" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </StackPanel>
                                         <Grid Margin="0,12,0,0">
@@ -326,20 +326,20 @@
                                             <ProgressBar Style="{StaticResource Meter}" Value="{Binding Progress, Mode=OneWay}" Height="5" VerticalAlignment="Center"/>
                                             <TextBlock Grid.Column="1" Text="{Binding ProgressText}" FontFamily="{StaticResource DisplayFont}" FontSize="10" Foreground="{DynamicResource AccentBrush}" Margin="8,0,0,0"/>
                                         </Grid>
-                                        <TextBlock Text="{Binding TaskCountText}" FontSize="9.5" Foreground="#9AAEC6" Margin="0,8,0,0"/>
+                                        <TextBlock Text="{Binding TaskCountText}" FontSize="9.5" Foreground="{DynamicResource C9AAEC6}" Margin="0,8,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
 
-                            <Border Grid.Row="4" BorderBrush="#142136" BorderThickness="0,1,0,0" Padding="4,10,4,0">
+                            <Border Grid.Row="4" BorderBrush="{DynamicResource C142136}" BorderThickness="0,1,0,0" Padding="4,10,4,0">
                                 <StackPanel Orientation="Horizontal">
                                     <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource VioletGradient}">
-                                        <TextBlock Text="EC" FontFamily="{StaticResource DisplayFont}" FontSize="9.5" FontWeight="Bold" Foreground="#0A0718"
+                                        <TextBlock Text="EC" FontFamily="{StaticResource DisplayFont}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource C0A0718}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Margin="9,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Elena Conti" FontSize="11.5" FontWeight="SemiBold" Foreground="#DCE7F7"/>
-                                        <TextBlock Text="Project Manager" FontSize="9" Foreground="#9AAEC6"/>
+                                        <TextBlock Text="Elena Conti" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource CDCE7F7}"/>
+                                        <TextBlock Text="Project Manager" FontSize="9" Foreground="{DynamicResource C9AAEC6}"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
@@ -351,10 +351,10 @@
 
                     <Border x:Name="Toast" Grid.Column="1" Panel.ZIndex="99" Visibility="Collapsed"
                             HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,30,26"
-                            Background="#F20D1B2C" BorderBrush="#2C4666" BorderThickness="1" CornerRadius="12" Padding="14,10">
+                            Background="#F20D1B2C" BorderBrush="{DynamicResource C2C4666}" BorderThickness="1" CornerRadius="12" Padding="14,10">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
-                            <TextBlock x:Name="ToastText" Text="Fatto" FontSize="12" Foreground="#DCE7F7" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ToastText" Text="Fatto" FontSize="12" Foreground="{DynamicResource CDCE7F7}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
                 </Grid>

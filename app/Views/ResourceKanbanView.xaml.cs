@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using AuroraPlan.Models;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Views;
 
@@ -34,6 +35,7 @@ public partial class ResourceKanbanView : UserControl, IProjectPage
     public ResourceKanbanView()
     {
         InitializeComponent();
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(Reload);
         ResourceList.ItemsSource = _resources;
         TodoList.ItemsSource = _todo;
         DoingList.ItemsSource = _doing;

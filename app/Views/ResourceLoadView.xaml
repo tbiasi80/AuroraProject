@@ -47,7 +47,7 @@
                         </ListBox.ItemContainerStyle>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="#142433" BorderBrush="#20384A" BorderThickness="1" CornerRadius="10" Padding="10,8">
+                                <Border Background="{DynamicResource C142433}" BorderBrush="{DynamicResource C20384A}" BorderThickness="1" CornerRadius="10" Padding="10,8">
                                     <Grid>
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
@@ -110,7 +110,7 @@
                     <ItemsControl x:Name="OverloadList" MaxHeight="140">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Background="#1E141C" BorderBrush="#5A3040" BorderThickness="1" CornerRadius="8" Padding="9,6" Margin="0,0,0,5">
+                                <Border Background="{DynamicResource C1E141C}" BorderBrush="{DynamicResource C5A3040}" BorderThickness="1" CornerRadius="8" Padding="9,6" Margin="0,0,0,5">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding DateText}" Width="90" Foreground="{DynamicResource TextBrush}"/>
                                         <TextBlock Text="{Binding DetailText}" Foreground="{DynamicResource SecondaryBrush}"/>

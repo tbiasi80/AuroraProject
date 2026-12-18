@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using AuroraPlan.Models;
 using AuroraPlan.ViewModels;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Views;
 
@@ -31,6 +32,7 @@ public partial class PbsView : UserControl, IProjectPage
     public PbsView()
     {
         InitializeComponent();
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(Build);
         PbsList.ItemsSource = _items;
     }
 
@@ -50,7 +52,7 @@ public partial class PbsView : UserControl, IProjectPage
         if (_project == null) return;
 
         var root = Create("PRODOTTO", _project.Name, "", "", 100,
-            FontWeights.SemiBold, DisplayFactory.Brush("#34D399"));
+            FontWeights.SemiBold, ThemeColors.Brush("C34D399"));
         _items.Add(root);
 
         var summaries = _project.Tasks
@@ -64,7 +66,7 @@ public partial class PbsView : UserControl, IProjectPage
                 : _project.Tasks.Where(t => t.ParentId == phase.Id).ToList();
             var phaseNode = Create(phase.Wbs, phase.Name, $"{children.Count} componenti",
                 DateRange(phase), phase.Progress, FontWeights.SemiBold,
-                DisplayFactory.Brush("#22D3EE"));
+                ThemeColors.Brush("C22D3EE"));
             root.Children.Add(phaseNode);
 
             foreach (var child in children.OrderBy(t => t.Wbs))
@@ -77,7 +79,7 @@ public partial class PbsView : UserControl, IProjectPage
             t.Kind != TaskKind.Summary && !summaries.Contains(t)).OrderBy(t => t.Wbs);
         foreach (var task in standalone)
             root.Children.Add(Create(task.Wbs, task.Name, Kind(task), DateRange(task),
-                task.Progress, FontWeights.Normal, DisplayFactory.Brush("#8FA4BC")));
+                task.Progress, FontWeights.Normal, ThemeColors.Brush("C8FA4BC")));
     }
 
     private static void SetExpanded(ItemsControl parent, bool expanded)

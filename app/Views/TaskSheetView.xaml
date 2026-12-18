@@ -13,7 +13,7 @@
         </Style>
 
         <Style x:Key="SheetHeaderText" TargetType="TextBlock" BasedOn="{StaticResource EyebrowText}">
-            <Setter Property="Foreground" Value="#9AAEC6"/>
+            <Setter Property="Foreground" Value="{DynamicResource C9AAEC6}"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
     </UserControl.Resources>
@@ -43,8 +43,8 @@
                         </StackPanel>
                     </Border>
                 </StackPanel>
-                <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#B5C7DA">
-                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="{Binding HeaderMetaText, Mode=OneWay}"/>
+                <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="{DynamicResource CB5C7DA}">
+                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="{DynamicResource C3F5471}"/><Run Text="{Binding HeaderMetaText, Mode=OneWay}"/>
                 </TextBlock>
             </StackPanel>
 
@@ -63,8 +63,8 @@
                 </Button>
                 <Button Style="{StaticResource AccentButton}" Click="AddTask_Click">
                     <StackPanel Orientation="Horizontal">
-                        <Path Data="M12,5 V19 M5,12 H19" Stroke="#041018" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                        <TextBlock Text="Nuova attività" Foreground="#041018" FontWeight="Bold"/>
+                        <Path Data="M12,5 V19 M5,12 H19" Stroke="{DynamicResource C041018}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                        <TextBlock Text="Nuova attività" Foreground="{DynamicResource C041018}" FontWeight="Bold"/>
                     </StackPanel>
                 </Button>
             </StackPanel>
@@ -81,9 +81,9 @@
 
             <Border Grid.Column="0" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <StackPanel>
-                    <TextBlock Text="ATTIVITÀ" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
+                    <TextBlock Text="ATTIVITÀ" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}"/>
                     <TextBlock Text="{Binding TaskCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2"/>
-                    <TextBlock Text="{Binding DoneSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
+                    <TextBlock Text="{Binding DoneSummaryText}" FontSize="10" Foreground="{DynamicResource CAEC0D4}"/>
                 </StackPanel>
             </Border>
 
@@ -94,7 +94,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="AVANZAMENTO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
+                    <TextBlock Text="AVANZAMENTO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}"/>
                     <TextBlock Grid.Row="1" Text="{Binding ProgressText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,4" Foreground="{DynamicResource AccentBrush}"/>
                     <ProgressBar Grid.Row="2" Style="{StaticResource Meter}" Value="{Binding Progress, Mode=OneWay}" Height="5"/>
                 </Grid>
@@ -102,21 +102,21 @@
 
             <Border Grid.Column="2" Style="{StaticResource MiniCardBorder}" Margin="0,0,12,0">
                 <StackPanel>
-                    <TextBlock Text="FINE PREVISTA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
+                    <TextBlock Text="FINE PREVISTA" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}"/>
                     <TextBlock Text="{Binding FinishText}" Style="{StaticResource MetricText}" FontSize="21" Margin="0,5,0,4"/>
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="5" Height="5" Fill="{DynamicResource WarnBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBlock Text="{Binding RemainingDaysText}" FontSize="10.5" Foreground="#C2D5E8"/>
-                        <TextBlock Text="rimanenti" FontSize="10.5" Foreground="#8FA2BA" Margin="5,0,0,0"/>
+                        <TextBlock Text="{Binding RemainingDaysText}" FontSize="10.5" Foreground="{DynamicResource CC2D5E8}"/>
+                        <TextBlock Text="rimanenti" FontSize="10.5" Foreground="{DynamicResource C8FA2BA}" Margin="5,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
             <Border Grid.Column="3" Style="{StaticResource MiniCardBorder}">
                 <StackPanel>
-                    <TextBlock Text="PERCORSO CRITICO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2"/>
+                    <TextBlock Text="PERCORSO CRITICO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}"/>
                     <TextBlock Text="{Binding CriticalCountText}" Style="{StaticResource MetricText}" FontSize="22" Margin="0,5,0,2" Foreground="{DynamicResource DangerBrush}"/>
-                    <TextBlock Text="{Binding CriticalSummaryText}" FontSize="10" Foreground="#AEC0D4"/>
+                    <TextBlock Text="{Binding CriticalSummaryText}" FontSize="10" Foreground="{DynamicResource CAEC0D4}"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -138,8 +138,8 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="Tabella attività" Style="{StaticResource CardTitleText}"/>
-                        <Border Style="{StaticResource PillBorder}" Margin="12,0,0,0" Padding="8,3" Background="#101D2F" BorderBrush="#20324C">
-                            <TextBlock Text="{Binding TaskCountText}" FontSize="9" Foreground="#C2D5E8" FontWeight="SemiBold"/>
+                        <Border Style="{StaticResource PillBorder}" Margin="12,0,0,0" Padding="8,3" Background="{DynamicResource C101D2F}" BorderBrush="{DynamicResource C20324C}">
+                            <TextBlock Text="{Binding TaskCountText}" FontSize="9" Foreground="{DynamicResource CC2D5E8}" FontWeight="SemiBold"/>
                         </Border>
                     </StackPanel>
 
@@ -161,7 +161,7 @@
                     </StackPanel>
                 </Grid>
 
-                <Border Grid.Row="1" BorderBrush="#142136" BorderThickness="0,0,0,1" Background="#3308121F">
+                <Border Grid.Row="1" BorderBrush="{DynamicResource C142136}" BorderThickness="0,0,0,1" Background="#3308121F">
                     <Grid Margin="18,0,18,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="70"/>
@@ -210,12 +210,12 @@
                                     <ColumnDefinition Width="110"/>
                                 </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Column="0" Text="{Binding Wbs}" FontSize="11" Foreground="#8FA4BC" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="0" Text="{Binding Wbs}" FontSize="11" Foreground="{DynamicResource C8FA4BC}" VerticalAlignment="Center"/>
 
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
                                     <TextBlock Text="{Binding KindGlyph}" FontSize="10" Foreground="{Binding GlyphBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
                                     <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="{Binding NameBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="560"/>
-                                    <Rectangle Width="10" Height="2.4" RadiusX="1.2" RadiusY="1.2" Fill="#FBBF24" VerticalAlignment="Center" Margin="9,1,0,0">
+                                    <Rectangle Width="10" Height="2.4" RadiusX="1.2" RadiusY="1.2" Fill="{DynamicResource CFBBF24}" VerticalAlignment="Center" Margin="9,1,0,0">
                                         <Rectangle.Style>
                                             <Style TargetType="Rectangle">
                                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -229,13 +229,13 @@
                                     </Rectangle>
                                 </StackPanel>
 
-                                <TextBlock Grid.Column="2" Text="{Binding DurationText}" FontSize="11" Foreground="#7F95B3" VerticalAlignment="Center" TextAlignment="Right"/>
-                                <TextBlock Grid.Column="3" Text="{Binding StartText}" FontSize="11" Foreground="#C2D5E8" VerticalAlignment="Center" TextAlignment="Right"/>
-                                <TextBlock Grid.Column="4" Text="{Binding FinishText}" FontSize="11" Foreground="#C2D5E8" VerticalAlignment="Center" TextAlignment="Right"/>
+                                <TextBlock Grid.Column="2" Text="{Binding DurationText}" FontSize="11" Foreground="{DynamicResource C7F95B3}" VerticalAlignment="Center" TextAlignment="Right"/>
+                                <TextBlock Grid.Column="3" Text="{Binding StartText}" FontSize="11" Foreground="{DynamicResource CC2D5E8}" VerticalAlignment="Center" TextAlignment="Right"/>
+                                <TextBlock Grid.Column="4" Text="{Binding FinishText}" FontSize="11" Foreground="{DynamicResource CC2D5E8}" VerticalAlignment="Center" TextAlignment="Right"/>
 
-                                <TextBlock Grid.Column="5" Text="{Binding PredecessorText}" FontSize="10.5" Foreground="#AABDD2" VerticalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0"/>
+                                <TextBlock Grid.Column="5" Text="{Binding PredecessorText}" FontSize="10.5" Foreground="{DynamicResource CAABDD2}" VerticalAlignment="Center" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="6,0"/>
 
-                                <TextBlock Grid.Column="6" Text="{Binding ResourceText}" FontSize="9.5" Foreground="#C2D5E8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="10,0,8,0"/>
+                                <TextBlock Grid.Column="6" Text="{Binding ResourceText}" FontSize="9.5" Foreground="{DynamicResource CC2D5E8}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="10,0,8,0"/>
 
                                 <StackPanel Grid.Column="7" VerticalAlignment="Center" Margin="10,0,0,0">
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,3">
@@ -245,20 +245,20 @@
                                     <ProgressBar Style="{StaticResource Meter}" Value="{Binding Progress, Mode=OneWay}" Height="4" Foreground="{Binding StatusBrush}" ToolTip="{Binding SlackText}"/>
                                 </StackPanel>
 
-                                <TextBlock Grid.Column="8" Text="{Binding CostText}" FontSize="11.5" Foreground="#DCE7F7" VerticalAlignment="Center" TextAlignment="Right"/>
+                                <TextBlock Grid.Column="8" Text="{Binding CostText}" FontSize="11.5" Foreground="{DynamicResource CDCE7F7}" VerticalAlignment="Center" TextAlignment="Right"/>
                             </Grid>
                         </HierarchicalDataTemplate>
                     </TreeView.ItemTemplate>
                 </TreeView>
 
-                <Border Grid.Row="3" BorderBrush="#142136" BorderThickness="0,1,0,0" Background="#33071019">
+                <Border Grid.Row="3" BorderBrush="{DynamicResource C142136}" BorderThickness="0,1,0,0" Background="#33071019">
                     <Grid Margin="18,0,16,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Rectangle Width="14" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#FBBF24" VerticalAlignment="Center"/>
-                            <TextBlock Text="Baseline salvata" FontSize="9.5" Foreground="#B5C7DA" Margin="6,0,16,0"/>
-                            <TextBlock Text="Doppio clic su una riga per modificare" FontSize="9.5" Foreground="#7A8FA8" VerticalAlignment="Center"/>
+                            <Rectangle Width="14" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource CFBBF24}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Baseline salvata" FontSize="9.5" Foreground="{DynamicResource CB5C7DA}" Margin="6,0,16,0"/>
+                            <TextBlock Text="Doppio clic su una riga per modificare" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" VerticalAlignment="Center"/>
                         </StackPanel>
-                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding BaselineText}" FontSize="10.5" Foreground="#AABDD2" ToolTip="{Binding BaselineDeltaText}"/>
+                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding BaselineText}" FontSize="10.5" Foreground="{DynamicResource CAABDD2}" ToolTip="{Binding BaselineDeltaText}"/>
                     </Grid>
                 </Border>
             </Grid>

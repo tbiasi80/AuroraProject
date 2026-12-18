@@ -4,11 +4,11 @@
         Title="Risorsa" Width="560" Height="520"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        Foreground="#EAF2FF">
+        Foreground="{DynamicResource CEAF2FF}">
 
-    <Border Background="#0A1320" BorderBrush="#22395A" BorderThickness="1" CornerRadius="18">
+    <Border Background="{DynamicResource C0A1320}" BorderBrush="{DynamicResource C22395A}" BorderThickness="1" CornerRadius="18">
         <Border.Effect>
-            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
+            <DropShadowEffect Color="{DynamicResource C000000}" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
         </Border.Effect>
         <Grid>
             <Grid.RowDefinitions>
@@ -24,7 +24,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel VerticalAlignment="Center" Margin="22,0,0,0">
                     <TextBlock x:Name="TitleText" Text="Nuova risorsa" Style="{StaticResource H2Text}"/>
-                    <TextBlock x:Name="SubtitleText" Text="Persona o materiale del progetto" FontSize="9.5" Foreground="#9AAEC6" Margin="0,2,0,0"/>
+                    <TextBlock x:Name="SubtitleText" Text="Persona o materiale del progetto" FontSize="9.5" Foreground="{DynamicResource C9AAEC6}" Margin="0,2,0,0"/>
                 </StackPanel>
                 <Button Grid.Column="1" Style="{StaticResource CloseWindowButton}" Click="Cancel_Click" Margin="0,0,12,0" VerticalAlignment="Center">
                     <Path Data="M6,6 L18,18 M18,6 L6,18" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" Width="11" Height="11" Stretch="Uniform"/>
@@ -32,7 +32,7 @@
             </Grid>
 
             <StackPanel Grid.Row="1" Margin="24,18,24,10">
-                <TextBlock Text="NOME RISORSA" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                <TextBlock Text="NOME RISORSA" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                 <TextBox x:Name="NameBox" Style="{StaticResource FieldBox}" FontSize="13.5" MaxLength="120"/>
 
                 <Grid Margin="0,16,0,0">
@@ -41,19 +41,19 @@
                         <ColumnDefinition Width="150"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="TIPO" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                        <TextBlock Text="TIPO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                         <StackPanel Orientation="Horizontal">
                             <RadioButton x:Name="WorkChip" Style="{StaticResource ChipRadio}" GroupName="ResourceKind" Content="Persona" IsChecked="True" Margin="0,0,6,0"/>
                             <RadioButton x:Name="MaterialChip" Style="{StaticResource ChipRadio}" GroupName="ResourceKind" Content="Materiale"/>
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Grid.Column="1">
-                        <TextBlock Text="TARIFFA (€)" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                        <TextBlock Text="TARIFFA (€)" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                         <TextBox x:Name="RateBox" Style="{StaticResource FieldBox}" Text="0"/>
                     </StackPanel>
                 </Grid>
 
-                <TextBlock Text="RUOLO O DESCRIZIONE" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,16,0,6"/>
+                <TextBlock Text="RUOLO O DESCRIZIONE" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,16,0,6"/>
                 <TextBox x:Name="RoleBox" Style="{StaticResource FieldBox}" MaxLength="80"/>
 
                 <Grid Margin="0,16,0,0">
@@ -62,19 +62,19 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="UNITÀ / DISPONIBILITÀ" Style="{StaticResource EyebrowText}" Foreground="#AABDD2" Margin="1,0,0,6"/>
+                        <TextBlock Text="UNITÀ / DISPONIBILITÀ" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource CAABDD2}" Margin="1,0,0,6"/>
                         <TextBox x:Name="UnitsBox" Style="{StaticResource FieldBox}" Text="1"/>
                     </StackPanel>
-                    <TextBlock Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center" FontSize="10" Foreground="#7A8FA8" TextWrapping="Wrap"
+                    <TextBlock Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center" FontSize="10" Foreground="{DynamicResource C7A8FA8}" TextWrapping="Wrap"
                                Text="La tariffa è oraria per le persone e per unità per i materiali. Il carico viene calcolato sulle attività assegnate."/>
                 </Grid>
 
                 <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="11" Margin="2,12,0,0" TextWrapping="Wrap"/>
             </StackPanel>
 
-            <Border Grid.Row="2" BorderBrush="#16253C" BorderThickness="0,1,0,0" Background="#6608121F">
+            <Border Grid.Row="2" BorderBrush="{DynamicResource C16253C}" BorderThickness="0,1,0,0" Background="#6608121F">
                 <Grid Margin="22,0">
-                    <TextBlock Text="Le modifiche si riflettono subito su budget e carico" FontSize="9.5" Foreground="#7A8FA8" VerticalAlignment="Center"/>
+                    <TextBlock Text="Le modifiche si riflettono subito su budget e carico" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}" VerticalAlignment="Center"/>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                         <Button Style="{StaticResource GhostButton}" Content="Annulla" Click="Cancel_Click" Margin="0,0,8,0"/>
                         <Button Style="{StaticResource AccentButton}" Content="Salva risorsa" Click="Save_Click"/>

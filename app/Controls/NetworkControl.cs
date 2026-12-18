@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Media;
 using AuroraPlan.Models;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Controls;
 
@@ -266,13 +267,13 @@ public sealed class NetworkControl : FrameworkElement
                 new Point(rect.Right - 16, rect.Top + 29), 2.6, 2.6);
         }
 
-        var wbs = Text(task.Wbs, 8.6, Brush("#5F7694"), Display, pixelsPerDip);
+        var wbs = Text(task.Wbs, 8.6, ThemeColors.Brush("C5F7694"), Display, pixelsPerDip);
         dc.DrawText(wbs, new Point(rect.X + 14, rect.Y + 8));
 
-        var pct = Text($"{task.Progress:0}%", 8.6, Brush("#C2D5E8"), Body, pixelsPerDip);
+        var pct = Text($"{task.Progress:0}%", 8.6, ThemeColors.Brush("CC2D5E8"), Body, pixelsPerDip);
         dc.DrawText(pct, new Point(rect.Right - 14 - pct.Width - (task.IsCritical && !task.IsDone ? 12 : 0), rect.Y + 8));
 
-        var name = Text(task.Name, 11.6, Brush("#EAF2FF"), BodyBold, pixelsPerDip, rect.Width - 66);
+        var name = Text(task.Name, 11.6, ThemeColors.Brush("CEAF2FF"), BodyBold, pixelsPerDip, rect.Width - 66);
         dc.DrawText(name, new Point(rect.X + 14, rect.Y + 21));
 
         var gridPen = new Pen(new SolidColorBrush(Color.FromArgb(38, 130, 165, 210)), 1);
@@ -337,8 +338,8 @@ public sealed class NetworkControl : FrameworkElement
     private void DrawEmpty(DrawingContext dc)
     {
         var pixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var title = Text("Nessun collegamento da disegnare", 16, Brush("#C2D5E8"), Display, pixelsPerDip);
-        var sub = Text("Aggiungi attività e predecessori per vedere il reticolo logico.", 12, Brush("#8A9FB8"), Body, pixelsPerDip);
+        var title = Text("Nessun collegamento da disegnare", 16, ThemeColors.Brush("CC2D5E8"), Display, pixelsPerDip);
+        var sub = Text("Aggiungi attività e predecessori per vedere il reticolo logico.", 12, ThemeColors.Brush("C8A9FB8"), Body, pixelsPerDip);
         var cx = Math.Max(260, ActualWidth / 2);
         var cy = Math.Max(160, ActualHeight / 2);
         dc.DrawText(title, new Point(cx - title.Width / 2, cy - 20));

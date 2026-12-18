@@ -54,6 +54,10 @@ public static class ThemeManager
     public static int Current { get; private set; }
     public static string Name => Names[Math.Clamp(Current, 0, Names.Length - 1)];
 
+    public static event Action? ThemeChanged;
+
+    private static readonly Dictionary<string, Color> OriginalColors = new();
+
     private static string SettingsPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AuroraPlan", "theme.txt");
 
@@ -95,6 +99,7 @@ public static class ThemeManager
         SetStops("VioletGradient", p.VioletGradient);
         SetStops("CardGradient", p.CardGradient);
         SetStops("HeroGradient", p.HeroGradient);
+        TransformColors(Current);
         try
         {
             var dir = Path.GetDirectoryName(SettingsPath)!;
@@ -102,7 +107,43 @@ public static class ThemeManager
             File.WriteAllText(SettingsPath, Current.ToString());
         }
         catch { /* ignored */ }
+        ThemeChanged?.Invoke();
     }
+
+    private static void TransformColors(int index)
+    {
+        if (Application.Current == null) return;
+        var tint = index switch
+        {
+            1 => (Color?)ColorOf("#38BDF8"),
+            2 => ColorOf("#94A3B8"),
+            3 => ColorOf("#0EA5E9"),
+            _ => null
+        };
+        var strength = index switch { 1 => 0.18, 2 => 0.25, 3 => 0.20, _ => 0.0 };
+
+        foreach (var key in Application.Current.Resources.Keys.OfType<string>()
+                     .Where(k => k.Length == 7 && k[0] == 'C').ToList())
+        {
+            if (Application.Current.Resources[key] is not SolidColorBrush brush) continue;
+            if (!OriginalColors.ContainsKey(key)) OriginalColors[key] = brush.Color;
+            var original = OriginalColors[key];
+            var color = original;
+            if (tint.HasValue)
+            {
+                color = Color.FromArgb(original.A,
+                    Blend(original.R, tint.Value.R, strength),
+                    Blend(original.G, tint.Value.G, strength),
+                    Blend(original.B, tint.Value.B, strength));
+            }
+            var target = brush.IsFrozen ? (SolidColorBrush)brush.Clone() : brush;
+            target.Color = color;
+            if (!ReferenceEquals(target, brush)) Application.Current.Resources[key] = target;
+        }
+    }
+
+    private static byte Blend(byte a, byte b, double t)
+        => (byte)Math.Clamp(Math.Round(a * (1 - t) + b * t), 0, 255);
 
     private static Color ColorOf(string hex)
     {

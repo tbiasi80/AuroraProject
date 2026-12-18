@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Media;
 using AuroraPlan.Models;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.ViewModels;
 
@@ -163,10 +164,10 @@ public static class DisplayFactory
 
     public static Brush TaskBrush(ProjectTask task)
     {
-        if (task.IsCritical && !task.IsDone) return Brush("#FB7185");
-        if (task.Progress >= 99.9) return Brush("#34D399");
-        if (task.Progress > 0) return Brush("#22D3EE");
-        return Brush("#869AB4");
+        if (task.IsCritical && !task.IsDone) return ThemeColors.Brush("CFB7185");
+        if (task.Progress >= 99.9) return ThemeColors.Brush("C34D399");
+        if (task.Progress > 0) return ThemeColors.Brush("C22D3EE");
+        return ThemeColors.Brush("C869AB4");
     }
 }
 

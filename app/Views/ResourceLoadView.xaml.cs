@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using AuroraPlan.Models;
 using AuroraPlan.ViewModels;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Views;
 
@@ -18,6 +19,7 @@ public partial class ResourceLoadView : UserControl, IProjectPage
     public ResourceLoadView()
     {
         InitializeComponent();
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(Reload);
         ResourceList.ItemsSource = _resources;
         ResourceList.SelectionChanged += (_, _) => UpdateDetails();
     }

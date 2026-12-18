@@ -19,12 +19,12 @@
                 <TextBlock Text="TEMPO" Style="{StaticResource EyebrowText}"/>
                 <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                     <TextBlock Text="Calendario" Style="{StaticResource H1Text}"/>
-                    <Border Style="{StaticResource PillBorder}" Margin="14,5,0,0" VerticalAlignment="Top" Background="#0E2130" BorderBrush="#1D4054">
+                    <Border Style="{StaticResource PillBorder}" Margin="14,5,0,0" VerticalAlignment="Top" Background="{DynamicResource C0E2130}" BorderBrush="{DynamicResource C1D4054}">
                         <TextBlock x:Name="MonthLabel" Text="DICEMBRE 2026" FontFamily="{StaticResource DisplayFont}" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
                     </Border>
                 </StackPanel>
-                <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#B5C7DA">
-                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="#3F5471"/><Run Text="Attività, scadenze e carico distribuiti nel mese"/>
+                <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="{DynamicResource CB5C7DA}">
+                    <Run Text="{Binding ProjectName, Mode=OneWay}"/><Run Text="  ·  " Foreground="{DynamicResource C3F5471}"/><Run Text="Attività, scadenze e carico distribuiti nel mese"/>
                 </TextBlock>
             </StackPanel>
 
@@ -46,15 +46,15 @@
                     <RowDefinition Height="36"/>
                 </Grid.RowDefinitions>
                 <controls:CalendarControl x:Name="Calendar"/>
-                <Border Grid.Row="1" BorderBrush="#142136" BorderThickness="0,1,0,0" Margin="-16,0,-16,0" Padding="18,0">
+                <Border Grid.Row="1" BorderBrush="{DynamicResource C142136}" BorderThickness="0,1,0,0" Margin="-16,0,-16,0" Padding="18,0">
                     <Grid>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Path Data="M6,1 L11,6 L6,11 L1,6 Z" Fill="{DynamicResource VioletBrush}" Width="8" Height="8" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                            <TextBlock Text="Milestone" FontSize="9.5" Foreground="#B5C7DA" Margin="0,0,16,0"/>
+                            <TextBlock Text="Milestone" FontSize="9.5" Foreground="{DynamicResource CB5C7DA}" Margin="0,0,16,0"/>
                             <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
-                            <TextBlock Text="Il colore identifica la fase di appartenenza" FontSize="9.5" Foreground="#B5C7DA"/>
+                            <TextBlock Text="Il colore identifica la fase di appartenenza" FontSize="9.5" Foreground="{DynamicResource CB5C7DA}"/>
                         </StackPanel>
-                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="Il riquadro luminoso indica oggi" FontSize="9.5" Foreground="#7A8FA8"/>
+                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="Il riquadro luminoso indica oggi" FontSize="9.5" Foreground="{DynamicResource C7A8FA8}"/>
                     </Grid>
                 </Border>
             </Grid>
