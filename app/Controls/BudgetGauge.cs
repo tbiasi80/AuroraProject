@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
+using AuroraPlan.Services;
 
 namespace AuroraPlan.Controls;
 
@@ -19,12 +20,11 @@ public sealed class BudgetGauge : FrameworkElement
         nameof(PercentText), typeof(string), typeof(BudgetGauge),
         new PropertyMetadata("", OnChanged));
 
-    private static readonly Brush Track = new SolidColorBrush(Color.FromRgb(34, 54, 74));
-    private static readonly Brush TotalBrush = new SolidColorBrush(Color.FromRgb(74, 100, 122));
-    private static readonly Brush CommittedBrush = new SolidColorBrush(Color.FromRgb(251, 191, 36));
-    private static readonly Brush NormalBrush = new SolidColorBrush(Color.FromRgb(34, 211, 238));
-    private static readonly Brush OverBrush = new SolidColorBrush(Color.FromRgb(251, 113, 133));
-    private static readonly Brush LabelBrush = new SolidColorBrush(Color.FromRgb(226, 236, 250));
+
+    public BudgetGauge()
+    {
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(InvalidateVisual);
+    }
 
     public double SpentPercent
     {
@@ -54,24 +54,51 @@ public sealed class BudgetGauge : FrameworkElement
         var radius = Math.Max(8, Math.Min(cx, cy) - 8);
         if (radius <= 8) return;
 
-        DrawArc(dc, cx, cy, radius, 100, Track, 5);
-        DrawArc(dc, cx, cy, radius, 100, TotalBrush, 2.5);
-        DrawArc(dc, cx, cy, radius - 7, CommittedPercent, CommittedBrush, 5);
-        DrawArc(dc, cx, cy, radius - 14, SpentPercent,
-            SpentPercent > 100 ? OverBrush : NormalBrush, 5);
+        var track = ThemeColors.Brush("C1B2A42");
+        var total = ThemeColors.Brush("CA78BFA");
+        var committed = ThemeColors.Brush("CFBBF24");
+        var accent = ThemeColors.Brush("C22D3EE");
+        var over = ThemeColors.Brush("CFB7185");
+        var text = ThemeColors.Brush("CEAF2FF");
+        var muted = ThemeColors.Brush("CC2D5E8");
+        var panel = ThemeColors.Brush("C0B1422");
 
+        // Corpo esterno (stile neumorfico del tutorial CSS)
+        dc.DrawEllipse(panel, new Pen(track, 1), new Point(cx, cy), radius + 3, radius + 3);
+        DrawArc(dc, cx, cy, radius + 1, 100, track, 9);
+        DrawArc(dc, cx, cy, radius, 100, total, 7);
+        DrawArc(dc, cx, cy, radius - 8, CommittedPercent, committed, 6);
+        DrawArc(dc, cx, cy, radius - 16, SpentPercent,
+            SpentPercent > 100 ? over : accent, 6);
+
+        // Disco interno incassato: luce in alto, ombra in basso
+        var inner = radius - 27;
+        if (inner > 8)
+        {
+            dc.DrawEllipse(panel, new Pen(track, 1), new Point(cx, cy), inner, inner);
+            DrawArc(dc, cx, cy, inner, 35,
+                ThemeColors.Brush("C20384A"), 2, -150);
+            DrawArc(dc, cx, cy, inner, 35,
+                ThemeColors.Brush("C0B1422"), 3, 25);
+        }
+
+        var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
         var ft = new FormattedText(PercentText, CultureInfo.GetCultureInfo("it-IT"),
             FlowDirection.LeftToRight, new Typeface("Bahnschrift, Segoe UI"),
-            13, LabelBrush, VisualTreeHelper.GetDpi(this).PixelsPerDip);
-        dc.DrawText(ft, new Point(cx - ft.Width / 2, cy - ft.Height / 2));
+            13, text, dpi);
+        dc.DrawText(ft, new Point(cx - ft.Width / 2, cy - ft.Height / 2 - 4));
+        var cap = new FormattedText("SPESO / TOTALE", CultureInfo.GetCultureInfo("it-IT"),
+            FlowDirection.LeftToRight, new Typeface("Segoe UI"),
+            7, muted, dpi);
+        dc.DrawText(cap, new Point(cx - cap.Width / 2, cy + 11));
     }
 
     private static void DrawArc(DrawingContext dc, double cx, double cy, double radius,
-        double percent, Brush brush, double thickness)
+        double percent, Brush brush, double thickness, double startDegrees = -90)
     {
         var value = Math.Clamp(percent, 0.1, 100);
-        var start = PointAt(cx, cy, radius, -90);
-        var end = PointAt(cx, cy, radius, -90 + 359.99 * value / 100);
+        var start = PointAt(cx, cy, radius, startDegrees);
+        var end = PointAt(cx, cy, radius, startDegrees + 359.99 * value / 100);
         var geometry = new StreamGeometry();
         using (var ctx = geometry.Open())
         {
