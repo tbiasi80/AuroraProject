@@ -8,7 +8,7 @@
 
     <Border Background="{DynamicResource C0A1320}" BorderBrush="{DynamicResource C22395A}" BorderThickness="1" CornerRadius="18">
         <Border.Effect>
-            <DropShadowEffect Color="{DynamicResource C000000}" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
+            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="10" Opacity="0.55"/>
         </Border.Effect>
         <Grid>
             <Grid.RowDefinitions>
