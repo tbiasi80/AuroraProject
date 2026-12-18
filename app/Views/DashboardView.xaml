@@ -2,9 +2,12 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="clr-namespace:AuroraPlan.Controls"
+             xmlns:views="clr-namespace:AuroraPlan.Views"
              Background="Transparent">
 
-    <Grid Margin="28,18,28,22">
+    <Grid>
+        <!-- Layout classico: attivo con il tema Aurora -->
+        <Grid x:Name="ClassicLayout" Margin="28,18,28,22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -349,6 +352,10 @@
                 </Border>
             </Grid>
         </Grid>
+        </Grid>
+
+        <!-- Layout industriale: attivo solo con il tema Kestrel -->
+        <views:KestrelView x:Name="KestrelContent" Visibility="Collapsed"/>
     </Grid>
 </UserControl>
 
