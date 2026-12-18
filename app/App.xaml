@@ -568,7 +568,6 @@
         <SolidColorBrush x:Key="CFB7185" Color="#FFFB7185"/>
         <SolidColorBrush x:Key="CFBBF24" Color="#FFFBBF24"/>
         <SolidColorBrush x:Key="CFFFFFF" Color="#FFFFFFFF"/>
-        <SolidColorBrush x:Key="SparkFillBrush" Color="#3322D3EE"/>
 
     </Application.Resources>
 </Application>

@@ -3,7 +3,6 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Threading;
 using AuroraPlan.Models;
 using AuroraPlan.Services;
 using AuroraPlan.ViewModels;
@@ -16,16 +15,17 @@ public sealed class KestrelKpi
     public string Value { get; init; } = "";
     public string Unit { get; init; } = "";
     public string Delta { get; init; } = "";
+    public string Detail { get; init; } = "";
     public Brush DeltaBrush { get; init; } = Brushes.Cyan;
-    public IReadOnlyList<double> Values { get; init; } = Array.Empty<double>();
 }
 
 public sealed class KestrelPhase
 {
-    public string Wbs { get; init; } = "";
     public string Name { get; init; } = "";
+    public string DatesText { get; init; } = "";
+    public string TaskCountText { get; init; } = "";
     public double Percent { get; init; }
-    public string PercentText { get; init; } = "";
+    public string ProgressText { get; init; } = "";
     public Brush BarBrush { get; init; } = Brushes.Cyan;
 }
 
@@ -40,12 +40,10 @@ public partial class KestrelView : UserControl, IProjectPage
     private readonly ObservableCollection<KestrelKpi> _kpis = new();
     private readonly ObservableCollection<KestrelPhase> _phases = new();
     private readonly ObservableCollection<KestrelMetric> _metrics = new();
-    private readonly DispatcherTimer _clock = new() { Interval = TimeSpan.FromSeconds(1) };
     private Project? _project;
     private static readonly CultureInfo It = CultureInfo.GetCultureInfo("it-IT");
 
     private MainViewModel? Vm => DataContext as MainViewModel;
-    private MainWindow? Host => Window.GetWindow(this) as MainWindow;
 
     public KestrelView()
     {
@@ -53,8 +51,6 @@ public partial class KestrelView : UserControl, IProjectPage
         KpiList.ItemsSource = _kpis;
         PhaseList.ItemsSource = _phases;
         MetricList.ItemsSource = _metrics;
-        _clock.Tick += (_, _) => ClockText.Text = DateTime.Now.ToString("HH:mm:ss");
-        _clock.Start();
     }
 
     public void AttachProject(Project project)
@@ -98,36 +94,45 @@ public partial class KestrelView : UserControl, IProjectPage
         foreach (var phase in vm.PhaseItems.Take(8))
             _phases.Add(new KestrelPhase
             {
-                Wbs = phase.Name.Length > 0 ? "WBS" : "",
                 Name = phase.Name,
+                DatesText = phase.DatesText,
+                TaskCountText = phase.TaskCountText,
                 Percent = phase.Progress,
-                PercentText = phase.ProgressText,
+                ProgressText = phase.ProgressText,
                 BarBrush = ThemeColors.Brush("C22D3EE")
             });
         PhaseTitle.Text = vm.PhaseItems.Count > 0 ? vm.PhaseItems[0].Name : "Fase corrente";
 
-        var series = Enumerable.Range(0, 12)
-            .Select(i => 20 + 55 * Math.Abs(Math.Sin(i * 0.7 + s.Progress / 40.0)))
-            .ToArray();
         _kpis.Clear();
-        _kpis.Add(new KestrelKpi { Label = "ATTIVITÀ", Value = s.TaskCount.ToString(), Unit = "task",
-            Delta = s.CriticalCount + " critiche", DeltaBrush = ThemeColors.Brush("CFB7185"), Values = series });
-        _kpis.Add(new KestrelKpi { Label = "AVANZAMENTO", Value = s.Progress.ToString("0.0", It), Unit = "%",
-            Delta = s.DoneCount + " fatte", DeltaBrush = ThemeColors.Brush("C34D399"), Values = series.Reverse().ToArray() });
-        _kpis.Add(new KestrelKpi { Label = "GIORNI", Value = s.WorkingDays.ToString(), Unit = "gg",
-            Delta = "piano", DeltaBrush = ThemeColors.Brush("C22D3EE"), Values = series.Select(v => v * 0.7).ToArray() });
-        _kpis.Add(new KestrelKpi { Label = "RISORSE", Value = s.ResourceCount.ToString(), Unit = "unità",
-            Delta = "team", DeltaBrush = ThemeColors.Brush("CA78BFA"), Values = series.Select(v => v * 0.5).ToArray() });
-        _kpis.Add(new KestrelKpi { Label = "BUDGET", Value = s.TotalCost.ToString("N0", It), Unit = "€",
-            Delta = vm.BudgetText, DeltaBrush = ThemeColors.Brush("CFBBF24"), Values = series.Select(v => v * 1.2).ToArray() });
+        _kpis.Add(new KestrelKpi
+        {
+            Label = "ATTIVITÀ", Value = s.TaskCount.ToString(), Unit = "task",
+            Delta = s.CriticalCount + " critiche", DeltaBrush = ThemeColors.Brush("CFB7185"),
+            Detail = $"{s.DoneCount} completate su {s.TaskCount} pianificate"
+        });
+        _kpis.Add(new KestrelKpi
+        {
+            Label = "AVANZAMENTO", Value = s.Progress.ToString("0.0", It), Unit = "%",
+            Delta = s.DoneCount + " fatte", DeltaBrush = ThemeColors.Brush("C34D399"),
+            Detail = $"avanzamento medio del piano ({vm.WeeksText})"
+        });
+        _kpis.Add(new KestrelKpi
+        {
+            Label = "GIORNI", Value = s.WorkingDays.ToString(), Unit = "gg",
+            Delta = "piano", DeltaBrush = ThemeColors.Brush("C22D3EE"),
+            Detail = $"{vm.RemainingDaysText} residui · fine prevista {vm.FinishText}"
+        });
+        _kpis.Add(new KestrelKpi
+        {
+            Label = "RISORSE", Value = s.ResourceCount.ToString(), Unit = "unità",
+            Delta = "team", DeltaBrush = ThemeColors.Brush("CA78BFA"),
+            Detail = $"{vm.EffortText} di sforzo pianificato"
+        });
+        _kpis.Add(new KestrelKpi
+        {
+            Label = "BUDGET", Value = s.TotalCost.ToString("N0", It), Unit = "€",
+            Delta = vm.BudgetText, DeltaBrush = ThemeColors.Brush("CFBBF24"),
+            Detail = vm.CostDetailText
+        });
     }
-
-    private void GoDashboard(object sender, RoutedEventArgs e) => Host?.NavigateTo("dashboard");
-    private void GoTasks(object sender, RoutedEventArgs e) => Host?.NavigateTo("tasks");
-    private void GoGantt(object sender, RoutedEventArgs e) => Host?.NavigateTo("gantt");
-    private void GoResources(object sender, RoutedEventArgs e) => Host?.NavigateTo("resources");
-    private void GoLoad(object sender, RoutedEventArgs e) => Host?.NavigateTo("load");
-    private void GoSuppliers(object sender, RoutedEventArgs e) => Host?.NavigateTo("suppliers");
-    private void GoOrders(object sender, RoutedEventArgs e) => Host?.NavigateTo("orders");
-    private void GoSettings(object sender, RoutedEventArgs e) => Host?.NavigateTo("settings");
 }

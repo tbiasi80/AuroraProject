@@ -93,7 +93,11 @@
                         </Border>
                     </StackPanel>
 
-                    <Grid Grid.Column="2"/>
+                    <Grid Grid.Column="2" HorizontalAlignment="Right" Margin="0,0,18,0">
+                        <TextBlock x:Name="KestrelClock" Text="--:--:--" Visibility="Collapsed"
+                                   FontFamily="{StaticResource DisplayFont}" FontSize="17"
+                                   Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                    </Grid>
 
                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
                         <Border Width="256" Height="34" Background="{DynamicResource C0A1321}" BorderBrush="{DynamicResource C17263D}" BorderThickness="1" CornerRadius="10" Margin="0,0,10,0" VerticalAlignment="Center">
@@ -130,7 +134,7 @@
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="15" Height="15" Stretch="Uniform"/>
                         </Button>
 
-                        <Button Style="{StaticResource IconButton}" ToolTip="Cambia tema grafico (4 varianti)" Click="Theme_Click" Margin="0,0,12,0">
+                        <Button Style="{StaticResource IconButton}" ToolTip="Cambia tema grafico (2 varianti)" Click="Theme_Click" Margin="0,0,12,0">
                             <Path Data="M12,3 A9,9 0 1 0 12,21 A3,3 0 0 0 12,15 A2,2 0 0 1 12,11 H15 A6,6 0 0 0 15,3 Z M7,8 H7.01 M10,6 H10.01 M15.5,7 H15.51"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4" StrokeStartLineCap="Round" Width="15" Height="15" Stretch="Uniform"/>
                         </Button>
@@ -160,7 +164,7 @@
                 <!-- ============ BODY ============ -->
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="228"/>
+                        <ColumnDefinition x:Name="SidebarColumn" Width="228"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
@@ -175,7 +179,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Text="SPAZIO DI LAVORO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource C96A9C0}" Margin="10,2,0,8"/>
+                            <TextBlock x:Name="WorkspaceLabel" Grid.Row="0" Text="SPAZIO DI LAVORO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource C96A9C0}" Margin="10,2,0,8"/>
 
                             <StackPanel Grid.Row="1">                                <RadioButton x:Name="NavCharter" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="charter">
                                     <StackPanel Orientation="Horizontal">
@@ -258,6 +262,8 @@
                                     </StackPanel>
                                 </RadioButton>
 
+                                <TextBlock x:Name="GroupAnalisi" Text="ANALISI" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed" Margin="10,18,0,6"/>
+
                                 <RadioButton x:Name="NavResources" Style="{StaticResource NavRadio}" GroupName="Nav" Checked="Nav_Checked" Tag="resources">
                                     <StackPanel Orientation="Horizontal">
                                         <Path Data="M9,4 A4,4 0 1 1 8.9,4 Z M2,20 C2,15 5,13 9,13 C13,13 16,15 16,20 M17.5,5 A2.8,2.8 0 1 1 17.4,5 Z M17,13 C20,13 22,15 22,20"
@@ -305,7 +311,7 @@
                             </StackPanel>
 
                             <StackPanel Grid.Row="3" Margin="0,0,0,12">
-                                <TextBlock Text="PROGETTO ATTIVO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource C96A9C0}" Margin="10,0,0,8"/>
+                                <TextBlock x:Name="ProjectActiveLabel" Text="PROGETTO ATTIVO" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource C96A9C0}" Margin="10,0,0,8"/>
                                 <Border Background="#B30C1929" BorderBrush="{DynamicResource C1C2E49}" BorderThickness="1" CornerRadius="14" Padding="14,12">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
@@ -331,7 +337,9 @@
                                 </Border>
                             </StackPanel>
 
-                            <Border Grid.Row="4" BorderBrush="{DynamicResource C142136}" BorderThickness="0,1,0,0" Padding="4,10,4,0">
+                            <StackPanel Grid.Row="4">
+                                <TextBlock x:Name="GroupAccount" Text="ACCOUNT" Style="{StaticResource EyebrowText}" Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed" Margin="10,0,0,6"/>
+                                <Border BorderBrush="{DynamicResource C142136}" BorderThickness="0,1,0,0" Padding="4,10,4,0">
                                 <StackPanel Orientation="Horizontal">
                                     <Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource VioletGradient}">
                                         <TextBlock Text="EC" FontFamily="{StaticResource DisplayFont}" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource C0A0718}"
@@ -342,7 +350,8 @@
                                         <TextBlock Text="Project Manager" FontSize="9" Foreground="{DynamicResource C9AAEC6}"/>
                                     </StackPanel>
                                 </StackPanel>
-                            </Border>
+                                </Border>
+                            </StackPanel>
                         </Grid>
                     </Border>
 

@@ -25,6 +25,7 @@ public partial class MainWindow : Window
     private readonly string? _screenshotPath;
     private DispatcherTimer? _toastTimer;
     private DispatcherTimer? _shotTimer;
+    private DispatcherTimer? _clockTimer;
     private int _renderedFrames;
     private DateTime _shotStarted;
     private bool _capturing;
@@ -37,6 +38,12 @@ public partial class MainWindow : Window
         _screenshotPath = screenshotPath;
         _vm = new MainViewModel();
         DataContext = _vm;
+
+        ApplyShellTheme();
+        ThemeManager.ThemeChanged += () => Dispatcher.Invoke(ApplyShellTheme);
+        _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _clockTimer.Tick += (_, _) => KestrelClock.Text = DateTime.Now.ToString("HH:mm:ss");
+        _clockTimer.Start();
 
         _pages["dashboard"] = new DashboardView();
         _pages["tasks"] = new TaskSheetView();
@@ -582,6 +589,22 @@ public partial class MainWindow : Window
         var name = ThemeManager.CycleNext();
         if (name.Contains("Kestrel", StringComparison.OrdinalIgnoreCase)) NavigateTo("dashboard");
         ShowToast("Tema grafico: " + name);
+    }
+
+    /// <summary>
+    /// Il tema non aggiunge pagine: cambia la configurazione dell'intera finestra
+    /// (larghezza e raggruppamenti della sidebar, etichette, orologio nella barra).
+    /// </summary>
+    private void ApplyShellTheme()
+    {
+        if (SidebarColumn == null || WorkspaceLabel == null) return;
+        var kestrel = ThemeManager.Name.Contains("Kestrel", StringComparison.OrdinalIgnoreCase);
+        SidebarColumn.Width = new GridLength(kestrel ? 250 : 228);
+        WorkspaceLabel.Text = kestrel ? "MONITOR" : "SPAZIO DI LAVORO";
+        ProjectActiveLabel.Text = kestrel ? "PROJECT STATUS" : "PROGETTO ATTIVO";
+        GroupAnalisi.Visibility = kestrel ? Visibility.Visible : Visibility.Collapsed;
+        GroupAccount.Visibility = kestrel ? Visibility.Visible : Visibility.Collapsed;
+        KestrelClock.Visibility = kestrel ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
