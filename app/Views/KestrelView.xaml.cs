@@ -74,14 +74,22 @@ public partial class KestrelView : UserControl, IProjectPage
         StatusText.Text = s.LateCount > 0 ? $"{s.LateCount} attività in ritardo" : "All systems nominal";
         StatusText.Foreground = s.LateCount > 0 ? ThemeColors.Brush("CFBBF24") : ThemeColors.Brush("C34D399");
 
-        var total = Math.Max(1, s.TaskCount);
-        var availability = 100.0 * (1 - s.LateCount / (double)total);
-        var performance = s.Progress;
-        var quality = 100.0 * s.DoneCount / total;
-        var health = (availability + performance + quality) / 3;
+        var total = s.TaskCount;
+        double availability, performance, quality, health;
+        if (total == 0)
+        {
+            availability = performance = quality = health = 0;
+        }
+        else
+        {
+            availability = 100.0 * (1 - s.LateCount / (double)total);
+            performance = s.Progress;
+            quality = 100.0 * s.DoneCount / total;
+            health = (availability + performance + quality) / 3;
+        }
         HealthGauge.Value = health;
-        HealthGauge.Label = health.ToString("0.0", It);
-        HealthGauge.SubLabel = "INDICE DI SALUTE";
+        HealthGauge.Label = total == 0 ? "—" : health.ToString("0.0", It);
+        HealthGauge.SubLabel = total == 0 ? "NESSUNA ATTIVITÀ" : "INDICE SINTETICO";
 
         _metrics.Clear();
         _metrics.Add(new KestrelMetric { Label = "Disponibilità", ValueText = availability.ToString("0.0", It) + " %" });

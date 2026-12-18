@@ -27,3 +27,11 @@ I temi sono file XAML esterni nella cartella Themes/, accanto all'eseguibile: Au
 I gauge del budget riprendono lo stile neumorfico dei tutorial CSS visti nei video: anelli concentrici, disco interno incassato con effetti luce/ombra, valore centrale e didascalia "SPESO / TOTALE", il tutto con i colori del tema attivo.
 E disponibile un solo tema, Aurora. I file di tema risiedono in Themes/ e restano modificabili; gli effetti vetro/css non sono stati adottati per evitare regressioni di leggibilita.
 Nuovo tema Kestrel (file Themes/Kestrel.xaml): cambia la configurazione dell'intera finestra, non solo i colori. La sidebar principale si allarga e si raggruppa in MONITOR / ANALISI / ACCOUNT, la barra del titolo mostra l'orologio e la dashboard "Panoramica" diventa industriale blu/ciano con tile KPI basati su dati reali, pannello stato progetto e gauge radiale "Overall project health". Non ci sono pagine o voci di menu aggiuntive. Aurora resta invariato.
+
+### Indice sintetico di salute (tema Kestrel)
+Non è un parametro PM ufficiale (non è un indice EVM): è una media di tre percentuali calcolate dal progetto aperto:
+- disponibilità = 100 × (1 − attività in ritardo / attività totali);
+- avanzamento = progresso medio delle attività (`Summary.Progress`);
+- qualità = 100 × attività completate / attività totali.
+
+Se il progetto non ha attività l'indice è 0 e il gauge mostra "NESSUNA ATTIVITÀ". La formula è riportata nel tooltip del gauge. I colori `Cxxxxxx` del tema Kestrel sono stati corretti: non più sfondi verdastri sulle pagine diverse dalla dashboard.

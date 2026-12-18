@@ -119,7 +119,8 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <TextBlock Text="OVERALL PROJECT HEALTH" Style="{StaticResource EyebrowText}"/>
-                    <controls:RadialGauge x:Name="HealthGauge" Grid.Row="1" Value="0" Label="0" SubLabel="INDICE"/>
+                    <controls:RadialGauge x:Name="HealthGauge" Grid.Row="1" Value="0" Label="0" SubLabel="INDICE"
+                                          ToolTip="Media di tre percentuali: disponibilità = 100 × (1 − attività in ritardo / attività totali); avanzamento = progresso medio delle attività; qualità = 100 × attività completate / attività totali. Indice sintetico, non un parametro PM ufficiale."/>
                     <ItemsControl x:Name="MetricList" Grid.Row="2">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
