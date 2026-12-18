@@ -156,6 +156,9 @@
                                 <TextBlock Text="Percorso critico" FontSize="9" Foreground="{DynamicResource DangerBrush}" FontWeight="SemiBold"/>
                             </StackPanel>
                         </Border>
+                        <TextBlock Text="{Binding HoverText, ElementName=Gantt}" FontSize="10"
+                                   Foreground="{DynamicResource AccentBrush}" Margin="14,0,0,0"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">

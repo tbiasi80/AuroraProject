@@ -26,10 +26,15 @@ public sealed class GanttControl : FrameworkElement
         ClipToBounds = true;
         ThemeManager.ThemeChanged += () => Dispatcher.Invoke(InvalidateVisual);
         Cursor = System.Windows.Input.Cursors.Arrow;
-        MouseMove += OnMouseMove;
-        MouseLeave += (_, _) => ClearTooltip();
-        ToolTipService.SetShowDuration(this, 8000);
-        ToolTipService.SetInitialShowDelay(this, 250);
+    }
+
+    public static readonly DependencyProperty HoverTextProperty = DependencyProperty.Register(
+        nameof(HoverText), typeof(string), typeof(GanttControl), new PropertyMetadata(""));
+
+    public string HoverText
+    {
+        get => (string)GetValue(HoverTextProperty);
+        set => SetValue(HoverTextProperty, value);
     }
 
     public event EventHandler? SelectionChanged;
@@ -265,6 +270,24 @@ public sealed class GanttControl : FrameworkElement
             dc.DrawText(ft, new Point(todayX - ft.Width / 2, 8));
         }
 
+        // Tooltip disegnato direttamente: WBS, nome e intervallo di date.
+        if (_hoverIndex >= 0 && _hoverIndex < _rows.Count)
+        {
+            var task = _rows[_hoverIndex];
+            var f1 = Text($"{task.Wbs}  {task.Name}", 10, ThemeColors.Brush("CEAF2FF"), Body, pixelsPerDip);
+            var f2 = Text($"{task.Start:dd/MM/yyyy} - {task.Finish:dd/MM/yyyy}", 10,
+                ThemeColors.Brush("CC2D5E8"), Body, pixelsPerDip);
+            var w = Math.Max(f1.Width, f2.Width) + 22;
+            const double h = 44;
+            var tx = Math.Max(4, Math.Min(_hoverPoint.X + 16, ActualWidth - w - 4));
+            var ty = Math.Max(4, Math.Min(_hoverPoint.Y + 16, ActualHeight - h - 4));
+            var rect = new Rect(tx, ty, w, h);
+            dc.DrawRoundedRectangle(ThemeColors.Brush("C0B1422"), null, rect, 6, 6);
+            dc.DrawRoundedRectangle(null, new Pen(ThemeColors.Brush("C20384A"), 1), rect, 6, 6);
+            dc.DrawText(f1, new Point(tx + 11, ty + 6));
+            dc.DrawText(f2, new Point(tx + 11, ty + 23));
+        }
+
         // Clip bottom line
         dc.DrawLine(new Pen(new SolidColorBrush(Color.FromRgb(20, 33, 54)), 1), new Point(0, Math.Min(ActualHeight - 0.5, headerH + _rows.Count * rowH)), new Point(ActualWidth, Math.Min(ActualHeight - 0.5, headerH + _rows.Count * rowH)));
     }
@@ -498,29 +521,7 @@ public sealed class GanttControl : FrameworkElement
         }
     }
 
-    private int _tooltipTaskId = -1;
-
-    private void OnMouseMove(object sender, MouseEventArgs e)
-    {
-        if (_rows.Count == 0) { ClearTooltip(); return; }
-        const double headerH = 54.0;
-        var rowH = Math.Clamp((ActualHeight - headerH - 4) / _rows.Count, 20, 36);
-        var y = e.GetPosition(this).Y;
-        if (y < headerH) { ClearTooltip(); return; }
-        var index = (int)((y - headerH) / rowH);
-        if (index < 0 || index >= _rows.Count) { ClearTooltip(); return; }
-        var task = _rows[index];
-        if (task.Id == _tooltipTaskId) return;
-        _tooltipTaskId = task.Id;
-        ToolTip = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
-    }
-
-    private void ClearTooltip()
-    {
-        if (_tooltipTaskId < 0) return;
-        _tooltipTaskId = -1;
-        ToolTip = null;
-    }
+    private Point _hoverPoint;
 
     private void DrawDependencies(DrawingContext dc, double headerH, double rowH, Func<DateTime, double> xFor, double pixelsPerDip)
     {
@@ -613,6 +614,13 @@ public sealed class GanttControl : FrameworkElement
         var headerH = 54.0;
         var rowH = _rows.Count == 0 ? 0 : Math.Clamp((ActualHeight - headerH - 4) / _rows.Count, 20, 36);
         var index = rowH <= 0 ? -1 : (int)((e.GetPosition(this).Y - headerH) / rowH);
+        _hoverPoint = e.GetPosition(this);
+        if (index >= 0)
+        {
+            var task = _rows[index];
+            HoverText = $"{task.Wbs}  {task.Name}   |   {task.Start:dd/MM/yyyy} - {task.Finish:dd/MM/yyyy}";
+        }
+        InvalidateVisual();
         if (index < 0 || index >= _rows.Count) index = -1;
         if (index != _hoverIndex)
         {
@@ -628,6 +636,7 @@ public sealed class GanttControl : FrameworkElement
         if (_hoverIndex != -1)
         {
             _hoverIndex = -1;
+            HoverText = "";
             InvalidateVisual();
         }
     }

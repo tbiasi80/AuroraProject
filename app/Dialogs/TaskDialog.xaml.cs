@@ -118,8 +118,8 @@ public partial class TaskDialog : Window
         DurationBox.Text = Math.Max(0, _task.DurationDays).ToString(It);
         FixedCostBox.Text = _task.FixedCost.ToString("0.##", It);
         StartBox.Text = _task.StartNoEarlierThan?.ToString("dd/MM/yyyy", It) ?? "";
-        ManualStartBox.Text = _task.ManualStart?.ToString("dd/MM/yyyy", It) ?? "";
-        ManualFinishBox.Text = _task.ManualFinish?.ToString("dd/MM/yyyy", It) ?? "";
+        ManualStartBox.Text = (_task.ManualStart ?? _task.Start).ToString("dd/MM/yyyy", It);
+        ManualFinishBox.Text = (_task.ManualFinish ?? _task.Finish).ToString("dd/MM/yyyy", It);
         ComputedDatesHint.Text = $"Date calcolate dal piano: {_task.Start:dd/MM/yyyy} - {_task.Finish:dd/MM/yyyy}. " +
                                  "Se impostate, le date manuali hanno la precedenza.";
         ProgressSlider.Value = Math.Clamp(_task.Progress, 0, 100);
