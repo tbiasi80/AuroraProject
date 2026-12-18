@@ -499,11 +499,6 @@ public sealed class GanttControl : FrameworkElement
     }
 
     private int _tooltipTaskId = -1;
-    private readonly ToolTip _hoverTip = new()
-    {
-        Placement = PlacementMode.Mouse,
-        StaysOpen = false
-    };
 
     private void OnMouseMove(object sender, MouseEventArgs e)
     {
@@ -517,16 +512,13 @@ public sealed class GanttControl : FrameworkElement
         var task = _rows[index];
         if (task.Id == _tooltipTaskId) return;
         _tooltipTaskId = task.Id;
-        _hoverTip.PlacementTarget = this;
-        _hoverTip.Content = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
-        _hoverTip.IsOpen = true;
+        ToolTip = $"{task.Wbs}  {task.Name}\nInizio: {task.Start:dddd dd MMMM yyyy}\nFine: {task.Finish:dddd dd MMMM yyyy}";
     }
 
     private void ClearTooltip()
     {
         if (_tooltipTaskId < 0) return;
         _tooltipTaskId = -1;
-        _hoverTip.IsOpen = false;
         ToolTip = null;
     }
 

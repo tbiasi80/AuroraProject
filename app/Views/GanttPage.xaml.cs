@@ -80,14 +80,21 @@ public partial class GanttPage : UserControl, IProjectPage
 
     private void EditSelected()
     {
-        var project = Project;
-        var task = Selected;
-        if (project == null || task == null) return;
-        var dialog = new TaskDialog(project, task) { Owner = Window.GetWindow(this) };
-        if (dialog.ShowDialog() != true || dialog.Result == null) return;
-        Vm!.UpdateTask(task, dialog.Result);
-        Gantt.SelectTask(task.Id);
-        Host?.ShowToast("Attività aggiornata");
+        try
+        {
+            var project = Project;
+            var task = Selected;
+            if (project == null || task == null) return;
+            var dialog = new TaskDialog(project, task) { Owner = Window.GetWindow(this) };
+            if (dialog.ShowDialog() != true || dialog.Result == null) return;
+            Vm!.UpdateTask(task, dialog.Result);
+            Gantt.SelectTask(task.Id);
+            Host?.ShowToast("Attività aggiornata");
+        }
+        catch (System.Exception ex)
+        {
+            Host?.ShowToast("Errore durante l'apertura dell'attività: " + ex.Message);
+        }
     }
 
     private void Edit_Click(object sender, RoutedEventArgs e) => EditSelected();
