@@ -39,28 +39,14 @@
                         <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectName, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Codice progetto" Style="{StaticResource MutedText}"/>
                         <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectCode, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
-                        <Grid Margin="0,0,0,10">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,6,0">
-                                <TextBlock Text="Sponsor" Style="{StaticResource MutedText}"/>
-                                <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.Sponsor, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,0"/>
-                            </StackPanel>
-                            <StackPanel Margin="6,0,0,0">
-                                <TextBlock Text="Project Manager" Style="{StaticResource MutedText}"/>
-                                <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectManager, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Grid>
-                        <Grid Margin="0,0,0,4">
-                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,6,0">
-                                <TextBlock Text="Data di approvazione" Style="{StaticResource MutedText}"/>
-                                <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ApprovalDate, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,0"/>
-                            </StackPanel>
-                            <StackPanel Margin="6,0,0,0">
-                                <TextBlock Text="Versione" Style="{StaticResource MutedText}"/>
-                                <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.Version, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Grid>
+                        <TextBlock Text="Sponsor" Style="{StaticResource MutedText}"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.Sponsor, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
+                        <TextBlock Text="Project Manager" Style="{StaticResource MutedText}"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectManager, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
+                        <TextBlock Text="Data di approvazione" Style="{StaticResource MutedText}"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ApprovalDate, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
+                        <TextBlock Text="Versione" Style="{StaticResource MutedText}"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.Version, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
 
                         <TextBlock Text="2 · BUSINESS CASE" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Descrizione / contesto" Style="{StaticResource MutedText}"/>

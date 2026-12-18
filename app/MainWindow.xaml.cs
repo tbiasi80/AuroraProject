@@ -579,16 +579,7 @@ public partial class MainWindow : Window
 
     private void Theme_Click(object sender, RoutedEventArgs e)
     {
-        var name = ThemeManager.CycleNext();
-        ApplyThemeVisuals();
-        ShowToast("Tema grafico: " + name);
-    }
-
-    public void ApplyThemeVisuals()
-    {
-        var glass = ThemeManager.Name.Contains("Glass", StringComparison.OrdinalIgnoreCase);
-        AmbientGlow.Opacity = 1.0;
-        AmbientGlow.Effect = glass ? new System.Windows.Media.Effects.BlurEffect { Radius = 18 } : null;
+        ShowToast("Tema grafico: " + ThemeManager.CycleNext());
     }
 
     private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;

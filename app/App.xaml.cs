@@ -68,7 +68,6 @@ public partial class App : Application
         var window = new MainWindow(ScreenshotPath);
         MainWindow = window;
         if (OpenProjectPath != null) window.OpenProjectForTest(OpenProjectPath);
-        window.ApplyThemeVisuals();
         window.Show();
     }
 
