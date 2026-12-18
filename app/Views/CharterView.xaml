@@ -36,9 +36,9 @@
 
                         <TextBlock Text="1 · INFORMAZIONI GENERALI" Style="{StaticResource H2Text}" Margin="0,0,0,10"/>
                         <TextBlock Text="Nome del progetto" Style="{StaticResource MutedText}"/>
-                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectName, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectName, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Codice progetto" Style="{StaticResource MutedText}"/>
-                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectCode, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.ProjectCode, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                             <StackPanel Margin="0,0,6,0">
@@ -64,60 +64,60 @@
 
                         <TextBlock Text="2 · BUSINESS CASE" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Descrizione / contesto" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.BusinessDescription, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.BusinessDescription, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Allineamento strategico" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.StrategicAlignment, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.StrategicAlignment, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="3 · OBIETTIVI E CRITERI DI SUCCESSO" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Obiettivi SMART (uno per riga)" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.Objectives, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.Objectives, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Criteri di successo / KPI (uno per riga)" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.SuccessCriteria, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.SuccessCriteria, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="4 · SCOPE" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="In scope (incluso)" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.InScope, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.InScope, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Out of scope (escluso)" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.OutScope, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.OutScope, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="5 · DELIVERABLE" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
-                        <local:ResizableTextBox FieldHeight="70" Text="{Binding Project.Charter.Deliverables, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="70" Text="{Binding Project.Charter.Deliverables, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="6 · RISCHI, VINCOLI, ASSUNZIONI" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Rischi iniziali" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Risks, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Risks, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Vincoli" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Constraints, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Constraints, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Assunzioni" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Assumptions, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Assumptions, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="7 · MILESTONE" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Una per riga: Nome | Data" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.Milestones, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.Milestones, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="8 · BUDGET" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Budget totale approvato" Style="{StaticResource MutedText}"/>
-                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.BudgetTotal, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <TextBox Style="{StaticResource FieldBox}" Text="{Binding Project.Charter.BudgetTotal, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Allocazione risorse" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.BudgetAllocation, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.BudgetAllocation, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="9 · STAKEHOLDER" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Team di progetto" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Team, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Team, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Clienti / utenti finali" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Customers, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Customers, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Fornitori" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Suppliers, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.Suppliers, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="10 · AUTORITÀ DEL PM" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Potere decisionale" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.PmDecisionAuthority, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,10"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.PmDecisionAuthority, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,14"/>
                         <TextBlock Text="Gestione risorse" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.PmResourceAuthority, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,4"/>
+                        <local:ResizableTextBox FieldHeight="64" Text="{Binding Project.Charter.PmResourceAuthority, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                         <TextBlock Text="11 · FIRME E APPROVAZIONI" Style="{StaticResource H2Text}" Margin="0,20,0,10"/>
                         <TextBlock Text="Una per riga: Ruolo | Nome | Data" Style="{StaticResource MutedText}"/>
-                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.Approvals, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,8"/>
+                        <local:ResizableTextBox FieldHeight="78" Text="{Binding Project.Charter.Approvals, UpdateSourceTrigger=LostFocus}" Margin="0,6,0,12"/>
 
                     </StackPanel>
                 </ScrollViewer>
