@@ -15,4 +15,9 @@
     <Description>Gestione progetti moderna: attività, Gantt, risorse e costi.</Description>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="..\Themes\*.xaml" Link="Themes\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
