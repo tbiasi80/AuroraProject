@@ -614,14 +614,15 @@ public sealed class GanttControl : FrameworkElement
         var headerH = 54.0;
         var rowH = _rows.Count == 0 ? 0 : Math.Clamp((ActualHeight - headerH - 4) / _rows.Count, 20, 36);
         var index = rowH <= 0 ? -1 : (int)((e.GetPosition(this).Y - headerH) / rowH);
+        if (index < 0 || index >= _rows.Count) index = -1;
         _hoverPoint = e.GetPosition(this);
         if (index >= 0)
         {
             var task = _rows[index];
             HoverText = $"{task.Wbs}  {task.Name}   |   {task.Start:dd/MM/yyyy} - {task.Finish:dd/MM/yyyy}";
         }
+        else HoverText = "";
         InvalidateVisual();
-        if (index < 0 || index >= _rows.Count) index = -1;
         if (index != _hoverIndex)
         {
             _hoverIndex = index;
